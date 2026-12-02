@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raw/
+third_party/
+adapters/
+# The smoke logs hold absolute home paths.
+runs/smoke/
