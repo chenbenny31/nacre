@@ -97,11 +97,12 @@ class _Messages:
 
 
 def _run_worker(
-    code: str, tests: list[Test], timeout_seconds: int
+    code: str, tests: list[Test], timeout_seconds: int, stop_at_first_failure: bool
 ) -> tuple[list[TestResult], tuple[str, str] | None]:
     """Results for a prefix of the tests, and why the worker stopped early if it did.
 
-    The reason is ("compile", failure) or ("died", failure); None means every test ran.
+    The reason is ("compile", failure), ("died", failure) or, when asked to stop at the
+    first failing test, ("stopped", failure); None means every test ran.
     """
     job = {
         "code": code,
@@ -146,6 +147,8 @@ def _run_worker(
                     return results, ("died", "timeout" if messages.timed_out else "runtime")
                 failure = message["failure"]
                 results.append(TestResult(passed=failure is None, failure=failure))
+                if stop_at_first_failure and failure is not None:
+                    return results, ("stopped", failure)
             return results, None
         finally:
             worker.kill()
@@ -154,15 +157,28 @@ def _run_worker(
             worker.stderr.close()
 
 
-def run_tests(code: str, tests: list[Test], timeout_seconds: int) -> list[TestResult]:
-    """One result per test. Tests share an interpreter, as officially, until it dies or hangs."""
+def run_tests(
+    code: str, tests: list[Test], timeout_seconds: int, stop_at_first_failure: bool = False
+) -> list[TestResult]:
+    """One result per test. Tests share an interpreter, as officially, until it dies or hangs.
+
+    With stop_at_first_failure the list ends at the first failing test; only the APPS filter,
+    which needs no more than pass or fail, asks for that.
+    """
     results = []
     while len(results) < len(tests):
-        finished, stopped = _run_worker(code, tests[len(results) :], timeout_seconds)
+        finished, stopped = _run_worker(
+            code, tests[len(results) :], timeout_seconds, stop_at_first_failure
+        )
         results.extend(finished)
         if stopped is None:
             break
         phase, failure = stopped
+        if phase == "stopped":
+            break
+        if stop_at_first_failure:
+            results.append(failed(failure))
+            break
         if phase == "compile":
             results.extend(failed(failure) for _ in tests[len(results) :])
         else:

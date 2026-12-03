@@ -8,6 +8,7 @@ export DO_NOT_TRACK := 1
 export VLLM_NO_USAGE_STATS := 1
 
 .PHONY: env fetch smoke splits test rehearse-align rehearse-job pilot rehearse-pilot
+.PHONY: apps-trial sample-train filter rehearse-distill
 
 $(PYTHON):
 	uv venv --python 3.12 .venv
@@ -45,3 +46,19 @@ rehearse-pilot:
 	rm -rf runs/pilot-rehearsal
 	$(PYTHON) -m nacre.pilot --config configs/pilot.yaml --session runs/pilot-rehearsal --rehearsal
 	$(PYTHON) -m nacre.pilot_summary --session runs/pilot-rehearsal
+
+# Design §12 item 7: 100 random eligible APPS problems through sampling and the filter.
+apps-trial:
+	$(PYTHON) -m nacre.distill.sample --config configs/pilot.yaml --session $(SESSION) --trial
+	$(PYTHON) -m nacre.distill.filter --config configs/pilot.yaml --session $(SESSION)
+
+sample-train:
+	$(PYTHON) -m nacre.distill.sample --config configs/pilot.yaml --session $(SESSION)
+
+filter:
+	$(PYTHON) -m nacre.distill.filter --config configs/pilot.yaml --session $(SESSION)
+
+rehearse-distill:
+	rm -rf runs/distill-rehearsal
+	$(PYTHON) -m nacre.distill.sample --config configs/pilot.yaml --session runs/distill-rehearsal --rehearsal
+	$(PYTHON) -m nacre.distill.filter --config configs/pilot.yaml --session runs/distill-rehearsal

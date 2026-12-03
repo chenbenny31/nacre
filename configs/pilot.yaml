@@ -26,7 +26,7 @@ lcb_runner:
 sampling:
   single: {n: 1, temperature: 0.2, top_p: 0.95, max_tokens: 2000}
   multi: {n: 8, temperatures: [0.2, 0.6, 1.0], top_p: 0.95, max_tokens: 2000}
-  train: {n: 8, temperature: 0.8, top_p: 0.95, max_tokens: 2000}
+  train: {n: 8, temperature: 0.8, top_p: 0.95, max_tokens: 2000, seed: 0}
   seeds: [1, 2, 3]
 
 pilot:
@@ -40,6 +40,16 @@ pilot:
   # Eight passes of single-sample requests are as many sequences as one 8-sample pass.
   single_passes: 8
   single_concurrency: [64, 128, 256]
+
+distill:
+  # Design §7.2: at most this many replies of a problem are trained on.
+  max_per_problem: 2
+  # Below this many training samples design §4.1's fallback D1 is due.
+  min_training_samples: 1000
+  # Design §12 item 7: a trial on this many random eligible problems before the full run.
+  trial_problems: 100
+  trial_seed: 0
+  control_seed: 0
 
 execution:
   timeout_seconds: 6

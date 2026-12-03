@@ -159,3 +159,16 @@ def test_the_sandbox_has_no_network_a_memory_limit_and_no_job_file():
 
 def test_no_tests_means_no_results():
     assert run_tests(ADD, [], 6) == []
+
+
+def test_stopping_at_the_first_failure_ends_the_list_there():
+    tests = [call("1\n2", "3"), call("1\n2", "4"), call("1\n2", "3")]
+    results = run_tests(ADD, tests, 6, stop_at_first_failure=True)
+    assert [result.failure for result in results] == [None, "wrong_answer"]
+    assert len(run_tests(ADD, [tests[0], tests[2]], 6, stop_at_first_failure=True)) == 2
+
+
+def test_stopping_at_the_first_failure_gives_one_result_for_code_that_does_not_load():
+    tests = [call("1\n2", "3"), call("1\n2", "3")]
+    results = run_tests("def add(left, right:\n", tests, 6, stop_at_first_failure=True)
+    assert [result.failure for result in results] == ["syntax"]

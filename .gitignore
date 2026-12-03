@@ -12,3 +12,5 @@ runs/*-rehearsal/
 runs/**/serve.log
 # The raw replies repeat samples.jsonl and carry the full problem statements.
 runs/**/responses.jsonl
+# Training files carry the APPS problem statements; publishing them is a separate decision.
+runs/**/train*.jsonl

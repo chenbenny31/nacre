@@ -79,13 +79,14 @@ make test     # unit tests
 make rehearse-align  # run our test runner and the official evaluator on APPS solutions, compare
 make rehearse-job    # sample, choose and score a few problems from before the cut-off date
 make rehearse-pilot  # the whole pilot on a dozen such problems, with its summary
+make pilot SESSION=runs/<date>-pilot        # S0 and S1 on dev, then timing rounds for concurrency
+make apps-trial SESSION=runs/<date>-trial   # 100 random APPS problems through sampling and the filter
+make rehearse-distill  # sampling and the filter on a dozen APPS problems
 ```
 
 Planned, one target per stage:
 
 ```bash
-make pilot         # S0 and S1 on dev, timing rounds for concurrency (written, not yet run)
-make apps-trial    # 100 random APPS problems through sampling and the filter
 make sample-train  # 8 samples for every eligible APPS problem
 make filter        # run tests, deduplicate, cap, audit
 make train         # QLoRA for the distilled model and for the unfiltered control
@@ -119,8 +120,8 @@ nacre won't:
 | 1 | Dataset readers, dev and test splits | Done |
 | 2 | Sandboxed test runner, agreement check against the official evaluator | Done |
 | 3 | Prompts, vLLM client, code extraction, selection, cost recording | Done |
-| **4** | **Pilot on dev** | **Written and rehearsed; the run is next** |
-| 5 | Sampling and filtering on APPS | Planned |
+| 4 | Pilot on dev | Run; the timing rounds are to be repeated once the GPU is not shared |
+| **5** | **Sampling and filtering on APPS** | **Code and a 100-problem trial done; the full run is next** |
 | 6 | QLoRA training, dev evaluation | Planned |
 | 7 | Freeze, test runs, latency runs, EvalPlus | Planned |
 | 8 | Statistics, break-even, figures | Planned |
