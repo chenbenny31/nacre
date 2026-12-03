@@ -1,0 +1,157 @@
+[
+ {
+  "run_id": "s0",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "s1-t0.2",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "s1-t0.6",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "s1-t1.0",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "r1-single-once",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r1-single-c64",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "r1-single-c128",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "r1-single-c256",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "r1-multi-c32",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r1-multi-c64",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r1-multi-c128",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r1-multi-c256",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r1-multi-c512",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r2-multi-c512",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r2-multi-c256",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r2-multi-c128",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r2-multi-c64",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r2-multi-c32",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r2-single-c256",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "r2-single-c128",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "r2-single-c64",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "r2-single-once",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r3-single-once",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r3-single-c64",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "r3-single-c128",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "r3-single-c256",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "r3-multi-c32",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r3-multi-c64",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r3-multi-c128",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r3-multi-c256",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r3-multi-c512",
+  "passes": 1,
+  "scored": false
+ }
+]

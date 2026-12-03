@@ -1,0 +1,38 @@
+{
+ "problems_sampled": 100,
+ "samples": 800,
+ "outcomes": {
+  "no_code": 5,
+  "failed": 525,
+  "duplicate": 76,
+  "over_cap": 96,
+  "too_long": 0,
+  "kept": 98
+ },
+ "samples_passing": 270,
+ "problems_with_a_passing_sample": 53,
+ "problems_in_training_set": 53,
+ "problems_with_two_kept": 45,
+ "training_samples": 98,
+ "training_completion_tokens": 11751,
+ "training_by_difficulty": {
+  "interview": 2,
+  "introductory": 96
+ },
+ "control_samples": 98,
+ "control_completion_tokens": 12000,
+ "control_by_difficulty": {
+  "interview": 2,
+  "introductory": 96
+ },
+ "control_samples_passing": 68,
+ "audit_problems": 40,
+ "audit_samples_passing_first_half": 70,
+ "audit_of_those_failing_second_half": 6,
+ "completion_tokens_mean": 178.4325,
+ "samples_cut_off": 5,
+ "sample_seconds": 45.135,
+ "filter_seconds": 36.9,
+ "workers": 12,
+ "statement_overlaps": []
+}
