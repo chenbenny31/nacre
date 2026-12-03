@@ -7,3 +7,8 @@ third_party/
 adapters/
 # The smoke logs hold absolute home paths.
 runs/smoke/
+# Rehearsals check the code; they are not results. Server logs hold absolute home paths too.
+runs/*-rehearsal/
+runs/**/serve.log
+# The raw replies repeat samples.jsonl and carry the full problem statements.
+runs/**/responses.jsonl

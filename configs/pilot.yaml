@@ -29,6 +29,18 @@ sampling:
   train: {n: 8, temperature: 0.8, top_p: 0.95, max_tokens: 2000}
   seeds: [1, 2, 3]
 
+pilot:
+  seed: 1
+  # Each timing job runs once per round; the order reverses from one round to the next.
+  timing_rounds: 3
+  # Timing jobs use the latest problems from before the cut-off date, which are in no split:
+  # 2 x 113 distinct prompts, as many as the 226 of a test job.
+  timing_problems_per_style: 113
+  multi_temperature: 0.6
+  # Eight passes of single-sample requests are as many sequences as one 8-sample pass.
+  single_passes: 8
+  single_concurrency: [64, 128, 256]
+
 execution:
   timeout_seconds: 6
   # The official evaluator's default; it is also the number of physical cores here.
@@ -38,7 +50,11 @@ serving:
   port: 8000
   # The desktop session held 3.4 to 5.5 GB of the 16 GB card during setup, so the server gets 70%.
   gpu_memory_utilization: 0.70
-  concurrency_sweep: [16, 32, 64, 128]
+  # Design §8.1's assumption for throughput jobs; the pilot's sweep confirms or changes it.
+  concurrent_sequences: 128
+  # Design §12 lists 16 to 128. Rehearsals were still gaining at 128, so two points go above;
+  # 16 had a quarter of the throughput at 128 and is left out to save time.
+  concurrency_sweep: [32, 64, 128, 256, 512]
 
 training:
   quantization: {quant_type: nf4, double_quant: true, compute_dtype: bfloat16}

@@ -145,3 +145,32 @@ def errata_names(errata_text: str) -> set[str]:
 def in_errata(problem: LcbProblem, names: set[str]) -> bool:
     # AtCoder entries are problem ids; LeetCode entries are the title as a slug.
     return problem.problem_id in names or problem.title.lower().replace(" ", "-") in names
+
+
+def read_split(
+    splits_directory: pathlib.Path, raw_directory: pathlib.Path, file_names: list[str], name: str
+) -> list[LcbProblem]:
+    """The problems of data/splits/lcb_<name>.json, in the order of that list."""
+    listing = json.loads((splits_directory / f"lcb_{name}.json").read_text())
+    wanted = [entry["problem_id"] for entry in listing["problems"]]
+    wanted_ids = set(wanted)
+    found = {
+        problem.problem_id: problem
+        for problem in read_problems(raw_directory, file_names)
+        if problem.problem_id in wanted_ids
+    }
+    return [found[problem_id] for problem_id in wanted]
+
+
+def latest_before(
+    problems: Iterable[LcbProblem], cutoff: datetime.datetime, per_style: int
+) -> list[LcbProblem]:
+    """The latest problems of each style dated before the cut-off; none is in dev or test."""
+    earlier = sorted(
+        (problem for problem in problems if problem.contest_date < cutoff),
+        key=lambda problem: (problem.contest_date, problem.problem_id),
+    )
+    chosen = []
+    for style in ("functional", "stdin"):
+        chosen += [problem for problem in earlier if problem.style == style][-per_style:]
+    return chosen

@@ -77,12 +77,15 @@ make smoke    # a few QLoRA steps, then serve the base model and that adapter an
 make splits   # dev, test and APPS problem lists with their counts, under data/splits
 make test     # unit tests
 make rehearse-align  # run our test runner and the official evaluator on APPS solutions, compare
+make rehearse-job    # sample, choose and score a few problems from before the cut-off date
+make rehearse-pilot  # the whole pilot on a dozen such problems, with its summary
 ```
 
 Planned, one target per stage:
 
 ```bash
-make pilot         # S0 and S1 on dev, concurrency sweep, a 100-problem APPS trial
+make pilot         # S0 and S1 on dev, timing rounds for concurrency (written, not yet run)
+make apps-trial    # 100 random APPS problems through sampling and the filter
 make sample-train  # 8 samples for every eligible APPS problem
 make filter        # run tests, deduplicate, cap, audit
 make train         # QLoRA for the distilled model and for the unfiltered control
@@ -115,17 +118,17 @@ nacre won't:
 | 0 | Environment, pinned revisions, downloads, smoke checks for serving and QLoRA | Done |
 | 1 | Dataset readers, dev and test splits | Done |
 | 2 | Sandboxed test runner, agreement check against the official evaluator | Done |
-| **3** | **Prompts, vLLM client, code extraction, selection, cost recording** | **Next** |
-| 4 | Pilot on dev | Planned |
+| 3 | Prompts, vLLM client, code extraction, selection, cost recording | Done |
+| **4** | **Pilot on dev** | **Written and rehearsed; the run is next** |
 | 5 | Sampling and filtering on APPS | Planned |
 | 6 | QLoRA training, dev evaluation | Planned |
 | 7 | Freeze, test runs, latency runs, EvalPlus | Planned |
 | 8 | Statistics, break-even, figures | Planned |
 | 9 | Report | Planned |
 
-Departures from the plan so far: training uses one sequence per step with 16 steps accumulated, because four sequences of 2,048 tokens do not fit in 16 GB.
+Departures from the plan so far: training uses one sequence per step with 16 steps accumulated, because four sequences of 2,048 tokens do not fit in 16 GB. No stop sequence is sent, where LiveCodeBench's own vLLM runner stops at `###`; the pilot counts the replies that this would have cut.
 
-Open questions: whether single-sample jobs keep the GPU as full as eight-sample jobs, which the pilot measures before the cost of a single sample is defined; how many concurrent sequences the card holds once the desktop no longer shares it; and whether to send the stop sequence the official runner uses.
+Open questions: whether single-sample jobs keep the GPU as full as eight-sample jobs, which the pilot measures before the cost of a single sample is defined; and how many concurrent sequences the card holds once the desktop no longer shares it.
 
 ## License
 

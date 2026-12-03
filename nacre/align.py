@@ -16,22 +16,52 @@ class Item:
 
 
 def compare(ours: list[TestResult], theirs: OfficialResult) -> str:
-    """ "agree", "timing" when a timeout is involved on either side, otherwise "mismatch"."""
-    our_failure = execute.first_failure(ours)
-    if our_failure is None and theirs.passed:
+    official_failure = None if theirs.passed else (theirs.first_failure_index, theirs.failure)
+    return verdict_of(execute.first_failure(ours), official_failure)
+
+
+def verdict_of(our_failure, official_failure) -> str:
+    """ "agree", "timing" when a timeout is involved on either side, otherwise "mismatch".
+
+    Each argument is an evaluator's first failure, (test index, class), or None for a pass.
+    """
+    if our_failure is None and official_failure is None:
         return "agree"
-    if our_failure is not None and not theirs.passed:
+    if our_failure is not None and official_failure is not None:
         index, failure = our_failure
+        official_index, official_class = official_failure
         # The official evaluator has no syntax class, and after a dead process it names no test.
-        official_class = "runtime" if failure == "syntax" else failure
-        if theirs.failure == "runner_error":
+        if official_class == "runner_error":
             return "agree"
-        if (index, official_class) == (theirs.first_failure_index, theirs.failure):
+        our_class = "runtime" if failure == "syntax" else failure
+        if (index, our_class) == (official_index, official_class):
             return "agree"
-    timeout_involved = theirs.failure == "timeout" or (
-        our_failure is not None and our_failure[1] == "timeout"
-    )
-    return "timing" if timeout_involved else "mismatch"
+    classes = (our_failure and our_failure[1], official_failure and official_failure[1])
+    return "timing" if "timeout" in classes else "mismatch"
+
+
+def sample_identifier(sample: dict) -> str:
+    return f"{sample['run_id']} {sample['problem_id']} {sample['sample_index']}"
+
+
+def saved_rows(samples: list[dict]) -> list[dict]:
+    """First-run rows for check() from samples.jsonl, where a job has run both evaluators."""
+    rows = []
+    for sample in samples:
+        if sample["code"] is None:
+            continue
+        ours = None
+        if "0" in sample["test_vector"]:
+            ours = [sample["test_vector"].index("0"), sample["failure_type"]]
+        rows.append(
+            {
+                "identifier": sample_identifier(sample),
+                "verdict": verdict_of(ours, sample["official_first_failure"]),
+                "ours": ours,
+                "official": sample["official_first_failure"],
+            }
+        )
+    return rows
 
 
 def _evaluate(items: list[Item], timeout_seconds: int, workers: int) -> list[dict]:
@@ -57,17 +87,23 @@ def _evaluate(items: list[Item], timeout_seconds: int, workers: int) -> list[dic
     return rows
 
 
-def check(items: list[Item], timeout_seconds: int, workers: int) -> list[dict]:
-    """Both evaluators on every item; an item that disagrees runs once more, alone."""
-    rows = _evaluate(items, timeout_seconds, workers)
+def check(
+    items: list[Item], timeout_seconds: int, workers: int, first_run: list[dict] | None = None
+) -> list[dict]:
+    """Both evaluators on every item; an item that disagrees runs once more, alone.
+
+    first_run, one row per item, stands for the first run when a job has already made it.
+    """
+    rows = _evaluate(items, timeout_seconds, workers) if first_run is None else first_run
     for row, item in zip(rows, items):
         row["first_verdict"] = row["verdict"]
+        row["first_ours"], row["first_official"] = row["ours"], row["official"]
         if row["verdict"] == "agree":
             continue
-        first_run = (row["ours"], row["official"])
         row.update(_evaluate([item], timeout_seconds, workers=1)[0])
         # An evaluator that contradicts its own first run saw a candidate that is not deterministic.
-        if row["verdict"] == "mismatch" and first_run != (row["ours"], row["official"]):
+        changed = (row["first_ours"], row["first_official"]) != (row["ours"], row["official"])
+        if row["verdict"] == "mismatch" and changed:
             row["verdict"] = "unstable"
     return rows
 
@@ -101,9 +137,14 @@ def summary(rows: list[dict]) -> str:
     ]
     differing = [row for row in rows if row["verdict"] != "agree"]
     if differing:
-        lines += ["", "| Candidate | Verdict | Ours | Official |", "| --- | --- | --- | --- |"]
         lines += [
-            f"| {row['identifier']} | {row['verdict']} | {row['ours']} | {row['official']} |"
+            "",
+            "| Candidate | Verdict | Ours | Official | Ours, first run | Official, first run |",
+            "| --- | --- | --- | --- | --- | --- |",
+        ]
+        lines += [
+            f"| {row['identifier']} | {row['verdict']} | {row['ours']} | {row['official']} "
+            f"| {row['first_ours']} | {row['first_official']} |"
             for row in differing
         ]
     return "\n".join(lines) + "\n"

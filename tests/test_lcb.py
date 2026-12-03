@@ -190,3 +190,26 @@ def test_errata_names_match_atcoder_ids_and_leetcode_title_slugs():
     assert lcb.in_errata(problem("arc189_a", "arc189", "2024-12-08T00:00:00"), names)
     assert lcb.in_errata(leetcode, names)
     assert not lcb.in_errata(problem("abc400_a", "abc400", "2025-04-05T00:00:00"), names)
+
+
+def test_read_split_returns_the_listed_problems_in_the_listed_order(tmp_path):
+    rows = [
+        {
+            "question_title": name,
+            "question_content": "statement",
+            "platform": "atcoder",
+            "question_id": name,
+            "contest_id": "abc000",
+            "contest_date": "2024-11-09T00:00:00",
+            "starter_code": "",
+            "difficulty": "easy",
+            "public_test_cases": "[]",
+            "private_test_cases": "[]",
+            "metadata": "{}",
+        }
+        for name in ("one", "two", "three")
+    ]
+    (tmp_path / "part.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))
+    listing = {"problems": [{"problem_id": "three"}, {"problem_id": "one"}]}
+    (tmp_path / "lcb_dev.json").write_text(json.dumps(listing))
+    assert ids(lcb.read_split(tmp_path, tmp_path, ["part.jsonl"], "dev")) == ["three", "one"]
