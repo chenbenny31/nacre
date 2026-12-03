@@ -7,7 +7,7 @@ export HF_HUB_DISABLE_TELEMETRY := 1
 export DO_NOT_TRACK := 1
 export VLLM_NO_USAGE_STATS := 1
 
-.PHONY: env fetch smoke
+.PHONY: env fetch smoke splits test rehearse-align
 
 $(PYTHON):
 	uv venv --python 3.12 .venv
@@ -20,8 +20,15 @@ env: $(PYTHON)
 fetch:
 	$(PYTHON) scripts/fetch.py --config configs/pilot.yaml
 
-# The config's batch of 4 x 2048 tokens runs out of memory here; 1 x 2048 with checkpointing fits.
 smoke:
-	$(PYTHON) scripts/smoke_qlora.py --config configs/pilot.yaml --output adapters/smoke \
-		--batch-size 1 --gradient-checkpointing
+	$(PYTHON) scripts/smoke_qlora.py --config configs/pilot.yaml --output adapters/smoke
 	$(PYTHON) scripts/smoke_serve.py --config configs/pilot.yaml --adapter adapters/smoke
+
+splits:
+	$(PYTHON) -m nacre.data.splits --config configs/pilot.yaml
+
+test:
+	$(PYTHON) -m pytest -q tests
+
+rehearse-align:
+	$(PYTHON) scripts/rehearse_align.py --config configs/pilot.yaml

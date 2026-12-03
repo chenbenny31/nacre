@@ -12,11 +12,12 @@ data:
     files: [test.jsonl, test2.jsonl, test3.jsonl, test4.jsonl, test5.jsonl, test6.jsonl]
     min_contest_date: "2024-11-07"
     dev_size: 50
+    latency_size: 100
+    latency_seed: 0
   apps:
     repo: codeparrot/apps
     revision: 21e74ddf8de1a21436da12e3e653065c5213e9d1
     files: [train.jsonl]
-    min_tests: 5
 
 lcb_runner:
   url: https://github.com/LiveCodeBench/LiveCodeBench
@@ -30,6 +31,8 @@ sampling:
 
 execution:
   timeout_seconds: 6
+  # The official evaluator's default; it is also the number of physical cores here.
+  workers: 12
 
 serving:
   port: 8000
@@ -47,8 +50,10 @@ training:
   learning_rate: 1.0e-4
   scheduler: cosine
   warmup_ratio: 0.03
-  batch_size: 4
-  gradient_accumulation: 4
+  # Design §7.3 says 4 x 4; four sequences of 2,048 tokens do not fit in 16 GB, so 1 x 16.
+  batch_size: 1
+  gradient_accumulation: 16
+  gradient_checkpointing: true
   epochs: 2
   max_length: 2048
   seed: 42

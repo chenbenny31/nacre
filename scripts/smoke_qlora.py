@@ -18,7 +18,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", default=str(REPO_ROOT / "configs" / "pilot.yaml"))
     parser.add_argument("--output", required=True, help="directory for the adapter")
-    parser.add_argument("--gradient-checkpointing", action="store_true")
+    parser.add_argument("--no-gradient-checkpointing", action="store_true", help="for sizing")
     parser.add_argument("--batch-size", type=int, help="overrides the config, for sizing")
     parser.add_argument("--length", type=int, help="overrides the config, for sizing")
     arguments = parser.parse_args()
@@ -41,8 +41,11 @@ def main() -> None:
         device_map={"": 0},
     )
     loaded_mebibytes = torch.cuda.memory_allocated() / MEBIBYTE
+    gradient_checkpointing = (
+        training["gradient_checkpointing"] and not arguments.no_gradient_checkpointing
+    )
     model = prepare_model_for_kbit_training(
-        model, use_gradient_checkpointing=arguments.gradient_checkpointing
+        model, use_gradient_checkpointing=gradient_checkpointing
     )
     model = get_peft_model(
         model,
@@ -68,7 +71,7 @@ def main() -> None:
         arguments.length or training["max_length"],
     )
     accumulation = training["gradient_accumulation"]
-    print(f"gradient checkpointing      {arguments.gradient_checkpointing}")
+    print(f"gradient checkpointing      {gradient_checkpointing}")
     print(f"batch                       {batch_shape[0]} x {batch_shape[1]} tokens")
     model.train()
     torch.cuda.reset_peak_memory_stats()

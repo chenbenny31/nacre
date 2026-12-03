@@ -1,0 +1,109 @@
+"""Compare our runner with the official evaluator, candidate by candidate (design §6)."""
+
+import collections
+import dataclasses
+
+from nacre import execute, official
+from nacre.execute import Test, TestResult
+from nacre.official import OfficialResult
+
+
+@dataclasses.dataclass(frozen=True)
+class Item:
+    identifier: str
+    code: str
+    tests: tuple[Test, ...]
+
+
+def compare(ours: list[TestResult], theirs: OfficialResult) -> str:
+    """ "agree", "timing" when a timeout is involved on either side, otherwise "mismatch"."""
+    our_failure = execute.first_failure(ours)
+    if our_failure is None and theirs.passed:
+        return "agree"
+    if our_failure is not None and not theirs.passed:
+        index, failure = our_failure
+        # The official evaluator has no syntax class, and after a dead process it names no test.
+        official_class = "runtime" if failure == "syntax" else failure
+        if theirs.failure == "runner_error":
+            return "agree"
+        if (index, official_class) == (theirs.first_failure_index, theirs.failure):
+            return "agree"
+    timeout_involved = theirs.failure == "timeout" or (
+        our_failure is not None and our_failure[1] == "timeout"
+    )
+    return "timing" if timeout_involved else "mismatch"
+
+
+def _evaluate(items: list[Item], timeout_seconds: int, workers: int) -> list[dict]:
+    ours = execute.run_tests_many(
+        [(item.code, list(item.tests)) for item in items], timeout_seconds, workers
+    )
+    theirs = official.official_results(
+        [([item.code], list(item.tests)) for item in items], timeout_seconds, workers
+    )
+    rows = []
+    for item, our_results, [their_result] in zip(items, ours, theirs):
+        our_failure = execute.first_failure(our_results)
+        rows.append(
+            {
+                "identifier": item.identifier,
+                "verdict": compare(our_results, their_result),
+                "ours": list(our_failure) if our_failure else None,
+                "official": [their_result.first_failure_index, their_result.failure]
+                if not their_result.passed
+                else None,
+            }
+        )
+    return rows
+
+
+def check(items: list[Item], timeout_seconds: int, workers: int) -> list[dict]:
+    """Both evaluators on every item; an item that disagrees runs once more, alone."""
+    rows = _evaluate(items, timeout_seconds, workers)
+    for row, item in zip(rows, items):
+        row["first_verdict"] = row["verdict"]
+        if row["verdict"] == "agree":
+            continue
+        first_run = (row["ours"], row["official"])
+        row.update(_evaluate([item], timeout_seconds, workers=1)[0])
+        # An evaluator that contradicts its own first run saw a candidate that is not deterministic.
+        if row["verdict"] == "mismatch" and first_run != (row["ours"], row["official"]):
+            row["verdict"] = "unstable"
+    return rows
+
+
+def summary(rows: list[dict]) -> str:
+    """The numbers the freeze gate reads: only the last kind of difference blocks it."""
+    final = collections.Counter(row["verdict"] for row in rows)
+    first = collections.Counter(row["first_verdict"] for row in rows)
+    classes = collections.Counter(
+        (
+            row["ours"][1] if row["ours"] else "pass",
+            row["official"][1] if row["official"] else "pass",
+        )
+        for row in rows
+    )
+    lines = [
+        "| | Candidates |",
+        "| --- | --- |",
+        f"| Compared | {len(rows)} |",
+        f"| Agree on the first run | {first['agree']} |",
+        f"| Agree after running alone | {final['agree']} |",
+        f"| Differ with a timeout on either side | {final['timing']} |",
+        f"| Differ, and an evaluator contradicts its own first run | {final['unstable']} |",
+        f"| Differ otherwise (these block the freeze) | {final['mismatch']} |",
+        "",
+        "| Ours | Official | Candidates |",
+        "| --- | --- | --- |",
+    ]
+    lines += [
+        f"| {ours} | {theirs} | {count} |" for (ours, theirs), count in sorted(classes.items())
+    ]
+    differing = [row for row in rows if row["verdict"] != "agree"]
+    if differing:
+        lines += ["", "| Candidate | Verdict | Ours | Official |", "| --- | --- | --- | --- |"]
+        lines += [
+            f"| {row['identifier']} | {row['verdict']} | {row['ours']} | {row['official']} |"
+            for row in differing
+        ]
+    return "\n".join(lines) + "\n"

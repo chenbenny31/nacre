@@ -4,7 +4,7 @@ nacre asks where a fixed amount of local compute does the most good for a small 
 
 *Nacre is mother-of-pearl: a lining the animal builds from its own material, one thin layer over the last.*
 
-nacre is in early development and has no results yet; the [roadmap](#roadmap) shows what works today. It is a course project for CS6180 Generative AI, fall 2026.
+nacre is in early development and has no results yet; the [roadmap](#roadmap) shows what works today.
 
 ## The question
 
@@ -74,12 +74,14 @@ Working today:
 make env      # Python 3.12 venv, pinned packages, vLLM's precompiled kernels
 make fetch    # model, both datasets and lcb_runner at the pinned revisions (about 11 GB)
 make smoke    # a few QLoRA steps, then serve the base model and that adapter and sample from both
+make splits   # dev, test and APPS problem lists with their counts, under data/splits
+make test     # unit tests
+make rehearse-align  # run our test runner and the official evaluator on APPS solutions, compare
 ```
 
 Planned, one target per stage:
 
 ```bash
-make splits        # dev and test problem lists, committed
 make pilot         # S0 and S1 on dev, concurrency sweep, a 100-problem APPS trial
 make sample-train  # 8 samples for every eligible APPS problem
 make filter        # run tests, deduplicate, cap, audit
@@ -108,14 +110,12 @@ nacre won't:
 
 ## Roadmap
 
-Milestones are a presentation on 2026-12-04 and the report with code on 2026-12-14.
-
 | Step | Delivers | Status |
 | --- | --- | --- |
 | 0 | Environment, pinned revisions, downloads, smoke checks for serving and QLoRA | Done |
-| **1** | **Dataset readers, dev and test splits** | **Next** |
-| 2 | Sandboxed test runner, agreement check against the official evaluator | Planned |
-| 3 | Prompts, vLLM client, code extraction, selection, cost recording | Planned |
+| 1 | Dataset readers, dev and test splits | Done |
+| 2 | Sandboxed test runner, agreement check against the official evaluator | Done |
+| **3** | **Prompts, vLLM client, code extraction, selection, cost recording** | **Next** |
 | 4 | Pilot on dev | Planned |
 | 5 | Sampling and filtering on APPS | Planned |
 | 6 | QLoRA training, dev evaluation | Planned |
@@ -123,7 +123,9 @@ Milestones are a presentation on 2026-12-04 and the report with code on 2026-12-
 | 8 | Statistics, break-even, figures | Planned |
 | 9 | Report | Planned |
 
-Open questions: which of LiveCodeBench's prompt wordings to use for this model; how to read APPS expected values that are wrapped in a list; how the agreement check should treat solutions that run close to the time limit; how to time single-sample jobs so the GPU is as full as it is for eight-sample jobs; and the training batch shape, since the planned four sequences of 2,048 tokens do not fit in 16 GB.
+Departures from the plan so far: training uses one sequence per step with 16 steps accumulated, because four sequences of 2,048 tokens do not fit in 16 GB.
+
+Open questions: whether single-sample jobs keep the GPU as full as eight-sample jobs, which the pilot measures before the cost of a single sample is defined; how many concurrent sequences the card holds once the desktop no longer shares it; and whether to send the stop sequence the official runner uses.
 
 ## License
 
