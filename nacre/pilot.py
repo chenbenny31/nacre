@@ -30,8 +30,12 @@ class Planned:
 TIMING_SPLIT = "timing"
 
 
-def plan(config: dict, split: str) -> list[Planned]:
-    """Every job of the pilot, in the order it runs. Scored jobs are of the given split."""
+def plan(config: dict, split: str, timing_only: bool = False) -> list[Planned]:
+    """Every job of the pilot, in the order it runs. Scored jobs are of the given split.
+
+    A timing-only session repeats the timing rounds under a new serving condition and
+    leaves the scored jobs, whose replies are already on record, alone.
+    """
     sampling, serving, pilot = config["sampling"], config["serving"], config["pilot"]
     full = serving["concurrent_sequences"]
     single = gen.Sampling(
@@ -86,7 +90,7 @@ def plan(config: dict, split: str) -> list[Planned]:
         ]
         # The order reverses every round, so no job is always early or always late.
         planned += timing if round_number % 2 else timing[::-1]
-    return planned
+    return [item for item in planned if not (timing_only and item.scored)]
 
 
 def _output(command: list[str]) -> str:
@@ -149,9 +153,10 @@ def run(
     problems: list[lcb.LcbProblem],
     timing_problems: list[lcb.LcbProblem],
     split: str,
+    timing_only: bool = False,
 ) -> None:
     """Scored jobs sample `problems`; timing jobs sample `timing_problems` and are not scored."""
-    planned = plan(config, split)
+    planned = plan(config, split, timing_only)
     # The test runs will serve adapters, so the pilot's server has LoRA enabled as well.
     smoke_adapter = REPO_ROOT / "adapters" / "smoke"
     adapters = {"smoke": smoke_adapter} if smoke_adapter.exists() else {}
@@ -182,13 +187,17 @@ def run(
         job.evaluate(
             session / run_id, problems, execution["timeout_seconds"], execution["workers"]
         )
-    check_agreement(session, scored, problems, execution)
+    if scored:
+        check_agreement(session, scored, problems, execution)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", default=str(REPO_ROOT / "configs" / "pilot.yaml"))
     parser.add_argument("--session", required=True, help="directory of this pilot session")
+    parser.add_argument(
+        "--timing-only", action="store_true", help="the timing rounds without the scored jobs"
+    )
     parser.add_argument(
         "--rehearsal",
         action="store_true",
@@ -220,7 +229,7 @@ def main() -> None:
         problems = lcb.read_split(splits_directory, raw_directory, source["files"], "dev")
         split = "dev"
     session.mkdir(parents=True, exist_ok=True)
-    run(config, session, problems, timing_problems, split)
+    run(config, session, problems, timing_problems, split, arguments.timing_only)
 
 
 if __name__ == "__main__":

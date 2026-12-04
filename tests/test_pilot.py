@@ -32,7 +32,7 @@ def test_the_plan_scores_four_jobs_first_and_reverses_the_timing_order_every_rou
         [item.spec.run_id.split("-", 1)[1] for item in planned if item.spec.run_id.startswith(name)]
         for name in ("r1-", "r2-", "r3-")
     ]
-    assert rounds[0][0] == "single-once" and rounds[0][-1] == "multi-c512"
+    assert rounds[0][0] == "single-once" and rounds[0][-1] == "multi-c256"
     assert rounds[1] == rounds[0][::-1]
     assert rounds[2] == rounds[0]
 
@@ -46,6 +46,13 @@ def test_the_jobs_of_a_round_send_the_same_requests_and_never_a_scored_one():
     assert (passes["r1-single-once"], passes["r1-single-c64"], passes["r1-multi-c64"]) == (1, 8, 1)
     splits = {item.spec.run_id: item.spec.split for item in planned}
     assert (splits["s0"], splits["s1-t1.0"], splits["r1-single-once"]) == ("dev", "dev", "timing")
+
+
+def test_a_timing_only_plan_leaves_out_the_scored_jobs_and_nothing_else():
+    full = pilot.plan(config(), "dev")
+    timing = pilot.plan(config(), "dev", timing_only=True)
+    assert not any(item.scored for item in timing)
+    assert timing == [item for item in full if not item.scored]
 
 
 def test_the_highest_throughput_without_preemption_is_chosen():
@@ -154,3 +161,13 @@ def test_a_whole_pilot_session_runs_and_is_summarized(fake_vllm, quiet_gpu, tmp_
     assert "Ratio of the medians: **" in text
     assert "No job missed a GPU or server reading." in text
     assert "tracked_files_changed" in text and "server: fake server" in text
+
+    timing_session = tmp_path / "timing"
+    timing_session.mkdir()
+    pilot.run(small, timing_session, problems, problems[:1], "rehearsal", timing_only=True)
+    assert not (timing_session / "s0").exists()
+    assert not (timing_session / "comparisons.jsonl").exists()
+    timing_text = pilot_summary.summary(timing_session)
+    assert "This session has timing jobs only; nothing was scored." in timing_text
+    assert "## Pass rates" not in timing_text
+    assert "By the rule, single-sample jobs run with **8** concurrent sequences." in timing_text

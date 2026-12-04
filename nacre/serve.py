@@ -45,8 +45,12 @@ class Server:
             "--dtype", "bfloat16",
             # Otherwise the model's generation_config.json adds top_k and a repetition penalty.
             "--generation-config", "vllm",
-            "--gpu-memory-utilization", str(serving["gpu_memory_utilization"]),
         ]
+        # vLLM refuses to start unless this share of the card is free, whatever sizes the cache.
+        self.command += ["--gpu-memory-utilization", str(serving["gpu_memory_utilization"])]
+        if serving.get("kv_cache_memory_bytes"):
+            # A cache of fixed size: it no longer follows what the desktop holds at start.
+            self.command += ["--kv-cache-memory-bytes", str(serving["kv_cache_memory_bytes"])]
         if adapters:
             modules = [f"{name}={pathlib.Path(path).resolve()}" for name, path in adapters.items()]
             self.command += ["--enable-lora", "--lora-modules", *modules]

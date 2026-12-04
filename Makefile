@@ -7,7 +7,7 @@ export HF_HUB_DISABLE_TELEMETRY := 1
 export DO_NOT_TRACK := 1
 export VLLM_NO_USAGE_STATS := 1
 
-.PHONY: env fetch smoke splits test rehearse-align rehearse-job pilot rehearse-pilot
+.PHONY: env fetch smoke splits test rehearse-align rehearse-job pilot rehearse-pilot timing
 .PHONY: apps-trial sample-train filter rehearse-distill train rehearse-train eval-dev rehearse-eval-dev
 
 $(PYTHON):
@@ -40,6 +40,11 @@ rehearse-job:
 # SESSION is the session's directory, runs/<date>-pilot; its predictions.md must exist first.
 pilot:
 	$(PYTHON) -m nacre.pilot --config configs/pilot.yaml --session $(SESSION)
+	$(PYTHON) -m nacre.pilot_summary --session $(SESSION)
+
+# The pilot's timing rounds alone, to repeat them under a new serving condition.
+timing:
+	$(PYTHON) -m nacre.pilot --config configs/pilot.yaml --session $(SESSION) --timing-only
 	$(PYTHON) -m nacre.pilot_summary --session $(SESSION)
 
 rehearse-pilot:

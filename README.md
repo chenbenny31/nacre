@@ -36,7 +36,7 @@ LiveCodeBench problems dated 2024-11-07 or later                                
    dev (earliest 50) ── choose T₈, keep or retrain ──► freeze ──► test: {base, distilled} × {1, 8 samples} × 3 seeds
 ```
 
-**Model and serving.** The base model is `Qwen/Qwen2.5-Coder-3B-Instruct`, first published on 2024-11-06. One vLLM process serves the base weights in bf16 with the LoRA adapters attached, behind an OpenAI-compatible API. A request for S0 or S1 names the base model and a request for S2 or S3 names the adapter; nothing else differs.
+**Model and serving.** The base model is `Qwen/Qwen2.5-Coder-3B-Instruct`, first published on 2024-11-06. One vLLM process serves the base weights in bf16 with the LoRA adapters attached, behind an OpenAI-compatible API. Its KV cache has a fixed size, so the cache does not change with what the desktop holds on the same card. A request for S0 or S1 names the base model and a request for S2 or S3 names the adapter; nothing else differs.
 
 **Self-distillation.** The base model writes eight solutions to each APPS training problem that has enough tests. A solution is kept only if it passes all of that problem's tests. Kept solutions are deduplicated by their parsed form and capped at two per problem. The model is then fine-tuned once with QLoRA (4-bit NF4, rank 16) on its own full replies, explanation text included, so that a change in S2 cannot come from a change in output format.
 
@@ -80,6 +80,7 @@ make rehearse-align  # run our test runner and the official evaluator on APPS so
 make rehearse-job    # sample, choose and score a few problems from before the cut-off date
 make rehearse-pilot  # the whole pilot on a dozen such problems, with its summary
 make pilot SESSION=runs/<date>-pilot        # S0 and S1 on dev, then timing rounds for concurrency
+make timing SESSION=runs/<date>-timing      # the timing rounds alone, to repeat them after a serving change
 make apps-trial SESSION=runs/<date>-trial   # 100 random APPS problems through sampling and the filter
 make rehearse-distill  # sampling and the filter on a dozen APPS problems
 make sample-train SESSION=runs/<date>-distill  # 8 samples for every eligible APPS problem
@@ -121,7 +122,7 @@ nacre won't:
 | 1 | Dataset readers, dev and test splits | Done |
 | 2 | Sandboxed test runner, agreement check against the official evaluator | Done |
 | 3 | Prompts, vLLM client, code extraction, selection, cost recording | Done |
-| 4 | Pilot on dev | Run; the timing rounds are to be repeated once the GPU is not shared |
+| 4 | Pilot on dev | Done; the timing rounds were repeated with a KV cache of fixed size |
 | 5 | Sampling and filtering on APPS | Done |
 | 6 | QLoRA training, dev evaluation | Done |
 | **7** | **Freeze, test runs, latency runs, EvalPlus** | **Next** |
@@ -130,7 +131,7 @@ nacre won't:
 
 Departures from the plan so far: training uses one sequence per step with 16 steps accumulated, because four sequences of 2,048 tokens do not fit in 16 GB. No stop sequence is sent, where LiveCodeBench's own vLLM runner stops at `###`; the pilot counts the replies that this would have cut.
 
-Open questions: whether single-sample jobs keep the GPU as full as eight-sample jobs, which the pilot measures before the cost of a single sample is defined; and how many concurrent sequences the card holds once the desktop no longer shares it.
+Open question: whether a single-sample job of test size keeps the GPU as full as a longer one. The timing rounds ran the short job at a different concurrency from the long ones, so it is measured again before the cost of a single sample is defined.
 
 ## License
 

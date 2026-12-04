@@ -39,7 +39,8 @@ pilot:
   multi_temperature: 0.6
   # Eight passes of single-sample requests are as many sequences as one 8-sample pass.
   single_passes: 8
-  single_concurrency: [64, 128, 256]
+  # In the pilot every point from 64 up had preemptions, so the points go lower.
+  single_concurrency: [32, 48, 64, 96]
 
 distill:
   # Design §7.2: at most this many replies of a problem are trained on.
@@ -59,12 +60,17 @@ execution:
 serving:
   port: 8000
   # The desktop session held 3.4 to 5.5 GB of the 16 GB card during setup, so the server gets 70%.
+  # With the fixed cache below the share sizes nothing: vLLM only checks at start that it is free.
   gpu_memory_utilization: 0.70
+  # 2.75 GiB of KV cache whatever the desktop holds. Under the share above the cache was
+  # between 40,960 and 96,256 tokens from one start to the next. Besides its cache the server
+  # held about 7.7 GB. The start check above refuses a desktop that holds over about 5 GB.
+  kv_cache_memory_bytes: 2952790016
   # Design §8.1's assumption for throughput jobs; the pilot's sweep confirms or changes it.
   concurrent_sequences: 128
-  # Design §12 lists 16 to 128. Rehearsals were still gaining at 128, so two points go above;
-  # 16 had a quarter of the throughput at 128 and is left out to save time.
-  concurrency_sweep: [32, 64, 128, 256, 512]
+  # Design §12 lists 16 to 128. The pilot found the best throughput between 128 and 256, with
+  # preemptions at 256, so the points sit around that range.
+  concurrency_sweep: [64, 128, 192, 256]
 
 training:
   quantization: {quant_type: nf4, double_quant: true, compute_dtype: bfloat16}

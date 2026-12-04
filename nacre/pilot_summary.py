@@ -261,12 +261,6 @@ def summary(session: pathlib.Path) -> str:
     first_config = json.loads((session / jobs[0]["run_id"] / "config.json").read_text())
     groups = timing_groups(jobs, costs)
 
-    [single_scored] = [run_id for run_id in scored if costs[run_id]["group"] == "single"]
-    selections = read_jsonl(session / single_scored / "selections.jsonl")
-    single_rate = sum(selection["selected_pass"] for selection in selections) / len(selections)
-    low, high = READABLE_PASS_RATE
-    position = "inside" if low <= single_rate <= high else "OUTSIDE"
-
     sections = [
         "# Pilot summary\n\n"
         "Built by `python -m nacre.pilot_summary` from the files of this session. Do not edit.\n",
@@ -274,27 +268,12 @@ def summary(session: pathlib.Path) -> str:
         + (session / "env.txt").read_text()
         + f"server: {' '.join(first_config['server_command'])}\n"
         + f"cache: {first_config['cache_config']}\n```\n",
-        "## Pass rates of the scored jobs\n\n"
-        + table(
-            [
-                "Job", "Problems", "Delivered solution passes", "Any candidate passes",
-                *DIFFICULTIES, "Samples that pass", "all_pass / most_pass / none",
-            ],  # fmt: skip
-            pass_rows(session, scored),
-        )
-        + f"\nThe single-sample pass rate, {single_rate:.1%}, is {position} the readable range "
-        f"of {low:.0%} to {high:.0%}.\n",
-        "## Replies of the scored jobs\n\n"
-        + table(
-            [
-                "Job", "Samples", "Without code", "Cut off at max_tokens", "Fence lines not two",
-                f"Contain {OFFICIAL_STOP}", f"Code changes if cut at {OFFICIAL_STOP}",
-                "Completion tokens: mean / median / max",
-            ],  # fmt: skip
-            reply_rows(session, scored),
-        ),
-        "## Agreement of the two evaluators on the scored samples\n\n"
-        + align.summary(read_jsonl(session / "comparisons.jsonl")),
+    ]
+    if scored:
+        sections += scored_sections(session, scored, costs)
+    else:
+        sections.append("This session has timing jobs only; nothing was scored.\n")
+    sections += [
         "## Every job, in the order it ran\n\n"
         + table(
             [
@@ -321,6 +300,37 @@ def summary(session: pathlib.Path) -> str:
         "## Flags\n\n" + flag_section(jobs, costs),
     ]
     return "\n".join(sections)
+
+
+def scored_sections(session: pathlib.Path, scored: list[str], costs: dict[str, dict]) -> list[str]:
+    [single_scored] = [run_id for run_id in scored if costs[run_id]["group"] == "single"]
+    selections = read_jsonl(session / single_scored / "selections.jsonl")
+    single_rate = sum(selection["selected_pass"] for selection in selections) / len(selections)
+    low, high = READABLE_PASS_RATE
+    position = "inside" if low <= single_rate <= high else "OUTSIDE"
+    return [
+        "## Pass rates of the scored jobs\n\n"
+        + table(
+            [
+                "Job", "Problems", "Delivered solution passes", "Any candidate passes",
+                *DIFFICULTIES, "Samples that pass", "all_pass / most_pass / none",
+            ],  # fmt: skip
+            pass_rows(session, scored),
+        )
+        + f"\nThe single-sample pass rate, {single_rate:.1%}, is {position} the readable range "
+        f"of {low:.0%} to {high:.0%}.\n",
+        "## Replies of the scored jobs\n\n"
+        + table(
+            [
+                "Job", "Samples", "Without code", "Cut off at max_tokens", "Fence lines not two",
+                f"Contain {OFFICIAL_STOP}", f"Code changes if cut at {OFFICIAL_STOP}",
+                "Completion tokens: mean / median / max",
+            ],  # fmt: skip
+            reply_rows(session, scored),
+        ),
+        "## Agreement of the two evaluators on the scored samples\n\n"
+        + align.summary(read_jsonl(session / "comparisons.jsonl")),
+    ]
 
 
 def main() -> None:
