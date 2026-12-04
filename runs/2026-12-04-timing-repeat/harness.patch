@@ -1,0 +1,192 @@
+--- a/configs/pilot.yaml
++++ b/configs/pilot.yaml
+@@ -39,8 +39,9 @@
+   multi_temperature: 0.6
+   # Eight passes of single-sample requests are as many sequences as one 8-sample pass.
+   single_passes: 8
+-  # In the pilot every point from 64 up had preemptions, so the points go lower.
+-  single_concurrency: [32, 48, 64, 96]
++  # The timing session of 2026-12-04 chose 64, with preemptions at 96 in every round.
++  # The point below it stays, to see that the choice repeats.
++  single_concurrency: [48, 64]
+ 
+ distill:
+   # Design §7.2: at most this many replies of a problem are trained on.
+@@ -68,9 +69,9 @@
+   kv_cache_memory_bytes: 2952790016
+   # Design §8.1's assumption for throughput jobs; the pilot's sweep confirms or changes it.
+   concurrent_sequences: 128
+-  # Design §12 lists 16 to 128. The pilot found the best throughput between 128 and 256, with
+-  # preemptions at 256, so the points sit around that range.
+-  concurrency_sweep: [64, 128, 192, 256]
++  # Design §12 lists 16 to 128. The timing session of 2026-12-04 chose 256, within 3% of 192
++  # and without preemption. The two stay, to see that the choice repeats.
++  concurrency_sweep: [192, 256]
+ 
+ training:
+   quantization: {quant_type: nf4, double_quant: true, compute_dtype: bfloat16}
+--- a/nacre/pilot.py
++++ b/nacre/pilot.py
+@@ -54,7 +54,12 @@
+         )
+ 
+     def spec(
+-        run_id: str, shape: gen.Sampling, seed: int, concurrent_sequences: int, scored: bool
++        run_id: str,
++        shape: gen.Sampling,
++        seed: int,
++        concurrent_sequences: int,
++        scored: bool,
++        passes: int = 1,
+     ) -> Planned:
+         job_spec = job.JobSpec(
+             run_id=run_id,
+@@ -65,9 +70,7 @@
+             sampling=shape,
+             concurrent_sequences=concurrent_sequences,
+         )
+-        # Only the many-sequence single-sample timing jobs send the problem list more than once.
+-        many = not scored and shape.samples == 1 and not run_id.endswith("once")
+-        return Planned(job_spec, pilot["single_passes"] if many else 1, scored)
++        return Planned(job_spec, passes, scored)
+ 
+     planned = [spec("s0", single, pilot["seed"], full, True)]
+     planned += [
+@@ -79,9 +82,15 @@
+         seed = 100 + round_number
+         name = f"r{round_number}"
+         sweep_shape = multi(pilot["multi_temperature"])
+-        timing = [spec(f"{name}-single-once", single, seed, full, False)]
++        # A one-pass job is as short as a single-sample job on test. It runs at every point,
++        # so it is compared with the several-pass job of the same concurrency.
++        timing = [
++            spec(f"{name}-once-c{sequences}", single, seed, sequences, False)
++            for sequences in pilot["single_concurrency"]
++        ]
++        passes = pilot["single_passes"]
+         timing += [
+-            spec(f"{name}-single-c{sequences}", single, seed, sequences, False)
++            spec(f"{name}-single-c{sequences}", single, seed, sequences, False, passes)
+             for sequences in pilot["single_concurrency"]
+         ]
+         timing += [
+--- a/nacre/pilot_summary.py
++++ b/nacre/pilot_summary.py
+@@ -168,7 +168,8 @@
+ def timing_groups(jobs: list[dict], costs: dict[str, dict]) -> dict[str, dict[str, list[dict]]]:
+     """Cost rows of the timing jobs as groups[group][shape], one row per round.
+ 
+-    A timing job is named r<round>-<group>-<shape>; the shape is "once" or c<concurrency>.
++    A timing job is named r<round>-<group>-c<concurrency>; the group is once, single or multi.
++    Sessions up to 2026-12-04 have one one-pass job instead, r<round>-single-once.
+     """
+     groups = collections.defaultdict(lambda: collections.defaultdict(list))
+     for entry in jobs:
+@@ -208,11 +209,17 @@
+     return f"By the rule, {group} jobs run with **{chosen}** concurrent sequences."
+ 
+ 
+-def fill_outcome(single: dict[str, list[dict]]) -> str:
+-    chosen = choose_concurrency(by_concurrency(single))
++def fill_outcome(groups: dict[str, dict[str, list[dict]]]) -> str:
++    chosen = choose_concurrency(by_concurrency(groups["single"]))
+     if chosen is None:
+         return "No concurrency is chosen for single-sample jobs, so the comparison is not made."
+-    once, many = single["once"], single[f"c{chosen}"]
++    once, many = groups["once"].get(f"c{chosen}"), groups["single"][f"c{chosen}"]
++    if once is None:
++        # At another concurrency the ratio would mix job length with concurrency.
++        return (
++            f"This session has no one-pass job at {chosen} concurrent sequences, the "
++            "concurrency chosen for single-sample jobs, so the comparison is not made."
++        )
+     ratio = fill_ratio(once, many)
+     if fill_differs(ratio):
+         reading = (
+@@ -246,7 +253,7 @@
+         + " "
+         + concurrency_outcome("8-sample", by_concurrency(groups["multi"]))
+         + " "
+-        + fill_outcome(groups["single"])
++        + fill_outcome(groups)
+         + "\n"
+     )
+ 
+@@ -295,7 +302,7 @@
+         "## Concurrency of 8-sample jobs\n\n"
+         + concurrency_section("8-sample", by_concurrency(groups["multi"])),
+         "## Does a short single-sample job cost the same per request as a long one?\n\n"
+-        + fill_outcome(groups["single"])
++        + fill_outcome(groups)
+         + "\n",
+         "## Flags\n\n" + flag_section(jobs, costs),
+     ]
+--- a/nacre/eval_dev_summary.py
++++ b/nacre/eval_dev_summary.py
+@@ -101,9 +101,9 @@
+                     ["control (A1)", f"{control_rate:.1%}"],
+                 ],
+             )
+-            + f"\nS2 minus S0 is {distilled_rate - base_rate:+.1%}; the margin is "
+-            f"-{KEEP_MARGIN:.0%}, so {verdict}. The three S2 jobs took {dev_seconds:.0f} "
+-            "GPU-seconds (T_dev).\n",
++            + f"\nS2 minus S0 is {100 * (distilled_rate - base_rate):+.1f} points; the margin "
++            f"is -{100 * KEEP_MARGIN:.0f} points, so {verdict}. "
++            f"The three S2 jobs took {dev_seconds:.0f} GPU-seconds (T_dev).\n",
+             "## T8\n\n"
+             + table(["Temperature", "Base (S1)", "Distilled (S3)", "Mean"], temperature_rows)
+             + f"\nBy the rule T8 is **{chosen}**. On its own the base model is best at "
+--- a/tests/test_pilot.py
++++ b/tests/test_pilot.py
+@@ -32,7 +32,7 @@
+         [item.spec.run_id.split("-", 1)[1] for item in planned if item.spec.run_id.startswith(name)]
+         for name in ("r1-", "r2-", "r3-")
+     ]
+-    assert rounds[0][0] == "single-once" and rounds[0][-1] == "multi-c256"
++    assert rounds[0][0] == "once-c48" and rounds[0][-1] == "multi-c256"
+     assert rounds[1] == rounds[0][::-1]
+     assert rounds[2] == rounds[0]
+ 
+@@ -43,9 +43,12 @@
+     assert {seeds[name] for name in seeds if name.startswith("r2-")} == {102}
+     assert seeds["s0"] == seeds["s1-t0.6"] == 1
+     passes = {item.spec.run_id: item.passes for item in planned}
+-    assert (passes["r1-single-once"], passes["r1-single-c64"], passes["r1-multi-c64"]) == (1, 8, 1)
++    assert (passes["r1-once-c64"], passes["r1-single-c64"], passes["r1-multi-c256"]) == (1, 8, 1)
+     splits = {item.spec.run_id: item.spec.split for item in planned}
+-    assert (splits["s0"], splits["s1-t1.0"], splits["r1-single-once"]) == ("dev", "dev", "timing")
++    assert (splits["s0"], splits["s1-t1.0"], splits["r1-once-c64"]) == ("dev", "dev", "timing")
++    # The short job runs wherever the long one does, so the two differ in length only.
++    sequences = {item.spec.run_id: item.spec.concurrent_sequences for item in planned}
++    assert sequences["r1-once-c48"] == sequences["r1-single-c48"] == 48
+ 
+ 
+ def test_a_timing_only_plan_leaves_out_the_scored_jobs_and_nothing_else():
+@@ -81,6 +84,17 @@
+     assert not pilot_summary.fill_differs(1.09) and not pilot_summary.fill_differs(0.95)
+ 
+ 
++def test_short_and_long_jobs_are_compared_only_at_the_chosen_concurrency():
++    long_jobs = {"c48": [cost(2000, seconds=10)] * 3, "c64": [cost(2100, seconds=10)] * 3}
++    short_jobs = {"c48": [cost(1, seconds=99)] * 3, "c64": [cost(1, seconds=12)] * 3}
++    compared = pilot_summary.fill_outcome({"once": short_jobs, "single": long_jobs})
++    assert "at 64 concurrent sequences" in compared and "**1.20**, more than" in compared
++    # A session from before the short job ran at every point: its ratio would mix two things.
++    earlier = {"once": {}, "single": {**long_jobs, "once": short_jobs["c64"]}}
++    assert "no one-pass job at 64" in pilot_summary.fill_outcome(earlier)
++    assert "Ratio" not in pilot_summary.fill_outcome(earlier)
++
++
+ def test_the_time_to_a_share_of_the_tokens_leaves_out_the_tail():
+     series = [
+         {"seconds": 0.0, "server_generation_tokens": 1000.0},
+@@ -146,7 +160,8 @@
+     session.mkdir()
+     pilot.run(small, session, problems, problems[:1], "rehearsal")
+ 
+-    assert not (session / "r1-single-once" / "samples.jsonl").exists()
++    assert not (session / "r1-once-c8" / "samples.jsonl").exists()
++    assert (session / "r1-once-c8" / "responses.jsonl").exists()
+     # Timing jobs sample their own problem list: here one problem, twice in a two-pass job.
+     timed = (session / "r1-single-c8" / "responses.jsonl").read_text().splitlines()
+     assert [json.loads(line)["problem_id"] for line in timed] == ["first", "first"]
