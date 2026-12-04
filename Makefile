@@ -8,7 +8,7 @@ export DO_NOT_TRACK := 1
 export VLLM_NO_USAGE_STATS := 1
 
 .PHONY: env fetch smoke splits test rehearse-align rehearse-job pilot rehearse-pilot
-.PHONY: apps-trial sample-train filter rehearse-distill
+.PHONY: apps-trial sample-train filter rehearse-distill train rehearse-train
 
 $(PYTHON):
 	uv venv --python 3.12 .venv
@@ -62,3 +62,12 @@ rehearse-distill:
 	rm -rf runs/distill-rehearsal
 	$(PYTHON) -m nacre.distill.sample --config configs/pilot.yaml --session runs/distill-rehearsal --rehearsal
 	$(PYTHON) -m nacre.distill.filter --config configs/pilot.yaml --session runs/distill-rehearsal
+
+# The filtered set gives the distilled model, the matched control gives A1.
+train:
+	$(PYTHON) -m nacre.distill.train --config configs/pilot.yaml --session $(SESSION) --data train.jsonl --name distilled
+	$(PYTHON) -m nacre.distill.train --config configs/pilot.yaml --session $(SESSION) --data train_ctrl.jsonl --name ctrl
+
+rehearse-train:
+	rm -rf adapters/rehearsal runs/distill-rehearsal/train-rehearsal
+	$(PYTHON) -m nacre.distill.train --config configs/pilot.yaml --session runs/distill-rehearsal --data train.jsonl --name rehearsal

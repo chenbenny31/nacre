@@ -80,6 +80,9 @@ training:
   batch_size: 1
   gradient_accumulation: 16
   gradient_checkpointing: true
+  # Design §7.3 names neither; these are the values Hugging Face's Trainer starts from.
+  weight_decay: 0.0
+  max_grad_norm: 1.0
   epochs: 2
   max_length: 2048
   seed: 42

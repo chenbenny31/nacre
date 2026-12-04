@@ -10,6 +10,7 @@ runs/smoke/
 # Rehearsals check the code; they are not results. Server logs hold absolute home paths too.
 runs/*-rehearsal/
 runs/**/serve.log
+runs/**/train-make.log
 # The raw replies repeat samples.jsonl and carry the full problem statements.
 runs/**/responses.jsonl
 # Training files carry the APPS problem statements; publishing them is a separate decision.
