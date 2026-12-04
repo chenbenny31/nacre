@@ -25,7 +25,7 @@ transformers: 5.22.2
 | distilled (S2) | 21.2% |
 | control (A1) | 11.5% |
 
-S2 minus S0 is +5.8%; the margin is -3%, so the distilled model is kept. The three S2 jobs took 23 GPU-seconds (T_dev).
+S2 minus S0 is +5.8 points; the margin is -3 points, so the distilled model is kept. The three S2 jobs took 23 GPU-seconds (T_dev).
 
 ## T8
 

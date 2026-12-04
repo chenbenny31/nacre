@@ -168,7 +168,8 @@ def timing_row(run_id: str, passes: int, cost: dict, series: list[dict]) -> list
 def timing_groups(jobs: list[dict], costs: dict[str, dict]) -> dict[str, dict[str, list[dict]]]:
     """Cost rows of the timing jobs as groups[group][shape], one row per round.
 
-    A timing job is named r<round>-<group>-<shape>; the shape is "once" or c<concurrency>.
+    A timing job is named r<round>-<group>-c<concurrency>; the group is once, single or multi.
+    Sessions up to 2026-12-04 have one one-pass job instead, r<round>-single-once.
     """
     groups = collections.defaultdict(lambda: collections.defaultdict(list))
     for entry in jobs:
@@ -208,11 +209,17 @@ def concurrency_outcome(group: str, rounds_by_concurrency: dict[int, list[dict]]
     return f"By the rule, {group} jobs run with **{chosen}** concurrent sequences."
 
 
-def fill_outcome(single: dict[str, list[dict]]) -> str:
-    chosen = choose_concurrency(by_concurrency(single))
+def fill_outcome(groups: dict[str, dict[str, list[dict]]]) -> str:
+    chosen = choose_concurrency(by_concurrency(groups["single"]))
     if chosen is None:
         return "No concurrency is chosen for single-sample jobs, so the comparison is not made."
-    once, many = single["once"], single[f"c{chosen}"]
+    once, many = groups["once"].get(f"c{chosen}"), groups["single"][f"c{chosen}"]
+    if once is None:
+        # At another concurrency the ratio would mix job length with concurrency.
+        return (
+            f"This session has no one-pass job at {chosen} concurrent sequences, the "
+            "concurrency chosen for single-sample jobs, so the comparison is not made."
+        )
     ratio = fill_ratio(once, many)
     if fill_differs(ratio):
         reading = (
@@ -246,7 +253,7 @@ def flag_section(jobs: list[dict], costs: dict[str, dict]) -> str:
         + " "
         + concurrency_outcome("8-sample", by_concurrency(groups["multi"]))
         + " "
-        + fill_outcome(groups["single"])
+        + fill_outcome(groups)
         + "\n"
     )
 
@@ -295,7 +302,7 @@ def summary(session: pathlib.Path) -> str:
         "## Concurrency of 8-sample jobs\n\n"
         + concurrency_section("8-sample", by_concurrency(groups["multi"])),
         "## Does a short single-sample job cost the same per request as a long one?\n\n"
-        + fill_outcome(groups["single"])
+        + fill_outcome(groups)
         + "\n",
         "## Flags\n\n" + flag_section(jobs, costs),
     ]

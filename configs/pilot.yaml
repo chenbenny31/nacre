@@ -39,8 +39,9 @@ pilot:
   multi_temperature: 0.6
   # Eight passes of single-sample requests are as many sequences as one 8-sample pass.
   single_passes: 8
-  # In the pilot every point from 64 up had preemptions, so the points go lower.
-  single_concurrency: [32, 48, 64, 96]
+  # The timing session of 2026-12-04 chose 64, with preemptions at 96 in every round.
+  # The point below it stays, to see that the choice repeats.
+  single_concurrency: [48, 64]
 
 distill:
   # Design §7.2: at most this many replies of a problem are trained on.
@@ -68,9 +69,9 @@ serving:
   kv_cache_memory_bytes: 2952790016
   # Design §8.1's assumption for throughput jobs; the pilot's sweep confirms or changes it.
   concurrent_sequences: 128
-  # Design §12 lists 16 to 128. The pilot found the best throughput between 128 and 256, with
-  # preemptions at 256, so the points sit around that range.
-  concurrency_sweep: [64, 128, 192, 256]
+  # Design §12 lists 16 to 128. The timing session of 2026-12-04 chose 256, within 3% of 192
+  # and without preemption. The two stay, to see that the choice repeats.
+  concurrency_sweep: [192, 256]
 
 training:
   quantization: {quant_type: nf4, double_quant: true, compute_dtype: bfloat16}

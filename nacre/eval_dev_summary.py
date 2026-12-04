@@ -101,9 +101,9 @@ def summary(session: pathlib.Path, pilot_session: pathlib.Path) -> str:
                     ["control (A1)", f"{control_rate:.1%}"],
                 ],
             )
-            + f"\nS2 minus S0 is {distilled_rate - base_rate:+.1%}; the margin is "
-            f"-{KEEP_MARGIN:.0%}, so {verdict}. The three S2 jobs took {dev_seconds:.0f} "
-            "GPU-seconds (T_dev).\n",
+            + f"\nS2 minus S0 is {100 * (distilled_rate - base_rate):+.1f} points; the margin "
+            f"is -{100 * KEEP_MARGIN:.0f} points, so {verdict}. "
+            f"The three S2 jobs took {dev_seconds:.0f} GPU-seconds (T_dev).\n",
             "## T8\n\n"
             + table(["Temperature", "Base (S1)", "Distilled (S3)", "Mean"], temperature_rows)
             + f"\nBy the rule T8 is **{chosen}**. On its own the base model is best at "

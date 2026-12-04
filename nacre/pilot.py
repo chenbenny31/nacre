@@ -54,7 +54,12 @@ def plan(config: dict, split: str, timing_only: bool = False) -> list[Planned]:
         )
 
     def spec(
-        run_id: str, shape: gen.Sampling, seed: int, concurrent_sequences: int, scored: bool
+        run_id: str,
+        shape: gen.Sampling,
+        seed: int,
+        concurrent_sequences: int,
+        scored: bool,
+        passes: int = 1,
     ) -> Planned:
         job_spec = job.JobSpec(
             run_id=run_id,
@@ -65,9 +70,7 @@ def plan(config: dict, split: str, timing_only: bool = False) -> list[Planned]:
             sampling=shape,
             concurrent_sequences=concurrent_sequences,
         )
-        # Only the many-sequence single-sample timing jobs send the problem list more than once.
-        many = not scored and shape.samples == 1 and not run_id.endswith("once")
-        return Planned(job_spec, pilot["single_passes"] if many else 1, scored)
+        return Planned(job_spec, passes, scored)
 
     planned = [spec("s0", single, pilot["seed"], full, True)]
     planned += [
@@ -79,9 +82,15 @@ def plan(config: dict, split: str, timing_only: bool = False) -> list[Planned]:
         seed = 100 + round_number
         name = f"r{round_number}"
         sweep_shape = multi(pilot["multi_temperature"])
-        timing = [spec(f"{name}-single-once", single, seed, full, False)]
+        # A one-pass job is as short as a single-sample job on test. It runs at every point,
+        # so it is compared with the several-pass job of the same concurrency.
+        timing = [
+            spec(f"{name}-once-c{sequences}", single, seed, sequences, False)
+            for sequences in pilot["single_concurrency"]
+        ]
+        passes = pilot["single_passes"]
         timing += [
-            spec(f"{name}-single-c{sequences}", single, seed, sequences, False)
+            spec(f"{name}-single-c{sequences}", single, seed, sequences, False, passes)
             for sequences in pilot["single_concurrency"]
         ]
         timing += [
