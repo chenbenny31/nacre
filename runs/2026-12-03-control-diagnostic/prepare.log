@@ -1,0 +1,26 @@
+{
+ "source": {
+  "session": "2026-12-03-distill",
+  "sha256": "95e242373e23fcf94a9045b4d44eaa261034039f411c9504f46ae4a2b82cd514"
+ },
+ "swaps": [
+  {
+   "problem_id": 2120,
+   "removed_sample_index": 1,
+   "drawn_sample_index": 3,
+   "drawn_reply_passes_its_tests": false
+  }
+ ],
+ "files": {
+  "train_ctrl_swapped.jsonl": {
+   "examples": 1592,
+   "placeholder_only": 0,
+   "sha256": "37ff74c4cbb8cd0f062fe9d92e4a0491bd72f97e415a0b0e31922782a784d903"
+  },
+  "train_ctrl_repeat.jsonl": {
+   "examples": 1592,
+   "placeholder_only": 1,
+   "sha256": "95e242373e23fcf94a9045b4d44eaa261034039f411c9504f46ae4a2b82cd514"
+  }
+ }
+}

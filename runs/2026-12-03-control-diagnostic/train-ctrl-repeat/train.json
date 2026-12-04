@@ -1,0 +1,48 @@
+{
+ "train_seconds": 735.7,
+ "examples": 1592,
+ "epochs": 2,
+ "optimizer_steps": 199,
+ "tokens": 685018,
+ "reply_tokens": 178293,
+ "learning_rate": 0.0001,
+ "loss_first_tenth": 0.1299971979920213,
+ "loss_last_tenth": 0.08670991156740408,
+ "peak_memory_mebibytes": 7448,
+ "adapter_sha256": "9d1b96a65ff0e8c192a0e5397b767220d37197180386378569b64b77eb4869c7",
+ "name": "ctrl-repeat",
+ "data": "train_ctrl_repeat.jsonl",
+ "examples_over_max_length": 0,
+ "training": {
+  "quantization": {
+   "quant_type": "nf4",
+   "double_quant": true,
+   "compute_dtype": "bfloat16"
+  },
+  "lora": {
+   "rank": 16,
+   "alpha": 32,
+   "dropout": 0.05,
+   "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+   ]
+  },
+  "learning_rate": 0.0001,
+  "scheduler": "cosine",
+  "warmup_ratio": 0.03,
+  "batch_size": 1,
+  "gradient_accumulation": 16,
+  "gradient_checkpointing": true,
+  "weight_decay": 0.0,
+  "max_grad_norm": 1.0,
+  "epochs": 2,
+  "max_length": 2048,
+  "seed": 42
+ }
+}

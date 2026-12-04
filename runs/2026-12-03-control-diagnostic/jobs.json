@@ -1,0 +1,47 @@
+[
+ {
+  "run_id": "ctrl-single-s1",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "ctrl-single-s2",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "ctrl-single-s3",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "ctrl-swapped-single-s1",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "ctrl-swapped-single-s2",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "ctrl-swapped-single-s3",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "ctrl-repeat-single-s1",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "ctrl-repeat-single-s2",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "ctrl-repeat-single-s3",
+  "passes": 1,
+  "scored": true
+ }
+]
