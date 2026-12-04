@@ -1,0 +1,57 @@
+[
+ {
+  "run_id": "base-single-s2",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "base-single-s3",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "distilled-single-s1",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "distilled-single-s2",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "distilled-single-s3",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "ctrl-single-s1",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "ctrl-single-s2",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "ctrl-single-s3",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "distilled-multi-t0.2",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "distilled-multi-t0.6",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "distilled-multi-t1.0",
+  "passes": 1,
+  "scored": true
+ }
+]
