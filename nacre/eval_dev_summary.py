@@ -2,6 +2,7 @@
 
 import argparse
 import collections
+import dataclasses
 import json
 import pathlib
 
@@ -38,7 +39,28 @@ def best_temperature(rates: dict[float, float]) -> float:
     return min(temperature for temperature, rate in rates.items() if rate == max(rates.values()))
 
 
-def summary(session: pathlib.Path, pilot_session: pathlib.Path) -> str:
+@dataclasses.dataclass(frozen=True)
+class Decisions:
+    """The dev pass rates the two rules read; the summary prints them and the freeze uses them."""
+
+    base_rate: float
+    distilled_rate: float
+    control_rate: float
+    base_by_temperature: dict[float, float]
+    distilled_by_temperature: dict[float, float]
+    # T_dev: the GPU-seconds of the distilled model's single-sample jobs.
+    dev_seconds: float
+
+    @property
+    def kept(self) -> bool:
+        return keeps(self.distilled_rate, self.base_rate)
+
+    @property
+    def temperature(self) -> float:
+        return choose_temperature(self.base_by_temperature, self.distilled_by_temperature)
+
+
+def decisions(session: pathlib.Path, pilot_session: pathlib.Path) -> Decisions:
     jobs = [entry["run_id"] for entry in json.loads((session / "jobs.json").read_text())]
     costs = {run_id: read_jsonl(session / run_id / "costs.jsonl")[0] for run_id in jobs}
 
@@ -48,25 +70,37 @@ def summary(session: pathlib.Path, pilot_session: pathlib.Path) -> str:
     def single(model: str) -> list[str]:
         return [run_id for run_id in jobs if run_id.startswith(f"{model}-single-")]
 
-    base_rate = pass_rate(selections(["s0"], pilot_session) + selections(single("base")))
-    distilled_rate = pass_rate(selections(single(DISTILLED)))
-    control_rate = pass_rate(selections(single(CONTROL)))
     multi = [run_id for run_id in jobs if run_id.startswith(f"{DISTILLED}-multi-")]
-    temperatures = [costs[run_id]["temperature"] for run_id in multi]
     distilled_by_temperature = {
         costs[run_id]["temperature"]: pass_rate(selections([run_id])) for run_id in multi
     }
-    base_by_temperature = {
-        temperature: pass_rate(selections([f"s1-t{temperature}"], pilot_session))
-        for temperature in temperatures
-    }
-    chosen = choose_temperature(base_by_temperature, distilled_by_temperature)
+    return Decisions(
+        base_rate=pass_rate(selections(["s0"], pilot_session) + selections(single("base"))),
+        distilled_rate=pass_rate(selections(single(DISTILLED))),
+        control_rate=pass_rate(selections(single(CONTROL))),
+        base_by_temperature={
+            temperature: pass_rate(selections([f"s1-t{temperature}"], pilot_session))
+            for temperature in distilled_by_temperature
+        },
+        distilled_by_temperature=distilled_by_temperature,
+        dev_seconds=sum(costs[run_id]["generation_seconds"] for run_id in single(DISTILLED)),
+    )
+
+
+def summary(session: pathlib.Path, pilot_session: pathlib.Path) -> str:
+    jobs = [entry["run_id"] for entry in json.loads((session / "jobs.json").read_text())]
+    found = decisions(session, pilot_session)
+    base_rate, distilled_rate = found.base_rate, found.distilled_rate
+    control_rate, dev_seconds = found.control_rate, found.dev_seconds
+    base_by_temperature = found.base_by_temperature
+    distilled_by_temperature = found.distilled_by_temperature
+    temperatures = list(distilled_by_temperature)
+    chosen = found.temperature
     verdict = (
         "the distilled model is kept"
-        if keeps(distilled_rate, base_rate)
+        if found.kept
         else "design §7.4 allows one retraining with half the learning rate"
     )
-    dev_seconds = sum(costs[run_id]["generation_seconds"] for run_id in single(DISTILLED))
     temperature_rows = [
         [
             temperature,

@@ -9,6 +9,7 @@ export VLLM_NO_USAGE_STATS := 1
 
 .PHONY: env fetch smoke splits test rehearse-align rehearse-job pilot rehearse-pilot timing
 .PHONY: apps-trial sample-train filter rehearse-distill train rehearse-train eval-dev rehearse-eval-dev
+.PHONY: freeze eval-test rehearse-eval-test analyze latency latency-summary rehearse-latency
 
 $(PYTHON):
 	uv venv --python 3.12 .venv
@@ -86,3 +87,37 @@ rehearse-eval-dev:
 	rm -rf runs/eval-dev-rehearsal
 	$(PYTHON) -m nacre.eval_dev --config configs/pilot.yaml --session runs/eval-dev-rehearsal --rehearsal
 	$(PYTHON) -m nacre.eval_dev_summary --session runs/eval-dev-rehearsal --pilot-session runs/pilot-rehearsal
+
+# The sessions whose results fix the test split's values; TRAINED is another session that
+# trained an adapter of the test split. Commit configs/frozen.yaml and tag the commit `frozen`.
+freeze:
+	$(PYTHON) -m nacre.freeze --config configs/pilot.yaml --pilot-session $(PILOT) \
+		--eval-dev-session $(EVAL_DEV) --timing-session $(TIMING) \
+		--distill-session $(DISTILL) --training-session $(TRAINED)
+
+# Runs only what runs/test_registry.json does not show as done; a finished cell is never rerun.
+eval-test:
+	$(PYTHON) -m nacre.eval_test --session $(SESSION)
+
+rehearse-eval-test:
+	rm -rf runs/eval-test-rehearsal
+	$(PYTHON) -m nacre.eval_test --session runs/eval-test-rehearsal --rehearsal
+	$(PYTHON) -m nacre.analyze --session runs/eval-test-rehearsal
+
+# Builds the test session's summary.md: pass rates, the registered tests, break-even.
+analyze:
+	$(PYTHON) -m nacre.analyze --session $(SESSION)
+
+# One query at a time on the latency subset. Refuses while the test split is being scored.
+latency:
+	$(PYTHON) -m nacre.latency --session $(SESSION)
+
+latency-summary:
+	$(PYTHON) -m nacre.latency_summary --session $(SESSION) --test-session $(TEST)
+
+# Pass rates come from runs/eval-test-rehearsal, so make rehearse-eval-test goes first.
+rehearse-latency:
+	rm -rf runs/latency-rehearsal
+	$(PYTHON) -m nacre.latency --session runs/latency-rehearsal --rehearsal
+	$(PYTHON) -m nacre.latency_summary --session runs/latency-rehearsal \
+		--test-session runs/eval-test-rehearsal

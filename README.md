@@ -53,7 +53,7 @@ LiveCodeBench problems dated 2024-11-07 or later                                
 | Tuning (T₈, whether to retrain) | scores on the dev split | `configs/frozen.yaml` | any test-split result |
 | Filter audit | the other half of an APPS problem's tests | the result tables only | — |
 
-Three mechanisms keep these apart. The selection code takes only public-test results as input, and hidden tests run after the choice is saved. Training problems come from APPS and evaluation problems from contests held after the model's release, with a duplicate check on the problem statements. Each test cell (model × sampling × seed) runs once: a registry refuses to rerun a finished cell, and the test runs only from a commit tagged `frozen`.
+Three mechanisms keep these apart. The selection code takes only public-test results as input, and hidden tests run after the choice is saved. Training problems come from APPS and evaluation problems from contests held after the model's release, with a duplicate check on the problem statements. Each test cell (model × sampling × seed) runs once: a registry refuses to rerun a finished cell, and the test runs only while every frozen file matches the commit tagged `frozen`.
 
 **Execution.** Generated code runs in a subprocess under `bwrap` with no network, a memory cap, a per-test timeout, and a temporary working directory. LiveCodeBench's own evaluator produces the final scores. It stops at a solution's first failing test, so a second runner with the same comparison rules runs every test wherever the full pass/fail record is needed: counting public tests passed, and comparing how candidates behave.
 
@@ -88,23 +88,27 @@ make filter SESSION=runs/<date>-distill        # run tests, deduplicate, cap, au
 make train SESSION=runs/<date>-distill         # QLoRA for the distilled model and for the control
 make rehearse-eval-dev  # the dev evaluation on a dozen problems from before the cut-off date
 make eval-dev SESSION=runs/<date>-eval-dev PILOT=runs/<date>-pilot  # keep-or-retrain check, choose T₈
+make freeze PILOT=... EVAL_DEV=... TIMING=... DISTILL=... TRAINED=...  # write configs/frozen.yaml from those sessions
+make rehearse-eval-test  # the test runner and its analysis on a dozen problems from before the cut-off date
+make eval-test SESSION=runs/<date>-eval-test  # 4 models × 2 sampling modes × 3 seeds, each cell once
+make analyze SESSION=runs/<date>-eval-test    # pass rates, the three registered tests, break-even
+make rehearse-latency  # latency mode and its summary on a dozen problems from before the cut-off date
+make latency SESSION=runs/<date>-latency  # S0 to S3, one query at a time, on a fixed 100-problem subset
+make latency-summary SESSION=runs/<date>-latency TEST=runs/<date>-eval-test  # waits, break-even in waiting time
 ```
 
 Planned, one target per stage:
 
 ```bash
-make freeze        # write configs/frozen.yaml
-make eval-test     # 3 models × 2 sampling modes × 3 seeds, each cell once
-make latency       # one problem at a time on a fixed 100-problem subset
 make evalplus      # HumanEval+ and MBPP+ regression check
-make analyze       # statistics, break-even, figures
+make figures       # break-even figures for the report
 ```
 
 Needs: Linux, an NVIDIA GPU with 16 GB and a current driver, [`uv`](https://docs.astral.sh/uv/), `bwrap`, and about 30 GB of disk. Revisions of the model, the datasets and the evaluator are pinned in [configs/pilot.yaml](configs/pilot.yaml).
 
 ## Scope
 
-In scope: one base model and one round of QLoRA self-distillation; single-file Python problems, both function-call and stdin/stdout; pass rate, GPU-seconds and wait time by difficulty; the break-even analysis; a regression check on HumanEval+ and MBPP+; and one control, a model trained on the same problems with replies drawn without looking at test results.
+In scope: one base model and one round of QLoRA self-distillation; single-file Python problems, both function-call and stdin/stdout; pass rate, GPU-seconds and wait time by difficulty; the break-even analysis; a regression check on HumanEval+ and MBPP+; and one control, a model trained on the same problems with replies drawn without looking at test results. A second control, outside the plan, is the same without one training example that made the first one echo the prompt.
 
 nacre won't:
 
@@ -125,8 +129,8 @@ nacre won't:
 | 4 | Pilot on dev | Done; the timing rounds were repeated with a KV cache of fixed size |
 | 5 | Sampling and filtering on APPS | Done |
 | 6 | QLoRA training, dev evaluation | Done |
-| **7** | **Freeze, test runs, latency runs, EvalPlus** | **Next** |
-| 8 | Statistics, break-even, figures | Planned |
+| **7** | **Freeze, test runs, latency runs, EvalPlus** | **Freeze, test runner and latency mode done; EvalPlus next** |
+| 8 | Statistics, break-even, figures | Statistics and break-even done; figures planned |
 | 9 | Report | Planned |
 
 Departures from the plan so far: training uses one sequence per step with 16 steps accumulated, because four sequences of 2,048 tokens do not fit in 16 GB. No stop sequence is sent, where LiveCodeBench's own vLLM runner stops at `###`; the pilot counts the replies that this would have cut.

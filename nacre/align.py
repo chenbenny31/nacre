@@ -108,7 +108,12 @@ def check(
     return rows
 
 
-def summary(rows: list[dict]) -> str:
+def blocking(rows: list[dict]) -> int:
+    """Differences that neither a timeout nor an unstable candidate explains."""
+    return sum(row["verdict"] == "mismatch" for row in rows)
+
+
+def summary(rows: list[dict], unexplained: str = "these block the freeze") -> str:
     """The numbers the freeze gate reads: only the last kind of difference blocks it."""
     final = collections.Counter(row["verdict"] for row in rows)
     first = collections.Counter(row["first_verdict"] for row in rows)
@@ -127,7 +132,7 @@ def summary(rows: list[dict]) -> str:
         f"| Agree after running alone | {final['agree']} |",
         f"| Differ with a timeout on either side | {final['timing']} |",
         f"| Differ, and an evaluator contradicts its own first run | {final['unstable']} |",
-        f"| Differ otherwise (these block the freeze) | {final['mismatch']} |",
+        f"| Differ otherwise ({unexplained}) | {final['mismatch']} |",
         "",
         "| Ours | Official | Candidates |",
         "| --- | --- | --- |",

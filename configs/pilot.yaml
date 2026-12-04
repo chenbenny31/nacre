@@ -53,6 +53,16 @@ distill:
   trial_seed: 0
   control_seed: 0
 
+test:
+  # Served name of each adapter on the test split, and what it is in the report.
+  # `ctrl-swapped` is outside the plan: `ctrl` trained again without one placeholder-only reply.
+  adapters:
+    distilled: S2 and S3
+    ctrl: A1, the control of the plan
+    ctrl-swapped: a second control, outside the plan
+  # Latency mode runs one seed (design §8.1).
+  latency_seed: 1
+
 execution:
   timeout_seconds: 6
   # The official evaluator's default; it is also the number of physical cores here.

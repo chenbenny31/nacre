@@ -239,6 +239,29 @@ def fill_outcome(groups: dict[str, dict[str, list[dict]]]) -> str:
     )
 
 
+def read_costs(session: pathlib.Path) -> tuple[list[dict], dict[str, dict]]:
+    """A session's job list and the cost row of each job."""
+    jobs = json.loads((session / "jobs.json").read_text())
+    costs = {
+        entry["run_id"]: read_jsonl(session / entry["run_id"] / "costs.jsonl")[0] for entry in jobs
+    }
+    return jobs, costs
+
+
+def timing_choices(session: pathlib.Path) -> dict:
+    """What a timing session decides: each kind's concurrency, and the short-to-long ratio."""
+    jobs, costs = read_costs(session)
+    groups = timing_groups(jobs, costs)
+    single = choose_concurrency(by_concurrency(groups["single"]))
+    once = groups["once"].get(f"c{single}")
+    return {
+        "single": single,
+        "multi": choose_concurrency(by_concurrency(groups["multi"])),
+        "fill_ratio": None if once is None else fill_ratio(once, groups["single"][f"c{single}"]),
+        "missed_readings": sum(cost["missed_samples"] for cost in costs.values()),
+    }
+
+
 def flag_section(jobs: list[dict], costs: dict[str, dict]) -> str:
     flagged = [run_id for run_id, cost in costs.items() if cost["missed_samples"]]
     if not flagged:
@@ -259,10 +282,7 @@ def flag_section(jobs: list[dict], costs: dict[str, dict]) -> str:
 
 
 def summary(session: pathlib.Path) -> str:
-    jobs = json.loads((session / "jobs.json").read_text())
-    costs = {
-        entry["run_id"]: read_jsonl(session / entry["run_id"] / "costs.jsonl")[0] for entry in jobs
-    }
+    jobs, costs = read_costs(session)
     passes = {entry["run_id"]: entry["passes"] for entry in jobs}
     scored = [entry["run_id"] for entry in jobs if entry["scored"]]
     first_config = json.loads((session / jobs[0]["run_id"] / "config.json").read_text())
