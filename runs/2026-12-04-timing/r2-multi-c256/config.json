@@ -1,0 +1,184 @@
+{
+ "job": {
+  "run_id": "r2-multi-c256",
+  "split": "timing",
+  "model": "base",
+  "group": "multi",
+  "seed": 102,
+  "sampling": {
+   "samples": 8,
+   "temperature": 0.6,
+   "top_p": 0.95,
+   "max_tokens": 2000
+  },
+  "concurrent_sequences": 256,
+  "mode": "throughput"
+ },
+ "config": {
+  "model": {
+   "repo": "Qwen/Qwen2.5-Coder-3B-Instruct",
+   "revision": "488639f1ff808d1d3d0ba301aef8c11461451ec5"
+  },
+  "data": {
+   "lcb": {
+    "repo": "livecodebench/code_generation_lite",
+    "revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
+    "files": [
+     "test.jsonl",
+     "test2.jsonl",
+     "test3.jsonl",
+     "test4.jsonl",
+     "test5.jsonl",
+     "test6.jsonl"
+    ],
+    "min_contest_date": "2024-11-07",
+    "dev_size": 50,
+    "latency_size": 100,
+    "latency_seed": 0
+   },
+   "apps": {
+    "repo": "codeparrot/apps",
+    "revision": "21e74ddf8de1a21436da12e3e653065c5213e9d1",
+    "files": [
+     "train.jsonl"
+    ]
+   }
+  },
+  "lcb_runner": {
+   "url": "https://github.com/LiveCodeBench/LiveCodeBench",
+   "commit": "28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24"
+  },
+  "sampling": {
+   "single": {
+    "n": 1,
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "max_tokens": 2000
+   },
+   "multi": {
+    "n": 8,
+    "temperatures": [
+     0.2,
+     0.6,
+     1.0
+    ],
+    "top_p": 0.95,
+    "max_tokens": 2000
+   },
+   "train": {
+    "n": 8,
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "max_tokens": 2000,
+    "seed": 0
+   },
+   "seeds": [
+    1,
+    2,
+    3
+   ]
+  },
+  "pilot": {
+   "seed": 1,
+   "timing_rounds": 3,
+   "timing_problems_per_style": 113,
+   "multi_temperature": 0.6,
+   "single_passes": 8,
+   "single_concurrency": [
+    32,
+    48,
+    64,
+    96
+   ]
+  },
+  "distill": {
+   "max_per_problem": 2,
+   "min_training_samples": 1000,
+   "trial_problems": 100,
+   "trial_seed": 0,
+   "control_seed": 0
+  },
+  "execution": {
+   "timeout_seconds": 6,
+   "workers": 12
+  },
+  "serving": {
+   "port": 8000,
+   "gpu_memory_utilization": 0.7,
+   "kv_cache_memory_bytes": 2952790016,
+   "concurrent_sequences": 128,
+   "concurrency_sweep": [
+    64,
+    128,
+    192,
+    256
+   ]
+  },
+  "training": {
+   "quantization": {
+    "quant_type": "nf4",
+    "double_quant": true,
+    "compute_dtype": "bfloat16"
+   },
+   "lora": {
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+     "q_proj",
+     "k_proj",
+     "v_proj",
+     "o_proj",
+     "gate_proj",
+     "up_proj",
+     "down_proj"
+    ]
+   },
+   "learning_rate": 0.0001,
+   "scheduler": "cosine",
+   "warmup_ratio": 0.03,
+   "batch_size": 1,
+   "gradient_accumulation": 16,
+   "gradient_checkpointing": true,
+   "weight_decay": 0.0,
+   "max_grad_norm": 1.0,
+   "epochs": 2,
+   "max_length": 2048,
+   "seed": 42
+  }
+ },
+ "server_command": [
+  "./.venv/bin/vllm",
+  "serve",
+  "Qwen/Qwen2.5-Coder-3B-Instruct",
+  "--revision",
+  "488639f1ff808d1d3d0ba301aef8c11461451ec5",
+  "--served-model-name",
+  "base",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8000",
+  "--dtype",
+  "bfloat16",
+  "--generation-config",
+  "vllm",
+  "--gpu-memory-utilization",
+  "0.7",
+  "--kv-cache-memory-bytes",
+  "2952790016",
+  "--enable-lora",
+  "--lora-modules",
+  "smoke=./adapters/smoke",
+  "--max-lora-rank",
+  "16"
+ ],
+ "cache_config": {
+  "enable_prefix_caching": "True",
+  "gpu_memory_utilization": "0.7",
+  "kv_cache_size_tokens": "80064",
+  "num_gpu_blocks": "1251",
+  "block_size": "64"
+ },
+ "passes": 1
+}

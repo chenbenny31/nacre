@@ -1,0 +1,320 @@
+diff --git a/Makefile b/Makefile
+index 962417a..88b730f 100644
+--- a/Makefile
++++ b/Makefile
+@@ -7,7 +7,7 @@ export HF_HUB_DISABLE_TELEMETRY := 1
+ export DO_NOT_TRACK := 1
+ export VLLM_NO_USAGE_STATS := 1
+ 
+-.PHONY: env fetch smoke splits test rehearse-align rehearse-job pilot rehearse-pilot
++.PHONY: env fetch smoke splits test rehearse-align rehearse-job pilot rehearse-pilot timing
+ .PHONY: apps-trial sample-train filter rehearse-distill train rehearse-train eval-dev rehearse-eval-dev
+ 
+ $(PYTHON):
+@@ -42,6 +42,11 @@ pilot:
+ 	$(PYTHON) -m nacre.pilot --config configs/pilot.yaml --session $(SESSION)
+ 	$(PYTHON) -m nacre.pilot_summary --session $(SESSION)
+ 
++# The pilot's timing rounds alone, to repeat them under a new serving condition.
++timing:
++	$(PYTHON) -m nacre.pilot --config configs/pilot.yaml --session $(SESSION) --timing-only
++	$(PYTHON) -m nacre.pilot_summary --session $(SESSION)
++
+ rehearse-pilot:
+ 	rm -rf runs/pilot-rehearsal
+ 	$(PYTHON) -m nacre.pilot --config configs/pilot.yaml --session runs/pilot-rehearsal --rehearsal
+diff --git a/configs/pilot.yaml b/configs/pilot.yaml
+index fa978bf..38d75a8 100644
+--- a/configs/pilot.yaml
++++ b/configs/pilot.yaml
+@@ -39,7 +39,8 @@ pilot:
+   multi_temperature: 0.6
+   # Eight passes of single-sample requests are as many sequences as one 8-sample pass.
+   single_passes: 8
+-  single_concurrency: [64, 128, 256]
++  # In the pilot every point from 64 up had preemptions, so the points go lower.
++  single_concurrency: [32, 48, 64, 96]
+ 
+ distill:
+   # Design §7.2: at most this many replies of a problem are trained on.
+@@ -59,12 +60,17 @@ execution:
+ serving:
+   port: 8000
+   # The desktop session held 3.4 to 5.5 GB of the 16 GB card during setup, so the server gets 70%.
++  # With the fixed cache below the share sizes nothing: vLLM only checks at start that it is free.
+   gpu_memory_utilization: 0.70
++  # 2.75 GiB of KV cache whatever the desktop holds. Under the share above the cache was
++  # between 40,960 and 96,256 tokens from one start to the next. Besides its cache the server
++  # held about 7.7 GB. The start check above refuses a desktop that holds over about 5 GB.
++  kv_cache_memory_bytes: 2952790016
+   # Design §8.1's assumption for throughput jobs; the pilot's sweep confirms or changes it.
+   concurrent_sequences: 128
+-  # Design §12 lists 16 to 128. Rehearsals were still gaining at 128, so two points go above;
+-  # 16 had a quarter of the throughput at 128 and is left out to save time.
+-  concurrency_sweep: [32, 64, 128, 256, 512]
++  # Design §12 lists 16 to 128. The pilot found the best throughput between 128 and 256, with
++  # preemptions at 256, so the points sit around that range.
++  concurrency_sweep: [64, 128, 192, 256]
+ 
+ training:
+   quantization: {quant_type: nf4, double_quant: true, compute_dtype: bfloat16}
+diff --git a/nacre/pilot.py b/nacre/pilot.py
+index 5d39ae0..4d87536 100644
+--- a/nacre/pilot.py
++++ b/nacre/pilot.py
+@@ -30,8 +30,12 @@ class Planned:
+ TIMING_SPLIT = "timing"
+ 
+ 
+-def plan(config: dict, split: str) -> list[Planned]:
+-    """Every job of the pilot, in the order it runs. Scored jobs are of the given split."""
++def plan(config: dict, split: str, timing_only: bool = False) -> list[Planned]:
++    """Every job of the pilot, in the order it runs. Scored jobs are of the given split.
++
++    A timing-only session repeats the timing rounds under a new serving condition and
++    leaves the scored jobs, whose replies are already on record, alone.
++    """
+     sampling, serving, pilot = config["sampling"], config["serving"], config["pilot"]
+     full = serving["concurrent_sequences"]
+     single = gen.Sampling(
+@@ -86,7 +90,7 @@ def plan(config: dict, split: str) -> list[Planned]:
+         ]
+         # The order reverses every round, so no job is always early or always late.
+         planned += timing if round_number % 2 else timing[::-1]
+-    return planned
++    return [item for item in planned if not (timing_only and item.scored)]
+ 
+ 
+ def _output(command: list[str]) -> str:
+@@ -149,9 +153,10 @@ def run(
+     problems: list[lcb.LcbProblem],
+     timing_problems: list[lcb.LcbProblem],
+     split: str,
++    timing_only: bool = False,
+ ) -> None:
+     """Scored jobs sample `problems`; timing jobs sample `timing_problems` and are not scored."""
+-    planned = plan(config, split)
++    planned = plan(config, split, timing_only)
+     # The test runs will serve adapters, so the pilot's server has LoRA enabled as well.
+     smoke_adapter = REPO_ROOT / "adapters" / "smoke"
+     adapters = {"smoke": smoke_adapter} if smoke_adapter.exists() else {}
+@@ -182,13 +187,17 @@ def run(
+         job.evaluate(
+             session / run_id, problems, execution["timeout_seconds"], execution["workers"]
+         )
+-    check_agreement(session, scored, problems, execution)
++    if scored:
++        check_agreement(session, scored, problems, execution)
+ 
+ 
+ def main() -> None:
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--config", default=str(REPO_ROOT / "configs" / "pilot.yaml"))
+     parser.add_argument("--session", required=True, help="directory of this pilot session")
++    parser.add_argument(
++        "--timing-only", action="store_true", help="the timing rounds without the scored jobs"
++    )
+     parser.add_argument(
+         "--rehearsal",
+         action="store_true",
+@@ -220,7 +229,7 @@ def main() -> None:
+         problems = lcb.read_split(splits_directory, raw_directory, source["files"], "dev")
+         split = "dev"
+     session.mkdir(parents=True, exist_ok=True)
+-    run(config, session, problems, timing_problems, split)
++    run(config, session, problems, timing_problems, split, arguments.timing_only)
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/nacre/pilot_summary.py b/nacre/pilot_summary.py
+index 6c5bbdd..2999c3e 100644
+--- a/nacre/pilot_summary.py
++++ b/nacre/pilot_summary.py
+@@ -261,12 +261,6 @@ def summary(session: pathlib.Path) -> str:
+     first_config = json.loads((session / jobs[0]["run_id"] / "config.json").read_text())
+     groups = timing_groups(jobs, costs)
+ 
+-    [single_scored] = [run_id for run_id in scored if costs[run_id]["group"] == "single"]
+-    selections = read_jsonl(session / single_scored / "selections.jsonl")
+-    single_rate = sum(selection["selected_pass"] for selection in selections) / len(selections)
+-    low, high = READABLE_PASS_RATE
+-    position = "inside" if low <= single_rate <= high else "OUTSIDE"
+-
+     sections = [
+         "# Pilot summary\n\n"
+         "Built by `python -m nacre.pilot_summary` from the files of this session. Do not edit.\n",
+@@ -274,27 +268,12 @@ def summary(session: pathlib.Path) -> str:
+         + (session / "env.txt").read_text()
+         + f"server: {' '.join(first_config['server_command'])}\n"
+         + f"cache: {first_config['cache_config']}\n```\n",
+-        "## Pass rates of the scored jobs\n\n"
+-        + table(
+-            [
+-                "Job", "Problems", "Delivered solution passes", "Any candidate passes",
+-                *DIFFICULTIES, "Samples that pass", "all_pass / most_pass / none",
+-            ],  # fmt: skip
+-            pass_rows(session, scored),
+-        )
+-        + f"\nThe single-sample pass rate, {single_rate:.1%}, is {position} the readable range "
+-        f"of {low:.0%} to {high:.0%}.\n",
+-        "## Replies of the scored jobs\n\n"
+-        + table(
+-            [
+-                "Job", "Samples", "Without code", "Cut off at max_tokens", "Fence lines not two",
+-                f"Contain {OFFICIAL_STOP}", f"Code changes if cut at {OFFICIAL_STOP}",
+-                "Completion tokens: mean / median / max",
+-            ],  # fmt: skip
+-            reply_rows(session, scored),
+-        ),
+-        "## Agreement of the two evaluators on the scored samples\n\n"
+-        + align.summary(read_jsonl(session / "comparisons.jsonl")),
++    ]
++    if scored:
++        sections += scored_sections(session, scored, costs)
++    else:
++        sections.append("This session has timing jobs only; nothing was scored.\n")
++    sections += [
+         "## Every job, in the order it ran\n\n"
+         + table(
+             [
+@@ -323,6 +302,37 @@ def summary(session: pathlib.Path) -> str:
+     return "\n".join(sections)
+ 
+ 
++def scored_sections(session: pathlib.Path, scored: list[str], costs: dict[str, dict]) -> list[str]:
++    [single_scored] = [run_id for run_id in scored if costs[run_id]["group"] == "single"]
++    selections = read_jsonl(session / single_scored / "selections.jsonl")
++    single_rate = sum(selection["selected_pass"] for selection in selections) / len(selections)
++    low, high = READABLE_PASS_RATE
++    position = "inside" if low <= single_rate <= high else "OUTSIDE"
++    return [
++        "## Pass rates of the scored jobs\n\n"
++        + table(
++            [
++                "Job", "Problems", "Delivered solution passes", "Any candidate passes",
++                *DIFFICULTIES, "Samples that pass", "all_pass / most_pass / none",
++            ],  # fmt: skip
++            pass_rows(session, scored),
++        )
++        + f"\nThe single-sample pass rate, {single_rate:.1%}, is {position} the readable range "
++        f"of {low:.0%} to {high:.0%}.\n",
++        "## Replies of the scored jobs\n\n"
++        + table(
++            [
++                "Job", "Samples", "Without code", "Cut off at max_tokens", "Fence lines not two",
++                f"Contain {OFFICIAL_STOP}", f"Code changes if cut at {OFFICIAL_STOP}",
++                "Completion tokens: mean / median / max",
++            ],  # fmt: skip
++            reply_rows(session, scored),
++        ),
++        "## Agreement of the two evaluators on the scored samples\n\n"
++        + align.summary(read_jsonl(session / "comparisons.jsonl")),
++    ]
++
++
+ def main() -> None:
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--session", required=True, help="directory of the pilot session")
+diff --git a/nacre/serve.py b/nacre/serve.py
+index 02d5f10..20808a7 100644
+--- a/nacre/serve.py
++++ b/nacre/serve.py
+@@ -45,8 +45,12 @@ class Server:
+             "--dtype", "bfloat16",
+             # Otherwise the model's generation_config.json adds top_k and a repetition penalty.
+             "--generation-config", "vllm",
+-            "--gpu-memory-utilization", str(serving["gpu_memory_utilization"]),
+         ]
++        # vLLM refuses to start unless this share of the card is free, whatever sizes the cache.
++        self.command += ["--gpu-memory-utilization", str(serving["gpu_memory_utilization"])]
++        if serving.get("kv_cache_memory_bytes"):
++            # A cache of fixed size: it no longer follows what the desktop holds at start.
++            self.command += ["--kv-cache-memory-bytes", str(serving["kv_cache_memory_bytes"])]
+         if adapters:
+             modules = [f"{name}={pathlib.Path(path).resolve()}" for name, path in adapters.items()]
+             self.command += ["--enable-lora", "--lora-modules", *modules]
+diff --git a/tests/test_pilot.py b/tests/test_pilot.py
+index 66a0972..da0a633 100644
+--- a/tests/test_pilot.py
++++ b/tests/test_pilot.py
+@@ -32,7 +32,7 @@ def test_the_plan_scores_four_jobs_first_and_reverses_the_timing_order_every_rou
+         [item.spec.run_id.split("-", 1)[1] for item in planned if item.spec.run_id.startswith(name)]
+         for name in ("r1-", "r2-", "r3-")
+     ]
+-    assert rounds[0][0] == "single-once" and rounds[0][-1] == "multi-c512"
++    assert rounds[0][0] == "single-once" and rounds[0][-1] == "multi-c256"
+     assert rounds[1] == rounds[0][::-1]
+     assert rounds[2] == rounds[0]
+ 
+@@ -48,6 +48,13 @@ def test_the_jobs_of_a_round_send_the_same_requests_and_never_a_scored_one():
+     assert (splits["s0"], splits["s1-t1.0"], splits["r1-single-once"]) == ("dev", "dev", "timing")
+ 
+ 
++def test_a_timing_only_plan_leaves_out_the_scored_jobs_and_nothing_else():
++    full = pilot.plan(config(), "dev")
++    timing = pilot.plan(config(), "dev", timing_only=True)
++    assert not any(item.scored for item in timing)
++    assert timing == [item for item in full if not item.scored]
++
++
+ def test_the_highest_throughput_without_preemption_is_chosen():
+     rounds = {16: [cost(900), cost(1000), cost(1100)], 32: [cost(1900), cost(2000), cost(2100)]}
+     assert pilot_summary.choose_concurrency(rounds) == 32
+@@ -154,3 +161,13 @@ def test_a_whole_pilot_session_runs_and_is_summarized(fake_vllm, quiet_gpu, tmp_
+     assert "Ratio of the medians: **" in text
+     assert "No job missed a GPU or server reading." in text
+     assert "tracked_files_changed" in text and "server: fake server" in text
++
++    timing_session = tmp_path / "timing"
++    timing_session.mkdir()
++    pilot.run(small, timing_session, problems, problems[:1], "rehearsal", timing_only=True)
++    assert not (timing_session / "s0").exists()
++    assert not (timing_session / "comparisons.jsonl").exists()
++    timing_text = pilot_summary.summary(timing_session)
++    assert "This session has timing jobs only; nothing was scored." in timing_text
++    assert "## Pass rates" not in timing_text
++    assert "By the rule, single-sample jobs run with **8** concurrent sequences." in timing_text
+diff --git a/tests/test_serve.py b/tests/test_serve.py
+new file mode 100644
+index 0000000..e79e498
+--- /dev/null
++++ b/tests/test_serve.py
+@@ -0,0 +1,38 @@
++import pathlib
++
++import yaml
++
++from nacre import serve
++from nacre.execute import REPO_ROOT
++
++
++def command(**serving) -> list[str]:
++    config = yaml.safe_load((REPO_ROOT / "configs" / "pilot.yaml").read_text())
++    config["serving"].update(serving)
++    adapters = {"distilled": REPO_ROOT / "adapters" / "distilled"}
++    return serve.Server(config, adapters, pathlib.Path("serve.log")).command
++
++
++def test_a_fixed_cache_is_passed_beside_the_memory_share_vllm_checks_at_start():
++    fixed = command(kv_cache_memory_bytes=2952790016)
++    assert fixed[fixed.index("--kv-cache-memory-bytes") + 1] == "2952790016"
++    assert fixed[fixed.index("--gpu-memory-utilization") + 1] == "0.7"
++    shared = command(kv_cache_memory_bytes=None)
++    assert shared[shared.index("--gpu-memory-utilization") + 1] == "0.7"
++    assert "--kv-cache-memory-bytes" not in shared
++
++
++def test_the_command_serves_the_base_model_and_each_adapter_without_model_defaults():
++    built = command()
++    assert built[built.index("--served-model-name") + 1] == "base"
++    assert built[built.index("--generation-config") + 1] == "vllm"
++    assert built[built.index("--lora-modules") + 1].startswith("distilled=")
++
++
++def test_the_recorded_command_holds_no_absolute_path_of_this_machine():
++    config = yaml.safe_load((REPO_ROOT / "configs" / "pilot.yaml").read_text())
++    adapters = {"distilled": REPO_ROOT / "adapters" / "distilled"}
++    recorded = serve.Server(config, adapters, pathlib.Path("serve.log")).recorded_command()
++    assert not any(str(pathlib.Path.home()) in part for part in recorded)
++    [modules] = [part for part in recorded if part.startswith("distilled=")]
++    assert modules.endswith("adapters/distilled")

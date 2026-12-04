@@ -1,0 +1,137 @@
+[
+ {
+  "run_id": "r1-single-once",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r1-single-c32",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "r1-single-c48",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "r1-single-c64",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "r1-single-c96",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "r1-multi-c64",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r1-multi-c128",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r1-multi-c192",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r1-multi-c256",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r2-multi-c256",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r2-multi-c192",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r2-multi-c128",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r2-multi-c64",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r2-single-c96",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "r2-single-c64",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "r2-single-c48",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "r2-single-c32",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "r2-single-once",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r3-single-once",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r3-single-c32",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "r3-single-c48",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "r3-single-c64",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "r3-single-c96",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "r3-multi-c64",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r3-multi-c128",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r3-multi-c192",
+  "passes": 1,
+  "scored": false
+ },
+ {
+  "run_id": "r3-multi-c256",
+  "passes": 1,
+  "scored": false
+ }
+]
