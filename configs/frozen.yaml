@@ -1,0 +1,235 @@
+# Written by `python -m nacre.freeze` on 2026-12-04. Do not edit.
+# The test split is run from this file only, at the commit tagged `frozen` (design §12).
+
+model:
+  repo: Qwen/Qwen2.5-Coder-3B-Instruct
+  revision: 488639f1ff808d1d3d0ba301aef8c11461451ec5
+data:
+  lcb:
+    repo: livecodebench/code_generation_lite
+    revision: 0fe84c3912ea0c4d4a78037083943e8f0c4dd505
+    files:
+    - test.jsonl
+    - test2.jsonl
+    - test3.jsonl
+    - test4.jsonl
+    - test5.jsonl
+    - test6.jsonl
+    min_contest_date: '2024-11-07'
+    dev_size: 50
+    latency_size: 100
+    latency_seed: 0
+lcb_runner:
+  url: https://github.com/LiveCodeBench/LiveCodeBench
+  commit: 28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24
+sampling:
+  single:
+    n: 1
+    temperature: 0.2
+    top_p: 0.95
+    max_tokens: 2000
+  multi:
+    n: 8
+    top_p: 0.95
+    max_tokens: 2000
+    temperature: 0.6
+  seeds:
+  - 1
+  - 2
+  - 3
+execution:
+  timeout_seconds: 6
+  workers: 12
+serving:
+  port: 8000
+  gpu_memory_utilization: 0.7
+  kv_cache_memory_bytes: 2952790016
+  concurrent_sequences:
+    single: 64
+    multi: 256
+training:
+  quantization:
+    quant_type: nf4
+    double_quant: true
+    compute_dtype: bfloat16
+  lora:
+    rank: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+  learning_rate: 0.0001
+  scheduler: cosine
+  warmup_ratio: 0.03
+  batch_size: 1
+  gradient_accumulation: 16
+  gradient_checkpointing: true
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  epochs: 2
+  max_length: 2048
+  seed: 42
+test:
+  models:
+  - base
+  - distilled
+  - ctrl
+  - ctrl-swapped
+  single_cost: timing
+  cost_passes: 8
+  latency_seed: 1
+adapters:
+  distilled:
+    role: S2 and S3
+    sha256: 66761ddeba8d5c0083661f8469100eb7d056cd2193e4bb12de3768d16e8a741b
+    trained_in: 2026-12-03-distill
+    data: train.jsonl
+    train_seconds: 724.5
+    training:
+      quantization:
+        quant_type: nf4
+        double_quant: true
+        compute_dtype: bfloat16
+      lora:
+        rank: 16
+        alpha: 32
+        dropout: 0.05
+        target_modules:
+        - q_proj
+        - k_proj
+        - v_proj
+        - o_proj
+        - gate_proj
+        - up_proj
+        - down_proj
+      learning_rate: 0.0001
+      scheduler: cosine
+      warmup_ratio: 0.03
+      batch_size: 1
+      gradient_accumulation: 16
+      gradient_checkpointing: true
+      weight_decay: 0.0
+      max_grad_norm: 1.0
+      epochs: 2
+      max_length: 2048
+      seed: 42
+  ctrl:
+    role: A1, the control of the plan
+    sha256: c1af33afa9015e232683dcd32b3a5a2b01eb20dfccd19651f99f82ced2618c2d
+    trained_in: 2026-12-03-distill
+    data: train_ctrl.jsonl
+    train_seconds: 722.6
+    training:
+      quantization:
+        quant_type: nf4
+        double_quant: true
+        compute_dtype: bfloat16
+      lora:
+        rank: 16
+        alpha: 32
+        dropout: 0.05
+        target_modules:
+        - q_proj
+        - k_proj
+        - v_proj
+        - o_proj
+        - gate_proj
+        - up_proj
+        - down_proj
+      learning_rate: 0.0001
+      scheduler: cosine
+      warmup_ratio: 0.03
+      batch_size: 1
+      gradient_accumulation: 16
+      gradient_checkpointing: true
+      weight_decay: 0.0
+      max_grad_norm: 1.0
+      epochs: 2
+      max_length: 2048
+      seed: 42
+  ctrl-swapped:
+    role: a second control, outside the plan
+    sha256: 5e7bc52b099ae195961f0ff63887e01f906eb55a629e5b71342e52f60c8987bc
+    trained_in: 2026-12-03-control-diagnostic
+    data: train_ctrl_swapped.jsonl
+    train_seconds: 736.2
+    training:
+      quantization:
+        quant_type: nf4
+        double_quant: true
+        compute_dtype: bfloat16
+      lora:
+        rank: 16
+        alpha: 32
+        dropout: 0.05
+        target_modules:
+        - q_proj
+        - k_proj
+        - v_proj
+        - o_proj
+        - gate_proj
+        - up_proj
+        - down_proj
+      learning_rate: 0.0001
+      scheduler: cosine
+      warmup_ratio: 0.03
+      batch_size: 1
+      gradient_accumulation: 16
+      gradient_checkpointing: true
+      weight_decay: 0.0
+      max_grad_norm: 1.0
+      epochs: 2
+      max_length: 2048
+      seed: 42
+one_time_cost:
+  sample_seconds: 574.726
+  filter_seconds: 458.3
+  train_seconds: 724.5
+  dev_seconds: 23.019
+  retry_seconds: 0.0
+decided_from:
+  pilot: 2026-12-02-pilot
+  eval_dev: 2026-12-03-eval-dev
+  timing: 2026-12-04-timing-repeat
+  distill: 2026-12-03-distill
+  dev_pass_rate:
+    base: 0.1538
+    distilled: 0.2115
+    control: 0.1154
+  short_to_long_seconds_per_request: 1.425
+  prefix_caching: 'True'
+  kv_cache_size_tokens: 80064
+  apps_min_tests: 5
+pinned:
+  splits:
+    lcb_dev.json: 2449c3365fef7b1f89643036311e43fc1c91cdbcdfe6fcf37150d05d8ec4e2ce
+    lcb_test.json: 309760c6c9d729587c4918bd540dcbc56953b827c4036f2e4a390a2174d4612f
+    lcb_latency.json: 0e558c99aa1d850d937d2dd4a788c58b421d59544a3528e6b68aaf5cc937ff70
+    apps_eligible.json: 8d216b5b7c7efff6d7321195debec17a044f9628431b80a084c9487405417d9e
+  requirements_sha256: 08645822eee0a997922371a9293cf661e249c3ee20aaeda7a7475fba430566eb
+  python: 3.12.16
+  packages:
+    vllm: 0.34.0
+    torch: 2.14.0
+    transformers: 5.22.2
+    peft: 0.22.0
+    bitsandbytes: 0.50.2
+    accelerate: 1.16.0
+    datasets: 5.2.0
+  server_metrics:
+  - vllm:generation_tokens_total
+  - vllm:inter_token_latency_seconds
+  - vllm:kv_cache_usage_perc
+  - vllm:num_preemptions_total
+  - vllm:num_requests_running
+  - vllm:num_requests_waiting
+  - vllm:prefix_cache_hits_total
+  - vllm:prefix_cache_queries_total
+  - vllm:prompt_tokens_total
+  - vllm:time_to_first_token_seconds
