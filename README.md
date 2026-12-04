@@ -85,12 +85,13 @@ make rehearse-distill  # sampling and the filter on a dozen APPS problems
 make sample-train SESSION=runs/<date>-distill  # 8 samples for every eligible APPS problem
 make filter SESSION=runs/<date>-distill        # run tests, deduplicate, cap, audit, build the control
 make train SESSION=runs/<date>-distill         # QLoRA for the distilled model and for the control
+make rehearse-eval-dev  # the dev evaluation on a dozen problems from before the cut-off date
+make eval-dev SESSION=runs/<date>-eval-dev PILOT=runs/<date>-pilot  # keep-or-retrain check, choose T₈
 ```
 
 Planned, one target per stage:
 
 ```bash
-make eval-dev      # distilled model on dev; choose T₈
 make freeze        # write configs/frozen.yaml
 make eval-test     # 3 models × 2 sampling modes × 3 seeds, each cell once
 make latency       # one problem at a time on a fixed 100-problem subset
@@ -122,8 +123,8 @@ nacre won't:
 | 3 | Prompts, vLLM client, code extraction, selection, cost recording | Done |
 | 4 | Pilot on dev | Run; the timing rounds are to be repeated once the GPU is not shared |
 | 5 | Sampling and filtering on APPS | Done |
-| **6** | **QLoRA training, dev evaluation** | **Both adapters trained; the dev evaluation is next** |
-| 7 | Freeze, test runs, latency runs, EvalPlus | Planned |
+| 6 | QLoRA training, dev evaluation | Done |
+| **7** | **Freeze, test runs, latency runs, EvalPlus** | **Next** |
 | 8 | Statistics, break-even, figures | Planned |
 | 9 | Report | Planned |
 

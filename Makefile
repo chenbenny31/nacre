@@ -8,7 +8,7 @@ export DO_NOT_TRACK := 1
 export VLLM_NO_USAGE_STATS := 1
 
 .PHONY: env fetch smoke splits test rehearse-align rehearse-job pilot rehearse-pilot
-.PHONY: apps-trial sample-train filter rehearse-distill train rehearse-train
+.PHONY: apps-trial sample-train filter rehearse-distill train rehearse-train eval-dev rehearse-eval-dev
 
 $(PYTHON):
 	uv venv --python 3.12 .venv
@@ -71,3 +71,13 @@ train:
 rehearse-train:
 	rm -rf adapters/rehearsal runs/distill-rehearsal/train-rehearsal
 	$(PYTHON) -m nacre.distill.train --config configs/pilot.yaml --session runs/distill-rehearsal --data train.jsonl --name rehearsal
+
+# PILOT is the pilot session that holds the base model's seed-1 dev jobs.
+eval-dev:
+	$(PYTHON) -m nacre.eval_dev --config configs/pilot.yaml --session $(SESSION)
+	$(PYTHON) -m nacre.eval_dev_summary --session $(SESSION) --pilot-session $(PILOT)
+
+rehearse-eval-dev:
+	rm -rf runs/eval-dev-rehearsal
+	$(PYTHON) -m nacre.eval_dev --config configs/pilot.yaml --session runs/eval-dev-rehearsal --rehearsal
+	$(PYTHON) -m nacre.eval_dev_summary --session runs/eval-dev-rehearsal --pilot-session runs/pilot-rehearsal
