@@ -1,0 +1,182 @@
+[
+ {
+  "run_id": "base-single-s1",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "base-multi-s1",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "base-cost-s1",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "distilled-single-s1",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "distilled-multi-s1",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "distilled-cost-s1",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "ctrl-single-s1",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "ctrl-multi-s1",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "ctrl-cost-s1",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "ctrl-swapped-single-s1",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "ctrl-swapped-multi-s1",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "ctrl-swapped-cost-s1",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "ctrl-swapped-single-s2",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "ctrl-swapped-multi-s2",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "ctrl-swapped-cost-s2",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "ctrl-single-s2",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "ctrl-multi-s2",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "ctrl-cost-s2",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "distilled-single-s2",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "distilled-multi-s2",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "distilled-cost-s2",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "base-single-s2",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "base-multi-s2",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "base-cost-s2",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "base-single-s3",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "base-multi-s3",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "base-cost-s3",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "distilled-single-s3",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "distilled-multi-s3",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "distilled-cost-s3",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "ctrl-single-s3",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "ctrl-multi-s3",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "ctrl-cost-s3",
+  "passes": 8,
+  "scored": false
+ },
+ {
+  "run_id": "ctrl-swapped-single-s3",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "ctrl-swapped-multi-s3",
+  "passes": 1,
+  "scored": true
+ },
+ {
+  "run_id": "ctrl-swapped-cost-s3",
+  "passes": 8,
+  "scored": false
+ }
+]

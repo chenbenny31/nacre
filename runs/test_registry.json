@@ -1,0 +1,218 @@
+{
+ "base-single-s1": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/base-single-s1",
+  "started": "2026-12-04T21:51:45+00:00",
+  "finished": "2026-12-04T23:02:53+00:00"
+ },
+ "base-multi-s1": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/base-multi-s1",
+  "started": "2026-12-04T21:52:23+00:00",
+  "finished": "2026-12-04T23:28:08+00:00"
+ },
+ "base-cost-s1": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/base-cost-s1",
+  "started": "2026-12-04T21:53:51+00:00",
+  "finished": "2026-12-04T23:28:08+00:00"
+ },
+ "distilled-single-s1": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/distilled-single-s1",
+  "started": "2026-12-04T21:57:19+00:00",
+  "finished": "2026-12-04T23:34:09+00:00"
+ },
+ "distilled-multi-s1": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/distilled-multi-s1",
+  "started": "2026-12-04T21:57:55+00:00",
+  "finished": "2026-12-05T00:02:56+00:00"
+ },
+ "distilled-cost-s1": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/distilled-cost-s1",
+  "started": "2026-12-04T21:59:19+00:00",
+  "finished": "2026-12-05T00:02:56+00:00"
+ },
+ "ctrl-single-s1": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/ctrl-single-s1",
+  "started": "2026-12-04T22:02:39+00:00",
+  "finished": "2026-12-05T00:07:45+00:00"
+ },
+ "ctrl-multi-s1": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/ctrl-multi-s1",
+  "started": "2026-12-04T22:03:19+00:00",
+  "finished": "2026-12-05T00:30:24+00:00"
+ },
+ "ctrl-cost-s1": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/ctrl-cost-s1",
+  "started": "2026-12-04T22:04:49+00:00",
+  "finished": "2026-12-05T00:30:24+00:00"
+ },
+ "ctrl-swapped-single-s1": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/ctrl-swapped-single-s1",
+  "started": "2026-12-04T22:08:06+00:00",
+  "finished": "2026-12-05T00:35:43+00:00"
+ },
+ "ctrl-swapped-multi-s1": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/ctrl-swapped-multi-s1",
+  "started": "2026-12-04T22:08:44+00:00",
+  "finished": "2026-12-05T01:01:25+00:00"
+ },
+ "ctrl-swapped-cost-s1": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/ctrl-swapped-cost-s1",
+  "started": "2026-12-04T22:10:20+00:00",
+  "finished": "2026-12-05T01:01:25+00:00"
+ },
+ "ctrl-swapped-single-s2": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/ctrl-swapped-single-s2",
+  "started": "2026-12-04T22:13:42+00:00",
+  "finished": "2026-12-05T01:06:11+00:00"
+ },
+ "ctrl-swapped-multi-s2": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/ctrl-swapped-multi-s2",
+  "started": "2026-12-04T22:14:22+00:00",
+  "finished": "2026-12-05T01:30:58+00:00"
+ },
+ "ctrl-swapped-cost-s2": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/ctrl-swapped-cost-s2",
+  "started": "2026-12-04T22:15:51+00:00",
+  "finished": "2026-12-05T01:30:58+00:00"
+ },
+ "ctrl-single-s2": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/ctrl-single-s2",
+  "started": "2026-12-04T22:19:15+00:00",
+  "finished": "2026-12-05T01:35:48+00:00"
+ },
+ "ctrl-multi-s2": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/ctrl-multi-s2",
+  "started": "2026-12-04T22:19:52+00:00",
+  "finished": "2026-12-05T02:02:21+00:00"
+ },
+ "ctrl-cost-s2": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/ctrl-cost-s2",
+  "started": "2026-12-04T22:21:17+00:00",
+  "finished": "2026-12-05T02:02:21+00:00"
+ },
+ "distilled-single-s2": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/distilled-single-s2",
+  "started": "2026-12-04T22:24:33+00:00",
+  "finished": "2026-12-05T02:07:33+00:00"
+ },
+ "distilled-multi-s2": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/distilled-multi-s2",
+  "started": "2026-12-04T22:25:10+00:00",
+  "finished": "2026-12-05T02:36:47+00:00"
+ },
+ "distilled-cost-s2": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/distilled-cost-s2",
+  "started": "2026-12-04T22:26:43+00:00",
+  "finished": "2026-12-05T02:36:47+00:00"
+ },
+ "base-single-s2": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/base-single-s2",
+  "started": "2026-12-04T22:29:57+00:00",
+  "finished": "2026-12-05T02:42:25+00:00"
+ },
+ "base-multi-s2": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/base-multi-s2",
+  "started": "2026-12-04T22:30:32+00:00",
+  "finished": "2026-12-05T03:08:31+00:00"
+ },
+ "base-cost-s2": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/base-cost-s2",
+  "started": "2026-12-04T22:32:04+00:00",
+  "finished": "2026-12-05T03:08:31+00:00"
+ },
+ "base-single-s3": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/base-single-s3",
+  "started": "2026-12-04T22:35:22+00:00",
+  "finished": "2026-12-05T03:14:18+00:00"
+ },
+ "base-multi-s3": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/base-multi-s3",
+  "started": "2026-12-04T22:35:58+00:00",
+  "finished": "2026-12-05T03:41:37+00:00"
+ },
+ "base-cost-s3": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/base-cost-s3",
+  "started": "2026-12-04T22:37:29+00:00",
+  "finished": "2026-12-05T03:41:37+00:00"
+ },
+ "distilled-single-s3": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/distilled-single-s3",
+  "started": "2026-12-04T22:40:56+00:00",
+  "finished": "2026-12-05T03:47:08+00:00"
+ },
+ "distilled-multi-s3": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/distilled-multi-s3",
+  "started": "2026-12-04T22:41:38+00:00",
+  "finished": "2026-12-05T04:17:29+00:00"
+ },
+ "distilled-cost-s3": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/distilled-cost-s3",
+  "started": "2026-12-04T22:43:16+00:00",
+  "finished": "2026-12-05T04:17:29+00:00"
+ },
+ "ctrl-single-s3": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/ctrl-single-s3",
+  "started": "2026-12-04T22:46:37+00:00",
+  "finished": "2026-12-05T04:22:36+00:00"
+ },
+ "ctrl-multi-s3": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/ctrl-multi-s3",
+  "started": "2026-12-04T22:47:13+00:00",
+  "finished": "2026-12-05T04:49:23+00:00"
+ },
+ "ctrl-cost-s3": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/ctrl-cost-s3",
+  "started": "2026-12-04T22:48:39+00:00",
+  "finished": "2026-12-05T04:49:23+00:00"
+ },
+ "ctrl-swapped-single-s3": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/ctrl-swapped-single-s3",
+  "started": "2026-12-04T22:51:50+00:00",
+  "finished": "2026-12-05T04:54:45+00:00"
+ },
+ "ctrl-swapped-multi-s3": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/ctrl-swapped-multi-s3",
+  "started": "2026-12-04T22:52:27+00:00",
+  "finished": "2026-12-05T05:20:02+00:00"
+ },
+ "ctrl-swapped-cost-s3": {
+  "state": "done",
+  "run": "2026-12-04-eval-test/ctrl-swapped-cost-s3",
+  "started": "2026-12-04T22:54:00+00:00",
+  "finished": "2026-12-05T05:20:02+00:00"
+ }
+}
