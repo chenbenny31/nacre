@@ -10,6 +10,7 @@ export VLLM_NO_USAGE_STATS := 1
 .PHONY: env fetch smoke splits test rehearse-align rehearse-job pilot rehearse-pilot timing
 .PHONY: apps-trial sample-train filter rehearse-distill train rehearse-train eval-dev rehearse-eval-dev
 .PHONY: freeze eval-test rehearse-eval-test analyze latency latency-summary rehearse-latency
+.PHONY: weights-check rehearse-weights-check evalplus-env evalplus rehearse-evalplus
 
 $(PYTHON):
 	uv venv --python 3.12 .venv
@@ -121,3 +122,32 @@ rehearse-latency:
 	$(PYTHON) -m nacre.latency --session runs/latency-rehearsal --rehearsal
 	$(PYTHON) -m nacre.latency_summary --session runs/latency-rehearsal \
 		--test-session runs/eval-test-rehearsal
+
+# The adapter on 4-bit base weights, as trained, against bf16 ones, on 30 dev problems.
+# EVAL_DEV is the dev session that holds the served single-sample jobs of the adapter.
+weights-check:
+	$(PYTHON) -m nacre.weights_check --session $(SESSION) --reference-session $(EVAL_DEV)
+	$(PYTHON) -m nacre.weights_check_summary --session $(SESSION) --reference-session $(EVAL_DEV)
+
+# The served jobs come from runs/eval-test-rehearsal, so make rehearse-eval-test goes first.
+rehearse-weights-check:
+	rm -rf runs/weights-check-rehearsal
+	$(PYTHON) -m nacre.weights_check --session runs/weights-check-rehearsal --rehearsal \
+		--reference-session runs/eval-test-rehearsal
+	$(PYTHON) -m nacre.weights_check_summary --session runs/weights-check-rehearsal \
+		--reference-session runs/eval-test-rehearsal
+
+# EvalPlus needs other versions of the libraries, so it gets an environment of its own.
+evalplus-env:
+	uv venv --python 3.12 .venv-evalplus
+	uv pip install --python .venv-evalplus/bin/python -r requirements-evalplus.txt
+
+# Greedy pass@1 of the base and the distilled model on HumanEval+ and MBPP+.
+evalplus:
+	$(PYTHON) scripts/evalplus_check.py --session $(SESSION)
+	$(PYTHON) scripts/evalplus_summary.py --session $(SESSION)
+
+rehearse-evalplus:
+	rm -rf runs/evalplus-rehearsal
+	$(PYTHON) scripts/evalplus_check.py --session runs/evalplus-rehearsal --rehearsal
+	$(PYTHON) scripts/evalplus_summary.py --session runs/evalplus-rehearsal

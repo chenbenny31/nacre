@@ -1,4 +1,6 @@
 .venv/
+# EvalPlus needs other versions of the libraries, so it has an environment of its own.
+.venv-evalplus/
 __pycache__/
 *.pyc
 .pytest_cache/
@@ -10,8 +12,12 @@ runs/smoke/
 # Rehearsals check the code; they are not results. Server logs hold absolute home paths too.
 runs/*-rehearsal/
 runs/**/serve.log
+runs/**/evalplus.log
 runs/**/train-make.log
 # The raw replies repeat samples.jsonl and carry the full problem statements.
 runs/**/responses.jsonl
 # Training files carry the APPS problem statements; publishing them is a separate decision.
 runs/**/train*.jsonl
+# Presentation material carries a personal name; it stays out of the published files.
+poster/
+report/
