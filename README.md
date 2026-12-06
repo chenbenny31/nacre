@@ -4,7 +4,7 @@ nacre asks where a fixed amount of local compute does the most good for a small 
 
 *Nacre is mother-of-pearl: a lining the animal builds from its own material, one thin layer over the last.*
 
-nacre is in early development and has no results yet; the [roadmap](#roadmap) shows what works today.
+The test runs are finished. Best of eight raised the pass rate from 16.1% to 23.0% of 226 problems, and one round of self-distillation left it at 16.4%. [Results](#results) has the numbers.
 
 ## The question
 
@@ -26,6 +26,56 @@ Three hypotheses, each with a decision rule fixed before the test set is touched
 - **H3, the two do not add up.** Sampling eight gains less on the distilled model than on the base model, and the distilled model's eight samples are less varied.
 
 Each test is a paired bootstrap over problems with a 95% interval. An interval that spans zero is reported as "cannot tell" and is not read in either direction.
+
+## Results
+
+Sampling eight solves more problems than sampling one. Distilling once does not. The test split has 226 problems (56 easy, 71 medium, 99 hard), and every strategy ran with three seeds.
+
+| | Pass rate | Easy | Medium | Hard | GPU-seconds per query | GPU-seconds per solved problem | Mean wait per query |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| S0: base, 1 sample | 16.1% | 51.8% | 5.2% | 3.7% | 0.113 | 0.70 | 2.32 s |
+| S1: base, best of 8 | 23.0% | 68.5% | 11.3% | 5.7% | 0.400 | 1.74 | 5.47 s |
+| S2: distilled, 1 sample | 16.4% | 52.4% | 6.1% | 3.4% | 0.109 | 0.67 | 2.24 s |
+| S3: distilled, best of 8 | 22.3% | 65.5% | 10.3% | 6.4% | 0.405 | 1.82 | 4.95 s |
+
+The wait is measured on 100 of the test problems with one query in flight.
+
+| Registered test | Estimate | 95% interval | Reading |
+| --- | --- | --- | --- |
+| Premise of H1: S1 minus S0, easy and medium | +10.8 points | +6.6 to +15.5 | holds |
+| H1: gain of S2 minus half the gain of S1, easy and medium | −4.6 points | −8.3 to −1.3 | refuted |
+| H2: GPU-seconds per solved problem, S1 minus S2 | +1.069 | +0.840 to +1.388 | supported |
+| H3: gain from 8 samples, distilled minus base | −1.0 points | −3.4 to +1.2 | cannot tell |
+
+**Sampling eight works and costs 3.54 times the GPU time.** The mean wait is 2.35 times as long (1.79 to 3.08). The public tests choose well: one of the eight candidates is correct on 24.3% of the problems, and the rule delivers a correct one on 23.0%. Most of the gain comes early: best of 2 passes 18.5% and best of 4 passes 21.4%.
+
+**Distilling once left the pass rate where it was.** S2 passes 16.4% against 16.1% for S0, so H1 is refuted. The two controls read differently. The planned one, trained on replies drawn without looking at test results, passes 6.2%, which is 10.2 points below S2 (+6.5 to +14.2). 120 of its 678 single-sample replies were only the prompt's placeholder line, and its training data held one such reply among 1,592 examples. A second control, outside the plan, replaces that one example. It gives no placeholder replies and passes 15.9%: "no difference" from S2 (+0.4 points, −0.9 to +1.6). Read together, this run shows no gain from filtering the training replies by their tests.
+
+**Distilling pays back only against best of 8.** The one-time cost is 1,322 GPU-seconds: 575 for sampling, 724 for training and 23 for the dev check.
+
+| Pair | GPU-seconds per solved problem | Break-even, queries | 95% interval | Resamples with no break-even |
+| --- | --- | --- | --- | --- |
+| S2 against S1 | 0.67 against 1.74 | 7,557 | 6,052 to 10,228 | 0.0% |
+| S2 against S0 | 0.67 against 0.70 | 238,637 | 52,502 to 2,807,923 | 24.9% |
+| S3 against S1 | 1.82 against 1.74 | none | | 96.3% |
+
+H2 is supported by its rule, but S0 already costs 0.70 GPU-seconds per solved problem with no training at all. S2 is cheaper than S1 because it samples once, and it solves fewer problems (16.4% against 23.0%). Counted in waiting time, S2 breaks even with S1 after 1,079 queries (793 to 1,738).
+
+![GPU-seconds per solved problem against the number of queries answered, for the four strategies](runs/2026-12-04-eval-test/figures/break_even_gpu_seconds.svg)
+
+**Whether the two add up is not settled.** Eight samples gain 1.0 points less on the distilled model, with an interval of −3.4 to +1.2, so H3 reads "cannot tell". Outside the registered test, the distilled model's eight candidates hold fewer distinct programs: 7.10 against 7.56 (−0.46, −0.59 to −0.34).
+
+Three checks ran beside the test:
+
+- **Ordinary tasks.** Distilling did no damage on EvalPlus, greedy pass@1: HumanEval+ 79.3% to 84.1% (+4.9 points, +0.6 to +9.1), MBPP+ 63.5% to 64.8% (+1.3, −1.3 to +4.0). Both benchmarks were published before the model, so this is a check for damage and not evidence of a gain on new problems.
+- **4-bit against bf16.** The adapter is trained on 4-bit base weights and served on bf16 ones. On 30 dev problems it passes 25.6% and 26.7%: −1.1 points (−7.8 to +5.6), "cannot tell". Thirty problems cannot show a small difference.
+- **Evaluators.** Our runner and LiveCodeBench's evaluator agree on all 24,160 candidates of the test session: 24,123 on the first run and the rest after running alone.
+
+**What did not match the predictions.** Each session's `predictions.md` was written before its run. H1 was expected to read "cannot tell" and was refuted. The planned control was expected 3 to 9 points below S2 and came out 10.2 below. A query to the adapter was expected to cost 5% to 30% more than one to the base model; it cost 0.109 GPU-seconds against 0.113. The EvalPlus differences were expected within ±3 points on all four rows; HumanEval and HumanEval+ came out above that.
+
+**Limits.** One model, one GPU, one training run per adapter and three sampling seeds. The three registered tests are not corrected for being three. Hard problems pass at 3.4% to 6.4% under every strategy, so the results speak mostly about easy and medium ones. Still open: reading by hand the candidates that pass every public test and fail a hidden one, 308 of 1,130 for the base model.
+
+Every number above comes from a `summary.md` that a script builds from the run files: [test](runs/2026-12-04-eval-test/summary.md), [latency](runs/2026-12-05-latency/summary.md), [EvalPlus](runs/2026-12-05-evalplus/summary.md) and [weights check](runs/2026-12-05-weights-check/summary.md).
 
 ## How it works
 
@@ -68,7 +118,7 @@ Three pairs are reported together, S2 against S1, S2 against S0, and S3 against 
 
 ## Usage
 
-Working today:
+One target per stage, in the order a study runs them:
 
 ```bash
 make env      # Python 3.12 venv, pinned packages, vLLM's precompiled kernels
@@ -95,16 +145,15 @@ make analyze SESSION=runs/<date>-eval-test    # pass rates, the three registered
 make rehearse-latency  # latency mode and its summary on a dozen problems from before the cut-off date
 make latency SESSION=runs/<date>-latency  # S0 to S3, one query at a time, on a fixed 100-problem subset
 make latency-summary SESSION=runs/<date>-latency TEST=runs/<date>-eval-test  # waits, break-even in waiting time
+make rehearse-weights-check  # the weights check on the problems of the test rehearsal
+make weights-check SESSION=runs/<date>-weights-check EVAL_DEV=runs/<date>-eval-dev  # the adapter on 4-bit against bf16 base weights
+make evalplus-env       # a second environment: EvalPlus needs other versions of the libraries
+make rehearse-evalplus  # the EvalPlus check on a dozen tasks of each benchmark
+make evalplus SESSION=runs/<date>-evalplus  # greedy pass@1 of the base and the distilled model on HumanEval+ and MBPP+
+.venv/bin/python scripts/figures.py --test-session runs/<date>-eval-test --latency-session runs/<date>-latency  # the two break-even figures
 ```
 
-Planned, one target per stage:
-
-```bash
-make evalplus      # HumanEval+ and MBPP+ regression check
-make figures       # break-even figures for the report
-```
-
-Needs: Linux, an NVIDIA GPU with 16 GB and a current driver, [`uv`](https://docs.astral.sh/uv/), `bwrap`, and about 30 GB of disk. Revisions of the model, the datasets and the evaluator are pinned in [configs/pilot.yaml](configs/pilot.yaml).
+Needs: Linux, an NVIDIA GPU with 16 GB and a current driver, [`uv`](https://docs.astral.sh/uv/), `bwrap`, and about 30 GB of disk. The server starts only while about 11 GB of the card is free. `inkscape` is optional and adds PDF copies of the figures. Revisions of the model, the datasets and the evaluator are pinned in [configs/pilot.yaml](configs/pilot.yaml).
 
 ## Scope
 
@@ -129,13 +178,19 @@ nacre won't:
 | 4 | Pilot on dev | Done; the timing rounds were repeated with a KV cache of fixed size |
 | 5 | Sampling and filtering on APPS | Done |
 | 6 | QLoRA training, dev evaluation | Done |
-| **7** | **Freeze, test runs, latency runs, EvalPlus** | **Freeze, test runner and latency mode done; EvalPlus next** |
-| 8 | Statistics, break-even, figures | Statistics and break-even done; figures planned |
-| 9 | Report | Planned |
+| 7 | Freeze, test runs, latency runs, EvalPlus | Done |
+| 8 | Statistics, break-even, figures | Done |
+| **9** | **Report** | **In progress** |
 
-Departures from the plan so far: training uses one sequence per step with 16 steps accumulated, because four sequences of 2,048 tokens do not fit in 16 GB. No stop sequence is sent, where LiveCodeBench's own vLLM runner stops at `###`; the pilot counts the replies that this would have cut.
+Departures from the plan:
 
-Open question: whether a single-sample job of test size keeps the GPU as full as a longer one. The timing rounds ran the short job at a different concurrency from the long ones, so it is measured again before the cost of a single sample is defined.
+- Training uses one sequence per step with 16 steps accumulated, because four sequences of 2,048 tokens do not fit in 16 GB.
+- No stop sequence is sent, where LiveCodeBench's own vLLM runner stops at `###`; the pilot counts the replies that this would have cut.
+- The cost of a single sample comes from timing-only jobs that send the problems eight times. A job of test size took 1.43 times as long per request as a longer one, which is more than the 10% tolerance.
+- The second control is outside the plan and is labelled so wherever it appears.
+- EvalPlus's evaluator runs inside `bwrap` without network, not in the container image EvalPlus suggests.
+
+After this study, nacre is meant to run the same measurements on other local models. The first step is a serving interface that does not assume vLLM; it is not started.
 
 ## License
 
