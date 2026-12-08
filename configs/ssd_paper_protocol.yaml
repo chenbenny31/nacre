@@ -1,0 +1,55 @@
+# The paper's two rows for its 4B model, generated the way its released evaluation code does
+# (apple/ml-ssd, evaluation/benchmark.py): its prompt, its sampling parameters, no stop but the
+# end-of-sequence token. Read by scripts/ssd_paper_generate.py; outside the registered plan of
+# the main study.
+
+# The paper's code, cloned into third_party/ (not part of this repository).
+paper_code:
+  repository: https://github.com/apple/ml-ssd
+  directory: third_party/ml-ssd
+  commit: 2637d2021f1bc523385b48a1f88ea9aa4812b0a9
+
+servers:
+  qwen3-4b:
+    repo: Qwen/Qwen3-4B-Instruct-2507
+    revision: cdbee75f17c01a7cc42f958dc650907174af0554
+  simplesd-4b:
+    repo: apple/SimpleSD-4B-instruct
+    revision: bf2df4dc85327389b0b671c932da91b92b7116ea
+
+# The paper's Table 4 (base model) and Table 3 (distilled model).
+decodings:
+  paper-base: {temperature: 0.7, top_k: 20, top_p: 0.8}
+  paper-distilled: {temperature: 1.1, top_k: 20, top_p: 0.8}
+
+# The base model ends its replies, so several fit the cache at once. The distilled model writes
+# to the token limit, and the cache beside a 4B model holds one such reply.
+cells:
+  - {id: base, server: qwen3-4b, model: base, decoding: paper-base, concurrent_sequences: 4}
+  - {id: distilled, server: simplesd-4b, model: base, decoding: paper-distilled,
+     concurrent_sequences: 1}
+
+# The paper's two splits: v6 is February to May 2025, v5 is August 2024 to February 2025.
+problems:
+  files: [test.jsonl, test2.jsonl, test3.jsonl, test4.jsonl, test5.jsonl, test6.jsonl]
+  first_month: "2024-08"
+  last_month: "2025-05"
+
+# The paper takes 10 samples of up to 32,768 tokens (the default of its evaluation code). One
+# sample of 12,288 tokens is what this card holds and generates in a day.
+samples: 1
+max_tokens: 12288
+# The first seed of the paper's code; every prompt of a repeat gets the same one.
+seed: 0
+
+# The script sets the server's context: the longest prompt with a whole reply. The server takes
+# less of the card than the 0.74 of the first sessions, to leave the desktop its share.
+serving:
+  port: 8000
+  gpu_memory_utilization: 0.71
+  max_lora_rank: 16
+
+# For the official evaluator, which grades the same replies beside the paper's grader.
+execution:
+  timeout_seconds: 6
+  workers: 12

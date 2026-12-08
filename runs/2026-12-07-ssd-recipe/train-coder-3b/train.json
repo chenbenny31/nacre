@@ -1,0 +1,67 @@
+{
+ "model": "coder-3b",
+ "examples": 9143,
+ "examples_over_max_length": 10,
+ "epochs": 2,
+ "optimizer_steps": 1143,
+ "tokens": 8156758,
+ "reply_tokens": 2316098,
+ "loss_first_tenth": 0.3198807095718701,
+ "loss_last_tenth": 0.28847573068588717,
+ "train_seconds": 7684.6,
+ "peak_memory_mebibytes": 9900,
+ "checkpoints": [
+  {
+   "adapter": "ssd-coder-3b-3184",
+   "sequences": 3184,
+   "optimizer_steps": 199,
+   "train_seconds": 1341.3
+  },
+  {
+   "adapter": "ssd-coder-3b-9143",
+   "sequences": 9152,
+   "optimizer_steps": 572,
+   "train_seconds": 3847.0
+  },
+  {
+   "adapter": "ssd-coder-3b-18286",
+   "sequences": 18286,
+   "optimizer_steps": 1143,
+   "train_seconds": 7684.2
+  }
+ ],
+ "training": {
+  "quantization": {
+   "quant_type": "nf4",
+   "double_quant": true,
+   "compute_dtype": "bfloat16"
+  },
+  "lora": {
+   "rank": 16,
+   "alpha": 32,
+   "dropout": 0.05,
+   "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+   ]
+  },
+  "learning_rate": 0.0001,
+  "warmup_ratio": 0.03,
+  "batch_size": 1,
+  "gradient_accumulation": 16,
+  "gradient_checkpointing": true,
+  "weight_decay": 0.0,
+  "max_grad_norm": 1.0,
+  "epochs": 2,
+  "max_length": 3072,
+  "seed": 42,
+  "checkpoint_sequences": [
+   3184
+  ]
+ }
+}

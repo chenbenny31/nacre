@@ -1,0 +1,88 @@
+servers:
+  qwen3-4b:
+    repo: Qwen/Qwen3-4B-Instruct-2507
+    revision: cdbee75f17c01a7cc42f958dc650907174af0554
+  simplesd-4b:
+    repo: apple/SimpleSD-4B-instruct
+    revision: bf2df4dc85327389b0b671c932da91b92b7116ea
+decodings:
+  paper-base:
+    temperature: 0.7
+    top_k: 20
+    top_p: 0.8
+  paper-distilled:
+    temperature: 1.1
+    top_k: 20
+    top_p: 0.8
+  main-study:
+    temperature: 0.2
+    top_p: 0.95
+cells:
+- id: base-paper
+  server: qwen3-4b
+  model: base
+  decoding: paper-base
+- id: base-cold
+  server: qwen3-4b
+  model: base
+  decoding: main-study
+- id: distilled-paper
+  server: simplesd-4b
+  model: base
+  decoding: paper-distilled
+  concurrent_sequences: 6
+- id: distilled-cold
+  server: simplesd-4b
+  model: base
+  decoding: main-study
+  concurrent_sequences: 6
+problems:
+  files:
+  - test.jsonl
+  - test2.jsonl
+  - test3.jsonl
+  - test4.jsonl
+  - test5.jsonl
+  - test6.jsonl
+  first_month: 2024-08
+  last_month: 2025-05
+samples: 2
+max_tokens: 4096
+stop_after_code_blocks: 2
+seed: 1
+concurrent_sequences: 12
+serving:
+  port: 8000
+  gpu_memory_utilization: 0.74
+  max_model_len: 10240
+  max_lora_rank: 16
+execution:
+  timeout_seconds: 6
+  workers: 12
+comparisons:
+- name: the paper's gain
+  first: distilled-paper
+  second: base-paper
+  paper:
+    v6: 7.5
+    v5: 11.4
+- name: gain at the main study's decoding
+  first: distilled-cold
+  second: base-cold
+- name: decoding alone, base model
+  first: base-paper
+  second: base-cold
+- name: decoding alone, distilled model
+  first: distilled-paper
+  second: distilled-cold
+paper_values:
+  base-paper:
+    v6_pass1: 34.0
+    v6_pass5: 41.0
+    v5_pass1: 34.3
+    v5_pass5: 45.4
+  distilled-paper:
+    v6_pass1: 41.5
+    v6_pass5: 56.8
+    v5_pass1: 45.7
+    v5_pass5: 61.9

@@ -1,0 +1,18 @@
+{
+ "cell": "base-cold-main-prompt",
+ "server": "coder-3b",
+ "model": "base",
+ "decoding": "main-study",
+ "temperature": 0.2,
+ "top_k": "",
+ "top_p": 0.95,
+ "prompt": "main",
+ "problems": 454,
+ "samples_per_problem": 3,
+ "max_tokens": 4096,
+ "stop_after_code_blocks": 2,
+ "seed": 1,
+ "generation_seconds": 173.8,
+ "prompt_tokens": 274863,
+ "completion_tokens": 410612
+}

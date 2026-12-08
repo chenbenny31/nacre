@@ -1,0 +1,20 @@
+{
+ "cell": "distilled-paper-12288",
+ "server": "simplesd-4b",
+ "model": "base",
+ "decoding": "paper-distilled",
+ "temperature": 1.1,
+ "top_k": 20,
+ "top_p": 0.8,
+ "prompt": "paper",
+ "problems": 454,
+ "samples_per_problem": 1,
+ "max_tokens": 12288,
+ "stop_after_code_blocks": 2,
+ "seed": 1,
+ "generation_seconds": 8012.1,
+ "prompt_tokens": 269535,
+ "completion_tokens": 2925710,
+ "continued_replies": 184,
+ "continuation_tokens": 592839
+}

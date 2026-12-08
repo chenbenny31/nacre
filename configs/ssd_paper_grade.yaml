@@ -1,0 +1,47 @@
+# The replies of stage 1b (runs/2026-12-07-ssd-budget) graded again with the grader of the
+# paper's released code, to see what the grader alone changes. Read by
+# scripts/ssd_paper_grade.py; outside the registered plan of the main study.
+
+# The paper's code, cloned into third_party/ (not part of this repository).
+paper_code:
+  repository: https://github.com/apple/ml-ssd
+  directory: third_party/ml-ssd
+  commit: 2637d2021f1bc523385b48a1f88ea9aa4812b0a9
+
+# The same replies as the source cells; only the grader differs.
+cells:
+  - {id: base-paper-4096, source: runs/2026-12-07-ssd-budget/base-paper-4096}
+  - {id: distilled-paper-4096, source: runs/2026-12-07-ssd-budget/distilled-paper-4096}
+  - {id: base-paper-8192, source: runs/2026-12-07-ssd-budget/base-paper-8192}
+  - {id: distilled-paper-8192, source: runs/2026-12-07-ssd-budget/distilled-paper-8192}
+  - {id: base-paper-12288, source: runs/2026-12-07-ssd-budget/base-paper-12288}
+  - {id: distilled-paper-12288, source: runs/2026-12-07-ssd-budget/distilled-paper-12288}
+
+problems:
+  files: [test.jsonl, test2.jsonl, test3.jsonl, test4.jsonl, test5.jsonl, test6.jsonl]
+
+# The paper's code grades 32 replies at once; 12 here, as in the other sessions on this machine.
+execution:
+  workers: 12
+
+# The summary words its notes for this grader.
+grader: paper
+
+comparisons:
+  - name: the paper's gain at 4,096 tokens
+    first: distilled-paper-4096
+    second: base-paper-4096
+    paper: {v6: 7.5, v5: 11.4}
+  - name: the paper's gain at 8,192 tokens
+    first: distilled-paper-8192
+    second: base-paper-8192
+    paper: {v6: 7.5, v5: 11.4}
+  - name: the paper's gain at 12,288 tokens
+    first: distilled-paper-12288
+    second: base-paper-12288
+    paper: {v6: 7.5, v5: 11.4}
+
+# The paper's Table 2, for the cells with the largest budget.
+paper_values:
+  base-paper-12288: {v6_pass1: 34.0, v6_pass5: 41.0, v5_pass1: 34.3, v5_pass5: 45.4}
+  distilled-paper-12288: {v6_pass1: 41.5, v6_pass5: 56.8, v5_pass1: 45.7, v5_pass5: 61.9}

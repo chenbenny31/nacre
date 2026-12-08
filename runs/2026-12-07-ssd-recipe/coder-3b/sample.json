@@ -1,0 +1,23 @@
+{
+ "model": "coder-3b",
+ "prompts": 10167,
+ "refused": 0,
+ "empty": 0,
+ "cut_off_at_max_tokens": 12,
+ "without_code_fence": 0,
+ "dropped_as_shortest": 1014,
+ "shortest_kept_characters": 287,
+ "kept": 9153,
+ "completion_tokens": 2377463,
+ "kept_completion_tokens": 2327106,
+ "sample_seconds": 1041.7,
+ "generation": {
+  "temperature": 1.6,
+  "top_k": 20,
+  "top_p": 0.8,
+  "max_tokens": 2048,
+  "concurrent_sequences": 48,
+  "seed": 1,
+  "drop_shortest_percent": 10
+ }
+}

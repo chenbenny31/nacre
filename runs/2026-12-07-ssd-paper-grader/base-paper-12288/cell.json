@@ -1,0 +1,21 @@
+{
+ "cell": "base-paper-12288",
+ "server": "qwen3-4b",
+ "model": "base",
+ "decoding": "paper-base",
+ "temperature": 0.7,
+ "top_k": 20,
+ "top_p": 0.8,
+ "prompt": "paper",
+ "problems": 454,
+ "samples_per_problem": 1,
+ "max_tokens": 12288,
+ "stop_after_code_blocks": 2,
+ "seed": 1,
+ "generation_seconds": 127.6,
+ "prompt_tokens": 269535,
+ "completion_tokens": 941051,
+ "continued_replies": 8,
+ "continuation_tokens": 9131,
+ "source": "runs/2026-12-07-ssd-budget/base-paper-12288"
+}

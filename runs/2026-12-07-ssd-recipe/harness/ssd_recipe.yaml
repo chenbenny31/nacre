@@ -1,0 +1,55 @@
+# Stage 3 of the self-distillation study: the paper's recipe (arXiv 2604.01193) at local scale.
+# Read by scripts/ssd_distill.py; outside the registered plan of the main study.
+
+servers:
+  coder-3b:
+    repo: Qwen/Qwen2.5-Coder-3B-Instruct
+    revision: 488639f1ff808d1d3d0ba301aef8c11461451ec5
+  qwen3-4b:
+    repo: Qwen/Qwen3-4B-Instruct-2507
+    revision: cdbee75f17c01a7cc42f958dc650907174af0554
+
+# The paper's prompt pool: the problems of the seed set that have a passed solution.
+prompts:
+  dataset: microsoft/rStar-Coder
+  revision: 3a7a0a0636ec96e3c1ec42ebe79ade467caa040d
+  directory: seed_sft
+
+# One reply per prompt at the paper's setting for its Qwen instruct models (Table 3). The paper
+# allows 65,536 tokens; the share cut off at the limit here is in sample.json.
+generation:
+  temperature: 1.6
+  top_k: 20
+  top_p: 0.8
+  max_tokens: 2048
+  concurrent_sequences: 48
+  seed: 1
+  drop_shortest_percent: 10
+
+serving:
+  port: 8000
+  gpu_memory_utilization: 0.74
+  max_model_len: 10240
+  max_lora_rank: 16
+
+# The main study's QLoRA settings, so that the data is the only thing that changes. The paper
+# fine-tunes all weights for 80,000 sequences, which does not fit this card.
+training:
+  quantization: {quant_type: nf4, double_quant: true, compute_dtype: bfloat16}
+  lora:
+    rank: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  learning_rate: 0.0001
+  warmup_ratio: 0.03
+  batch_size: 1
+  gradient_accumulation: 16
+  gradient_checkpointing: true
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  epochs: 2
+  max_length: 3072
+  seed: 42
+  # 3,184 sequences is what the main study's adapter saw; each epoch's end is saved as well.
+  checkpoint_sequences: [3184]

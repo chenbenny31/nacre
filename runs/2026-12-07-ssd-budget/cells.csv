@@ -1,0 +1,7 @@
+cell,server,model,decoding,temperature,top_k,top_p,prompt,problems,samples_per_problem,max_tokens,stop_after_code_blocks,seed,generation_seconds,prompt_tokens,completion_tokens,continued_replies,continuation_tokens
+base-paper-4096,qwen3-4b,base,paper-base,0.7,20,0.8,paper,454,1,4096,2,1,,269535,818251,0,0
+distilled-paper-4096,simplesd-4b,base,paper-distilled,1.1,20,0.8,paper,454,1,4096,2,1,,269535,1403629,0,0
+base-paper-8192,qwen3-4b,base,paper-base,0.7,20,0.8,paper,454,1,8192,2,1,821.7,269535,931920,58,113669
+distilled-paper-8192,simplesd-4b,base,paper-distilled,1.1,20,0.8,paper,454,1,8192,2,1,7180.3,269535,2332871,271,929242
+base-paper-12288,qwen3-4b,base,paper-base,0.7,20,0.8,paper,454,1,12288,2,1,127.6,269535,941051,8,9131
+distilled-paper-12288,simplesd-4b,base,paper-distilled,1.1,20,0.8,paper,454,1,12288,2,1,8012.1,269535,2925710,184,592839

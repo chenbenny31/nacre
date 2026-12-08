@@ -1,0 +1,21 @@
+{
+ "cell": "distilled-paper-4096",
+ "server": "simplesd-4b",
+ "model": "base",
+ "decoding": "paper-distilled",
+ "temperature": 1.1,
+ "top_k": 20,
+ "top_p": 0.8,
+ "prompt": "paper",
+ "problems": 454,
+ "samples_per_problem": 1,
+ "max_tokens": 4096,
+ "stop_after_code_blocks": 2,
+ "seed": 1,
+ "generation_seconds": "",
+ "prompt_tokens": 269535,
+ "completion_tokens": 1403629,
+ "continued_replies": 0,
+ "continuation_tokens": 0,
+ "source": "runs/2026-12-07-ssd-budget/distilled-paper-4096"
+}

@@ -1,0 +1,8 @@
+sessions:
+- source: runs/2026-12-07-ssd-budget
+- source: runs/2026-12-06-ssd-check
+- source: runs/2026-12-07-ssd-recipe
+execution:
+  timeout_seconds: 6
+  workers: 12
+  batch_bytes: 268435456

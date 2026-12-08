@@ -1,0 +1,16 @@
+# The saved replies of the self-distillation sessions that graded all 454 problems in one job
+# of the official evaluator, graded again a few problems to a job. Read by
+# scripts/ssd_official_regrade.py; outside the registered plan of the main study.
+
+# In the order they are graded: the session the others are read against comes first.
+sessions:
+  - {source: runs/2026-12-07-ssd-budget}
+  - {source: runs/2026-12-06-ssd-check}
+  - {source: runs/2026-12-07-ssd-recipe}
+
+# A job holds at most this much test data: the evaluator's test processes are copies of the
+# process that holds it, under an address-space limit of 4 GiB.
+execution:
+  timeout_seconds: 6
+  workers: 12
+  batch_bytes: 268435456

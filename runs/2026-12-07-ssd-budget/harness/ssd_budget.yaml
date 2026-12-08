@@ -1,0 +1,52 @@
+# Stage 1b of the self-distillation study: the replies of stage 1 that were cut off at 4,096
+# tokens get more tokens, to see how the paper's gain depends on the token budget. Read by
+# scripts/ssd_extend.py; outside the registered plan of the main study.
+
+# The session whose replies are continued, and its cells that repeat the paper's two rows.
+source: runs/2026-12-06-ssd-check
+extend: [base-paper, distilled-paper]
+
+# The first sample of every problem. Budgets are tokens of a whole reply; the paper allows 32,768.
+samples: 1
+budgets: [8192, 12288]
+concurrent_sequences: 3
+
+# The script sets the server's context for each budget: the longest prompt (1,854 tokens) with a
+# whole reply. The server takes less than the 0.74 of the other sessions, to leave the desktop
+# its share: 0.69 for the 8,192 step and 0.71 for the 12,288 step. env.txt names it per step.
+serving:
+  port: 8000
+  gpu_memory_utilization: 0.71
+  max_lora_rank: 16
+
+execution:
+  timeout_seconds: 6
+  workers: 12
+
+comparisons:
+  - name: the paper's gain at 4,096 tokens
+    first: distilled-paper-4096
+    second: base-paper-4096
+    paper: {v6: 7.5, v5: 11.4}
+  - name: the paper's gain at 8,192 tokens
+    first: distilled-paper-8192
+    second: base-paper-8192
+    paper: {v6: 7.5, v5: 11.4}
+  - name: the paper's gain at 12,288 tokens
+    first: distilled-paper-12288
+    second: base-paper-12288
+    paper: {v6: 7.5, v5: 11.4}
+  - name: 8,192 against 4,096 tokens, distilled model
+    first: distilled-paper-8192
+    second: distilled-paper-4096
+  - name: 12,288 against 8,192 tokens, distilled model
+    first: distilled-paper-12288
+    second: distilled-paper-8192
+  - name: 12,288 against 4,096 tokens, base model
+    first: base-paper-12288
+    second: base-paper-4096
+
+# The paper's Table 2, for the cells with the largest budget.
+paper_values:
+  base-paper-12288: {v6_pass1: 34.0, v6_pass5: 41.0, v5_pass1: 34.3, v5_pass5: 45.4}
+  distilled-paper-12288: {v6_pass1: 41.5, v6_pass5: 56.8, v5_pass1: 45.7, v5_pass5: 61.9}

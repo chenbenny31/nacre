@@ -1,0 +1,112 @@
+source: runs/2026-12-06-ssd-check
+extend:
+- base-paper
+- distilled-paper
+samples: 1
+budgets:
+- 8192
+- 12288
+concurrent_sequences: 3
+serving:
+  port: 8000
+  gpu_memory_utilization: 0.69
+  max_lora_rank: 16
+execution:
+  timeout_seconds: 6
+  workers: 12
+comparisons:
+- name: the paper's gain at 4,096 tokens
+  first: distilled-paper-4096
+  second: base-paper-4096
+  paper:
+    v6: 7.5
+    v5: 11.4
+- name: the paper's gain at 8,192 tokens
+  first: distilled-paper-8192
+  second: base-paper-8192
+  paper:
+    v6: 7.5
+    v5: 11.4
+- name: the paper's gain at 12,288 tokens
+  first: distilled-paper-12288
+  second: base-paper-12288
+  paper:
+    v6: 7.5
+    v5: 11.4
+- name: 8,192 against 4,096 tokens, distilled model
+  first: distilled-paper-8192
+  second: distilled-paper-4096
+- name: 12,288 against 8,192 tokens, distilled model
+  first: distilled-paper-12288
+  second: distilled-paper-8192
+- name: 12,288 against 4,096 tokens, base model
+  first: base-paper-12288
+  second: base-paper-4096
+paper_values:
+  base-paper-12288:
+    v6_pass1: 34.0
+    v6_pass5: 41.0
+    v5_pass1: 34.3
+    v5_pass5: 45.4
+  distilled-paper-12288:
+    v6_pass1: 41.5
+    v6_pass5: 56.8
+    v5_pass1: 45.7
+    v5_pass5: 61.9
+cells:
+- id: base-paper-4096
+  server: qwen3-4b
+  model: base
+  decoding: paper-base
+- id: distilled-paper-4096
+  server: simplesd-4b
+  model: base
+  decoding: paper-distilled
+  concurrent_sequences: 6
+- id: base-paper-8192
+  server: qwen3-4b
+  model: base
+  decoding: paper-base
+- id: distilled-paper-8192
+  server: simplesd-4b
+  model: base
+  decoding: paper-distilled
+  concurrent_sequences: 6
+- id: base-paper-12288
+  server: qwen3-4b
+  model: base
+  decoding: paper-base
+- id: distilled-paper-12288
+  server: simplesd-4b
+  model: base
+  decoding: paper-distilled
+  concurrent_sequences: 6
+servers:
+  qwen3-4b:
+    repo: Qwen/Qwen3-4B-Instruct-2507
+    revision: cdbee75f17c01a7cc42f958dc650907174af0554
+  simplesd-4b:
+    repo: apple/SimpleSD-4B-instruct
+    revision: bf2df4dc85327389b0b671c932da91b92b7116ea
+decodings:
+  paper-base:
+    temperature: 0.7
+    top_k: 20
+    top_p: 0.8
+  paper-distilled:
+    temperature: 1.1
+    top_k: 20
+    top_p: 0.8
+  main-study:
+    temperature: 0.2
+    top_p: 0.95
+problems:
+  files:
+  - test.jsonl
+  - test2.jsonl
+  - test3.jsonl
+  - test4.jsonl
+  - test5.jsonl
+  - test6.jsonl
+  first_month: 2024-08
+  last_month: 2025-05

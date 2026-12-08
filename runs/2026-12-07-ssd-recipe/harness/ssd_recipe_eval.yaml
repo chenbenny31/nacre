@@ -1,0 +1,114 @@
+# Stage 3 of the self-distillation study, evaluation: the 3B model with the adapters that
+# scripts/ssd_distill.py trained from configs/ssd_recipe.yaml, and the main study's adapter.
+# Read by scripts/ssd_eval.py; outside the registered plan of the main study. The cells are the
+# ones runs/2026-12-07-ssd-recipe/predictions.md lists.
+
+servers:
+  coder-3b:
+    repo: Qwen/Qwen2.5-Coder-3B-Instruct
+    revision: 488639f1ff808d1d3d0ba301aef8c11461451ec5
+    # Served name: directory under adapters/. The number is the training sequences seen.
+    adapters:
+      recipe-3184: ssd-coder-3b-3184
+      recipe-9143: ssd-coder-3b-9143
+      recipe-18286: ssd-coder-3b-18286
+      main-adapter: distilled
+
+# The main study's decoding, and the paper's for a base and for a distilled Qwen instruct model.
+decodings:
+  main-study: {temperature: 0.2, top_p: 0.95}
+  paper-base: {temperature: 0.7, top_k: 20, top_p: 0.8}
+  paper-distilled: {temperature: 1.1, top_k: 20, top_p: 0.8}
+
+# In the order they run: cold is 0.2, warm is 0.7, hot is 1.1. The prompt is the paper's unless
+# a cell says otherwise.
+cells:
+  - {id: base-cold, server: coder-3b, model: base, decoding: main-study}
+  - {id: base-warm, server: coder-3b, model: base, decoding: paper-base}
+  - {id: base-hot, server: coder-3b, model: base, decoding: paper-distilled}
+  - {id: recipe-18286-hot, server: coder-3b, model: recipe-18286, decoding: paper-distilled}
+  - {id: recipe-18286-cold, server: coder-3b, model: recipe-18286, decoding: main-study}
+  - {id: recipe-9143-hot, server: coder-3b, model: recipe-9143, decoding: paper-distilled}
+  - {id: recipe-9143-cold, server: coder-3b, model: recipe-9143, decoding: main-study}
+  - {id: recipe-3184-hot, server: coder-3b, model: recipe-3184, decoding: paper-distilled}
+  - {id: recipe-3184-cold, server: coder-3b, model: recipe-3184, decoding: main-study}
+  - {id: main-adapter-hot, server: coder-3b, model: main-adapter, decoding: paper-distilled}
+  - {id: main-adapter-cold, server: coder-3b, model: main-adapter, decoding: main-study}
+  - {id: base-cold-main-prompt, server: coder-3b, model: base, decoding: main-study,
+     prompt: main}
+  - {id: recipe-18286-cold-main-prompt, server: coder-3b, model: recipe-18286,
+     decoding: main-study, prompt: main}
+
+problems:
+  files: [test.jsonl, test2.jsonl, test3.jsonl, test4.jsonl, test5.jsonl, test6.jsonl]
+  first_month: "2024-08"
+  last_month: "2025-05"
+
+# As stage 1, with a third sample: the 3B model's replies are short, so the card has the time.
+samples: 3
+max_tokens: 4096
+stop_after_code_blocks: 2
+seed: 1
+concurrent_sequences: 48
+
+serving:
+  port: 8000
+  gpu_memory_utilization: 0.74
+  max_model_len: 10240
+  max_lora_rank: 16
+
+execution:
+  timeout_seconds: 6
+  workers: 12
+
+# The first three decide "the recipe works here" in the predictions; the rest are looked at
+# beside them.
+comparisons:
+  - name: recipe after two epochs at 1.1, against the base at 0.2
+    first: recipe-18286-hot
+    second: base-cold
+  - name: recipe after two epochs at 1.1, against the base at 0.7
+    first: recipe-18286-hot
+    second: base-warm
+  - name: recipe after two epochs at 1.1, against the base at 1.1
+    first: recipe-18286-hot
+    second: base-hot
+  - name: recipe after two epochs at 0.2, against the base at 0.2
+    first: recipe-18286-cold
+    second: base-cold
+  - name: recipe after one epoch at 1.1, against the base at 1.1
+    first: recipe-9143-hot
+    second: base-hot
+  - name: recipe after one epoch at 0.2, against the base at 0.2
+    first: recipe-9143-cold
+    second: base-cold
+  - name: recipe after 3,184 sequences at 1.1, against the base at 1.1
+    first: recipe-3184-hot
+    second: base-hot
+  - name: recipe after 3,184 sequences at 0.2, against the base at 0.2
+    first: recipe-3184-cold
+    second: base-cold
+  - name: main study's adapter at 1.1, against the base at 1.1
+    first: main-adapter-hot
+    second: base-hot
+  - name: main study's adapter at 0.2, against the base at 0.2
+    first: main-adapter-cold
+    second: base-cold
+  - name: decoding alone, base model, 0.7 against 0.2
+    first: base-warm
+    second: base-cold
+  - name: decoding alone, base model, 1.1 against 0.2
+    first: base-hot
+    second: base-cold
+  - name: decoding alone, recipe after two epochs, 1.1 against 0.2
+    first: recipe-18286-hot
+    second: recipe-18286-cold
+  - name: prompt alone, base model at 0.2, the paper's against the main study's
+    first: base-cold
+    second: base-cold-main-prompt
+  - name: recipe after two epochs against the base, main study's prompt, 0.2
+    first: recipe-18286-cold-main-prompt
+    second: base-cold-main-prompt
+
+# The paper has no row for this model.
+paper_values: {}

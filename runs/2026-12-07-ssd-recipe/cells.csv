@@ -1,0 +1,14 @@
+cell,server,model,decoding,temperature,top_k,top_p,prompt,problems,samples_per_problem,max_tokens,stop_after_code_blocks,seed,generation_seconds,prompt_tokens,completion_tokens
+base-cold,coder-3b,base,main-study,0.2,,0.95,paper,454,3,4096,2,1,176.1,279069,434055
+base-warm,coder-3b,base,paper-base,0.7,20,0.8,paper,454,3,4096,2,1,162.3,279069,367912
+base-hot,coder-3b,base,paper-distilled,1.1,20,0.8,paper,454,3,4096,2,1,136.7,279069,325467
+recipe-18286-hot,coder-3b,recipe-18286,paper-distilled,1.1,20,0.8,paper,454,3,4096,2,1,137.2,279069,316195
+recipe-18286-cold,coder-3b,recipe-18286,main-study,0.2,,0.95,paper,454,3,4096,2,1,157.7,279069,358324
+recipe-9143-hot,coder-3b,recipe-9143,paper-distilled,1.1,20,0.8,paper,454,3,4096,2,1,153.0,279069,313356
+recipe-9143-cold,coder-3b,recipe-9143,main-study,0.2,,0.95,paper,454,3,4096,2,1,179.5,279069,362044
+recipe-3184-hot,coder-3b,recipe-3184,paper-distilled,1.1,20,0.8,paper,454,3,4096,2,1,149.9,279069,312319
+recipe-3184-cold,coder-3b,recipe-3184,main-study,0.2,,0.95,paper,454,3,4096,2,1,169.5,279069,345509
+main-adapter-hot,coder-3b,main-adapter,paper-distilled,1.1,20,0.8,paper,454,3,4096,2,1,132.3,279069,296090
+main-adapter-cold,coder-3b,main-adapter,main-study,0.2,,0.95,paper,454,3,4096,2,1,162.4,279069,335982
+base-cold-main-prompt,coder-3b,base,main-study,0.2,,0.95,main,454,3,4096,2,1,173.8,274863,410612
+recipe-18286-cold-main-prompt,coder-3b,recipe-18286,main-study,0.2,,0.95,main,454,3,4096,2,1,161.7,274863,312881
