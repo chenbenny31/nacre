@@ -1,0 +1,29 @@
+{
+ "model": "coder-3b",
+ "prompts": 2000,
+ "refused": 0,
+ "empty": 0,
+ "cut_off_at_max_tokens": 22,
+ "without_code_fence": 0,
+ "dropped_as_cut_off": 0,
+ "dropped_as_shortest": 200,
+ "shortest_kept_characters": 358,
+ "kept": 1800,
+ "kept_cut_off": 22,
+ "max_model_len": 6144,
+ "completion_tokens": 467981,
+ "kept_completion_tokens": 452107,
+ "sample_seconds": 240.3,
+ "concurrent_sequences": 48,
+ "generation": {
+  "prompt_format": "plain",
+  "temperature": 0.6,
+  "top_k": 20,
+  "top_p": 0.8,
+  "repetition_penalty": 1.0,
+  "max_tokens": 2048,
+  "concurrent_sequences": 48,
+  "seed": 1,
+  "drop_shortest_percent": 10
+ }
+}

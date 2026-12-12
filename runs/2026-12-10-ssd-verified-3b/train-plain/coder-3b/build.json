@@ -1,0 +1,41 @@
+{
+ "sources": [
+  {
+   "source": "runs/2026-12-10-ssd-verified-3b/harvest/plain",
+   "problems": 777,
+   "samples": 3108,
+   "samples_passing": 636,
+   "problems_with_a_pass": 238,
+   "by_difficulty": {
+    "easy": {
+     "problems": 251,
+     "with_a_pass": 173,
+     "samples_passing": 501
+    },
+    "medium": {
+     "problems": 297,
+     "with_a_pass": 61,
+     "samples_passing": 128
+    },
+    "hard": {
+     "problems": 229,
+     "with_a_pass": 4,
+     "samples_passing": 7
+    }
+   }
+  }
+ ],
+ "max_per_problem": 4,
+ "outcomes_of_passing_samples": {
+  "kept": 608,
+  "duplicate": 28
+ },
+ "training_samples": 608,
+ "training_problems": 238,
+ "training_by_difficulty": {
+  "easy": 474,
+  "medium": 127,
+  "hard": 7
+ },
+ "statement_overlaps": []
+}

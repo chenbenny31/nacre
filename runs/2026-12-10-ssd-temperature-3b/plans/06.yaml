@@ -1,0 +1,56 @@
+servers:
+  coder-3b:
+    repo: Qwen/Qwen2.5-Coder-3B-Instruct
+    revision: 488639f1ff808d1d3d0ba301aef8c11461451ec5
+    concurrent_sequences: 48
+prompts:
+  dataset: microsoft/rStar-Coder
+  revision: 3a7a0a0636ec96e3c1ec42ebe79ade467caa040d
+  directory: seed_sft
+  count: 2000
+  seed: 1
+generation:
+  prompt_format: plain
+  temperature: 0.6
+  top_k: 20
+  top_p: 0.8
+  repetition_penalty: 1.0
+  max_tokens: 2048
+  concurrent_sequences: 48
+  seed: 1
+  drop_shortest_percent: 10
+serving:
+  port: 8000
+  gpu_memory_utilization: 0.69
+  max_model_len: 6144
+  max_lora_rank: 16
+training:
+  quantization:
+    quant_type: nf4
+    double_quant: true
+    compute_dtype: bfloat16
+  lora:
+    rank: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+  learning_rate: 0.0001
+  warmup_ratio: 0.03
+  batch_size: 1
+  gradient_accumulation: 16
+  gradient_checkpointing: true
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  epochs: 2
+  max_length: 5120
+  over_max_length: prefix
+  adapter_prefix: temperature-06
+  seed: 42
+  checkpoint_sequences: []

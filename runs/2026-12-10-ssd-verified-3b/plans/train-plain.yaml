@@ -1,0 +1,34 @@
+servers:
+  coder-3b:
+    repo: Qwen/Qwen2.5-Coder-3B-Instruct
+    revision: 488639f1ff808d1d3d0ba301aef8c11461451ec5
+training:
+  quantization:
+    quant_type: nf4
+    double_quant: true
+    compute_dtype: bfloat16
+  lora:
+    rank: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+  learning_rate: 0.0001
+  warmup_ratio: 0.03
+  batch_size: 1
+  gradient_accumulation: 16
+  gradient_checkpointing: true
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  epochs: 2
+  max_length: 5120
+  over_max_length: prefix
+  adapter_prefix: verified-plain
+  seed: 42
+  checkpoint_sequences: []

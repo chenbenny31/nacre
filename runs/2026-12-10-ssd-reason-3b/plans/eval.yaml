@@ -1,0 +1,86 @@
+# Stage 5 of the self-distillation study, evaluation: the 3B model and its reason-first adapters
+# on the main study's 226 test problems. Read by scripts/ssd_eval.py; outside the registered
+# plan. scripts/ssd_reason_run.sh fills in the adapter names once training has saved them.
+
+servers:
+  coder-3b:
+    repo: Qwen/Qwen2.5-Coder-3B-Instruct
+    revision: 488639f1ff808d1d3d0ba301aef8c11461451ec5
+    # Served name: directory under adapters/. The number is the training sequences seen.
+    adapters:
+      main-adapter: distilled
+      full: reason-full-coder-3b-3600
+      r1024: reason-1024-coder-3b-3600
+      r512: reason-512-coder-3b-3600
+      r256: reason-256-coder-3b-3600
+      dose1: reason-dose-coder-3b-1800
+      dose2: reason-dose-coder-3b-3600
+      dose4: reason-dose-coder-3b-7200
+      dose8: reason-dose-coder-3b-14400
+
+# The main study's decodings for one sample and for best of 8, and the paper's for a distilled
+# Qwen instruct model.
+decodings:
+  single: {temperature: 0.2, top_p: 0.95}
+  multi: {temperature: 0.6, top_p: 0.95}
+  paper-distilled: {temperature: 1.1, top_k: 20, top_p: 0.8}
+
+# The adapters get the main study's plain prompt: the point is whether they reason unasked.
+cells:
+  - {id: base, server: coder-3b, model: base, decoding: single, prompt: main}
+  - {id: base-reason, server: coder-3b, model: base, decoding: single, prompt: main-reason}
+  - {id: full, server: coder-3b, model: full, decoding: single, prompt: main}
+  - {id: r1024, server: coder-3b, model: r1024, decoding: single, prompt: main}
+  - {id: r512, server: coder-3b, model: r512, decoding: single, prompt: main}
+  - {id: r256, server: coder-3b, model: r256, decoding: single, prompt: main}
+  - {id: dose1, server: coder-3b, model: dose1, decoding: single, prompt: main}
+  - {id: dose2, server: coder-3b, model: dose2, decoding: single, prompt: main}
+  - {id: dose4, server: coder-3b, model: dose4, decoding: single, prompt: main}
+  - {id: dose8, server: coder-3b, model: dose8, decoding: single, prompt: main}
+  - {id: main-adapter, server: coder-3b, model: main-adapter, decoding: single, prompt: main}
+  - {id: base-hot, server: coder-3b, model: base, decoding: paper-distilled, prompt: main}
+  - {id: full-hot, server: coder-3b, model: full, decoding: paper-distilled, prompt: main}
+  - {id: base-8, server: coder-3b, model: base, decoding: multi, prompt: main, samples: 8}
+  - {id: base-reason-8, server: coder-3b, model: base, decoding: multi, prompt: main-reason,
+     samples: 8}
+  - {id: full-8, server: coder-3b, model: full, decoding: multi, prompt: main, samples: 8}
+
+problems:
+  files: [test.jsonl, test2.jsonl, test3.jsonl, test4.jsonl, test5.jsonl, test6.jsonl]
+  list: data/splits/lcb_test.json
+
+# Three samples a problem, as the main study's three seeds; 4,096 tokens, where a reasoning
+# reply of the 3B model ends (the probe's longest reply that ended was under 2,000).
+samples: 3
+max_tokens: 4096
+seed: 6
+concurrent_sequences: 64
+
+serving:
+  port: 8000
+  gpu_memory_utilization: 0.69
+  max_model_len: 6144
+  max_lora_rank: 16
+
+execution:
+  timeout_seconds: 6
+  workers: 12
+
+# The first decides "self-distillation helps the 3B model"; the second whether training adds to
+# asking. The rest are read beside them.
+comparisons:
+  - {name: trained on its reasoning against the base model, first: full, second: base}
+  - {name: trained against asked to reason, first: full, second: base-reason}
+  - {name: asked to reason against the base model, first: base-reason, second: base}
+  - {name: whole replies against the first 1024 tokens, first: full, second: r1024}
+  - {name: whole replies against the first 512 tokens, first: full, second: r512}
+  - {name: whole replies against the first 256 tokens, first: full, second: r256}
+  - {name: eight passes against one, first: dose8, second: dose1}
+  - {name: four passes against one, first: dose4, second: dose1}
+  - {name: the paper's decoding, trained against base, first: full-hot, second: base-hot}
+  - {name: trained on its reasoning against the main study's adapter, first: full,
+     second: main-adapter}
+  - {name: best of 8, trained against the base model, first: full-8, second: base-8,
+     measure: best of 8}
+  - {name: best of 8, asked to reason against the base model, first: base-reason-8,
+     second: base-8, measure: best of 8}

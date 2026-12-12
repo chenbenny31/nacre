@@ -38,6 +38,14 @@ OFFICIAL_BATCH_BYTES = 256 * 1024 * 1024
 # The paper's evaluation prompt, one user message. The stray quote and the open fence of the
 # second form are in its code (apple/ml-ssd, evaluation/benchmark.py) and are kept.
 PAPER_INSTRUCTION = prompts.INSTRUCTION
+# The 3B model answers the main study's prompt with the program alone; this one asks it to
+# reason first, the way the paper's 4B model writes on its own.
+REASONING_INSTRUCTION = (
+    "You will be given a question (problem specification) and will generate a correct Python "
+    "program that matches the specification and passes all tests. First reason step by step: "
+    "restate the problem, work through the examples, choose an algorithm and check its "
+    "complexity against the limits. Then write the complete program in one Python code block."
+)
 PAPER_WITHOUT_STARTER_CODE = prompts.WITHOUT_STARTER_CODE + "\n```python\n  # YOUR CODE HERE\n```"
 PAPER_WITH_STARTER_CODE = prompts.WITH_STARTER_CODE + '"\n```python\n{starter_code}\n'
 
@@ -54,7 +62,17 @@ def paper_messages(problem: lcb.LcbProblem) -> list[dict]:
 def messages(problem: lcb.LcbProblem, prompt_style: str) -> list[dict]:
     if prompt_style == "paper":
         return paper_messages(problem)
-    return prompts.messages(problem.content, problem.starter_code)
+    chat = prompts.messages(problem.content, problem.starter_code)
+    if prompt_style == "main-reason":
+        chat[-1] = {**chat[-1], "content": with_reasoning(chat[-1]["content"])}
+    return chat
+
+
+def with_reasoning(user_text: str) -> str:
+    """The main study's prompt with its "nothing but the program" line asking for reasoning."""
+    if prompts.INSTRUCTION not in user_text:
+        raise ValueError("the prompt does not hold the main study's instruction")
+    return user_text.replace(prompts.INSTRUCTION, REASONING_INSTRUCTION)
 
 
 def month(problem: lcb.LcbProblem) -> str:
@@ -65,14 +83,28 @@ def in_months(problem: lcb.LcbProblem, months: tuple[str, str]) -> bool:
     return months[0] <= month(problem) <= months[1]
 
 
+def chosen_by_plan(problem: lcb.LcbProblem, source: dict, listed: set[str] | None) -> bool:
+    """A split list of the main study, a date before which to take all, or a range of months."""
+    if listed is not None:
+        return problem.problem_id in listed
+    if "before" in source:
+        return problem.contest_date.replace(tzinfo=None) < datetime.datetime.fromisoformat(
+            source["before"]
+        )
+    return in_months(problem, (source["first_month"], source["last_month"]))
+
+
 def read_problems(plan: dict, rehearsal: bool) -> list[lcb.LcbProblem]:
     source = plan["problems"]
-    wanted = (source["first_month"], source["last_month"])
+    listed = None
+    if "list" in source:
+        listing = json.loads((REPO_ROOT / source["list"]).read_text())
+        listed = {entry["problem_id"] for entry in listing["problems"]}
     problems = sorted(
         (
             problem
             for problem in lcb.read_problems(REPO_ROOT / "data" / "raw" / "lcb", source["files"])
-            if in_months(problem, wanted)
+            if chosen_by_plan(problem, source, listed)
         ),
         key=lambda problem: (problem.contest_date, problem.problem_id),
     )
@@ -200,6 +232,8 @@ def sample_cell(
     decoding = plan["decodings"][cell["decoding"]]
     prompt_style = cell.get("prompt", "paper")
     concurrent_sequences = cell.get("concurrent_sequences", plan["concurrent_sequences"])
+    # A best-of-n cell draws more samples than the plan's default.
+    samples = cell.get("samples", plan["samples"])
     started = time.perf_counter()
     with concurrent.futures.ThreadPoolExecutor(max_workers=concurrent_sequences) as pool:
         futures = [
@@ -214,7 +248,7 @@ def sample_cell(
                     decoding,
                     plan,
                 )
-                for sample_index in range(plan["samples"])
+                for sample_index in range(samples)
             ]
             for index, problem in enumerate(problems)
         ]
@@ -244,7 +278,7 @@ def sample_cell(
         "top_p": decoding.get("top_p", ""),
         "prompt": prompt_style,
         "problems": len(problems),
-        "samples_per_problem": plan["samples"],
+        "samples_per_problem": samples,
         "max_tokens": plan["max_tokens"],
         "stop_after_code_blocks": plan.get("stop_after_code_blocks") or "",
         "seed": plan["seed"],

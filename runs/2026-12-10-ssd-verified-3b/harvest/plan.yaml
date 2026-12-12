@@ -1,0 +1,40 @@
+servers:
+  coder-3b:
+    repo: Qwen/Qwen2.5-Coder-3B-Instruct
+    revision: 488639f1ff808d1d3d0ba301aef8c11461451ec5
+decodings:
+  harvest:
+    temperature: 0.8
+    top_p: 0.95
+cells:
+- id: reason
+  server: coder-3b
+  model: base
+  decoding: harvest
+  prompt: main-reason
+- id: plain
+  server: coder-3b
+  model: base
+  decoding: harvest
+  prompt: main
+problems:
+  files:
+  - test.jsonl
+  - test2.jsonl
+  - test3.jsonl
+  - test4.jsonl
+  - test5.jsonl
+  - test6.jsonl
+  before: '2024-11-07'
+samples: 4
+max_tokens: 4096
+seed: 7
+concurrent_sequences: 64
+serving:
+  port: 8000
+  gpu_memory_utilization: 0.69
+  max_model_len: 6144
+  max_lora_rank: 16
+execution:
+  timeout_seconds: 6
+  workers: 12

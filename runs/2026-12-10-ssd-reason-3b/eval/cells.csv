@@ -1,0 +1,17 @@
+cell,server,model,decoding,temperature,top_k,top_p,prompt,problems,samples_per_problem,max_tokens,stop_after_code_blocks,seed,generation_seconds,prompt_tokens,completion_tokens
+base,coder-3b,base,single,0.2,,0.95,main,226,3,4096,,6,99.8,134405,240332
+base-reason,coder-3b,base,single,0.2,,0.95,main-reason,226,3,4096,,6,205.1,140733,674131
+full,coder-3b,full,single,0.2,,0.95,main,226,3,4096,,6,222.1,134405,654333
+r1024,coder-3b,r1024,single,0.2,,0.95,main,226,3,4096,,6,227.4,134405,665664
+r512,coder-3b,r512,single,0.2,,0.95,main,226,3,4096,,6,223.5,134405,661654
+r256,coder-3b,r256,single,0.2,,0.95,main,226,3,4096,,6,233.1,134405,739909
+dose1,coder-3b,dose1,single,0.2,,0.95,main,226,3,4096,,6,208.8,134405,614734
+dose2,coder-3b,dose2,single,0.2,,0.95,main,226,3,4096,,6,196.2,134405,634602
+dose4,coder-3b,dose4,single,0.2,,0.95,main,226,3,4096,,6,200.0,134405,604085
+dose8,coder-3b,dose8,single,0.2,,0.95,main,226,3,4096,,6,171.6,134405,587923
+main-adapter,coder-3b,main-adapter,single,0.2,,0.95,main,226,3,4096,,6,90.4,134405,161641
+base-hot,coder-3b,base,paper-distilled,1.1,20,0.8,main,226,3,4096,,6,81.8,134405,159862
+full-hot,coder-3b,full,paper-distilled,1.1,20,0.8,main,226,3,4096,,6,157.8,134405,547738
+base-8,coder-3b,base,multi,0.6,,0.95,main,226,8,4096,,6,182.5,134405,486792
+base-reason-8,coder-3b,base,multi,0.6,,0.95,main-reason,226,8,4096,,6,459.2,140733,1700238
+full-8,coder-3b,full,multi,0.6,,0.95,main,226,8,4096,,6,461.8,134405,1560382

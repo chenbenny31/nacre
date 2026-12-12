@@ -90,6 +90,8 @@ def read_prompts(source: dict) -> list[dict]:
                 {
                     "prompt_id": hashlib.sha256(key.encode()).hexdigest()[:16],
                     "prompt": training_prompt(question, row["starter_code"] or ""),
+                    "question": question,
+                    "starter_code": row["starter_code"] or "",
                 }
             )
     if "count" in source:
@@ -115,6 +117,9 @@ def sample(plan: dict, session: pathlib.Path, model: str, rehearsal: bool) -> No
     request = {"samples": 1, "max_tokens": generation["max_tokens"]}
     # The paper's released code samples from the template's text alone; stage 3 sent it as a chat.
     bare = generation.get("prompt_format") == "bare"
+    reasoned = generation.get("prompt_format") == "reason"
+    # The main study's own chat prompt, the one its test cells are asked with.
+    plain = generation.get("prompt_format") == "plain"
     serving = plan["serving"]
     if bare:
         from transformers import AutoTokenizer
@@ -132,6 +137,14 @@ def sample(plan: dict, session: pathlib.Path, model: str, rehearsal: bool) -> No
 
     def one(index: int, entry: dict) -> dict:
         messages = [{"role": "user", "content": entry["prompt"]}]
+        if reasoned:
+            # Sampled with the request to reason; trained below on the plain prompt.
+            messages = [
+                {"role": "system", "content": prompts.SYSTEM},
+                {"role": "user", "content": ssd_eval.with_reasoning(entry["prompt"])},
+            ]
+        if plain:
+            messages = prompts.messages(entry["question"], entry["starter_code"])
         seed = gen.request_seed(generation["seed"], index)
         try:
             if bare:
@@ -193,13 +206,20 @@ def sample(plan: dict, session: pathlib.Path, model: str, rehearsal: bool) -> No
     cut = min(int(len(lengths) * generation["drop_shortest_percent"] / 100), len(lengths) - 1)
     shortest_kept = lengths[cut] if lengths else 0
     kept = [row for row in whole if len(row["response_text"].strip()) >= shortest_kept]
+
+    def prompt_messages(row: dict) -> list[dict]:
+        if plain:
+            return prompts.messages(row["question"], row["starter_code"])
+        system = [{"role": "system", "content": prompts.SYSTEM}] if reasoned else []
+        return [*system, {"role": "user", "content": row["prompt"]}]
+
     ssd_eval.write_jsonl(
         directory / "train.jsonl",
         [
             {
                 "prompt_id": row["prompt_id"],
                 "messages": [
-                    {"role": "user", "content": row["prompt"]},
+                    *prompt_messages(row),
                     {"role": "assistant", "content": row["response_text"].strip()},
                 ],
                 "cut_off": row["finish_reason"] == "length",
@@ -230,7 +250,9 @@ def sample(plan: dict, session: pathlib.Path, model: str, rehearsal: bool) -> No
     print(json.dumps({key: value for key, value in record.items() if key != "generation"}))
 
 
-def encode_prefix(tokenizer, row: dict, max_length: int) -> tuple[list[int], list[int]] | None:
+def encode_prefix(
+    tokenizer, row: dict, max_length: int, reply_max_tokens: int | None = None
+) -> tuple[list[int], list[int]] | None:
     """The main study's encode for replies that are cut off or longer than the card can train on.
 
     A reply cut off at the sampling limit gets no end mark, and a sequence over max_length keeps
@@ -246,6 +268,9 @@ def encode_prefix(tokenizer, row: dict, max_length: int) -> tuple[list[int], lis
     reply_ids = tokenizer(row["messages"][-1]["content"] + end_mark, add_special_tokens=False)[
         "input_ids"
     ]
+    if reply_max_tokens is not None and len(reply_ids) > reply_max_tokens:
+        # A shorter training context: the reply's first tokens, and no end mark after them.
+        reply_ids = reply_ids[:reply_max_tokens]
     if len(prompt_ids) >= max_length:
         return None
     token_ids = (prompt_ids + reply_ids)[:max_length]
@@ -310,7 +335,12 @@ def train(plan: dict, session: pathlib.Path, model: str, rehearsal: bool) -> Non
     tokenizer = AutoTokenizer.from_pretrained(entry["repo"], revision=entry["revision"])
     rows = ssd_eval.read_jsonl(directory / "train.jsonl")
     if training.get("over_max_length") == "prefix":
-        encoded = [encode_prefix(tokenizer, row, training["max_length"]) for row in rows]
+        encoded = [
+            encode_prefix(
+                tokenizer, row, training["max_length"], training.get("reply_max_tokens")
+            )
+            for row in rows
+        ]
     else:
         encoded = [
             main_train.encode(tokenizer, row["messages"], training["max_length"]) for row in rows

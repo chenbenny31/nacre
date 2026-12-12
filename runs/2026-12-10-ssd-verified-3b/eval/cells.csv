@@ -1,0 +1,8 @@
+cell,server,model,decoding,temperature,top_k,top_p,prompt,problems,samples_per_problem,max_tokens,stop_after_code_blocks,seed,generation_seconds,prompt_tokens,completion_tokens
+base,coder-3b,base,single,0.2,,0.95,main,226,3,4096,,6,97.1,134405,235063
+base-reason,coder-3b,base,single,0.2,,0.95,main-reason,226,3,4096,,6,207.0,140733,671385
+vreason,coder-3b,vreason,single,0.2,,0.95,main,226,3,4096,,6,236.8,134405,687745
+vplain,coder-3b,vplain,single,0.2,,0.95,main,226,3,4096,,6,92.2,134405,170827
+base-8,coder-3b,base,multi,0.6,,0.95,main,226,8,4096,,6,175.0,134405,465807
+vreason-8,coder-3b,vreason,multi,0.6,,0.95,main,226,8,4096,,6,507.0,134405,1709980
+vplain-8,coder-3b,vplain,multi,0.6,,0.95,main,226,8,4096,,6,172.0,134405,419419

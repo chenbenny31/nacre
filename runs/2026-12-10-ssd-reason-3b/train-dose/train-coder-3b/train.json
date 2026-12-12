@@ -1,0 +1,97 @@
+{
+ "model": "coder-3b",
+ "examples": 1800,
+ "examples_over_max_length": 0,
+ "epochs": 8,
+ "optimizer_steps": 900,
+ "tokens": 2739076,
+ "reply_tokens": 1591442,
+ "loss_first_tenth": 0.3965591811774058,
+ "loss_last_tenth": 0.19812026010256728,
+ "train_seconds": 10248.1,
+ "peak_memory_mebibytes": 6112,
+ "checkpoints": [
+  {
+   "adapter": "reason-dose-coder-3b-1800",
+   "sequences": 1808,
+   "optimizer_steps": 113,
+   "train_seconds": 1287.2
+  },
+  {
+   "adapter": "reason-dose-coder-3b-3600",
+   "sequences": 3600,
+   "optimizer_steps": 225,
+   "train_seconds": 2562.5
+  },
+  {
+   "adapter": "reason-dose-coder-3b-5400",
+   "sequences": 5408,
+   "optimizer_steps": 338,
+   "train_seconds": 3849.4
+  },
+  {
+   "adapter": "reason-dose-coder-3b-7200",
+   "sequences": 7200,
+   "optimizer_steps": 450,
+   "train_seconds": 5124.2
+  },
+  {
+   "adapter": "reason-dose-coder-3b-9000",
+   "sequences": 9008,
+   "optimizer_steps": 563,
+   "train_seconds": 6410.2
+  },
+  {
+   "adapter": "reason-dose-coder-3b-10800",
+   "sequences": 10800,
+   "optimizer_steps": 675,
+   "train_seconds": 7685.6
+  },
+  {
+   "adapter": "reason-dose-coder-3b-12600",
+   "sequences": 12608,
+   "optimizer_steps": 788,
+   "train_seconds": 8972.4
+  },
+  {
+   "adapter": "reason-dose-coder-3b-14400",
+   "sequences": 14400,
+   "optimizer_steps": 900,
+   "train_seconds": 10247.8
+  }
+ ],
+ "training": {
+  "quantization": {
+   "quant_type": "nf4",
+   "double_quant": true,
+   "compute_dtype": "bfloat16"
+  },
+  "lora": {
+   "rank": 16,
+   "alpha": 32,
+   "dropout": 0.05,
+   "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+   ]
+  },
+  "learning_rate": 0.0001,
+  "warmup_ratio": 0.03,
+  "batch_size": 1,
+  "gradient_accumulation": 16,
+  "gradient_checkpointing": true,
+  "weight_decay": 0.0,
+  "max_grad_norm": 1.0,
+  "epochs": 8,
+  "max_length": 5120,
+  "over_max_length": "prefix",
+  "adapter_prefix": "reason-dose",
+  "seed": 42,
+  "checkpoint_sequences": []
+ }
+}

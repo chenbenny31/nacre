@@ -1,0 +1,61 @@
+{
+ "model": "coder-3b",
+ "examples": 608,
+ "examples_over_max_length": 0,
+ "epochs": 2,
+ "optimizer_steps": 76,
+ "tokens": 344853,
+ "reply_tokens": 67081,
+ "loss_first_tenth": 0.12915864255603227,
+ "loss_last_tenth": 0.0909399587941181,
+ "train_seconds": 328.5,
+ "peak_memory_mebibytes": 4590,
+ "checkpoints": [
+  {
+   "adapter": "verified-plain-coder-3b-608",
+   "sequences": 608,
+   "optimizer_steps": 38,
+   "train_seconds": 164.5
+  },
+  {
+   "adapter": "verified-plain-coder-3b-1216",
+   "sequences": 1216,
+   "optimizer_steps": 76,
+   "train_seconds": 328.2
+  }
+ ],
+ "training": {
+  "quantization": {
+   "quant_type": "nf4",
+   "double_quant": true,
+   "compute_dtype": "bfloat16"
+  },
+  "lora": {
+   "rank": 16,
+   "alpha": 32,
+   "dropout": 0.05,
+   "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+   ]
+  },
+  "learning_rate": 0.0001,
+  "warmup_ratio": 0.03,
+  "batch_size": 1,
+  "gradient_accumulation": 16,
+  "gradient_checkpointing": true,
+  "weight_decay": 0.0,
+  "max_grad_norm": 1.0,
+  "epochs": 2,
+  "max_length": 5120,
+  "over_max_length": "prefix",
+  "adapter_prefix": "verified-plain",
+  "seed": 42,
+  "checkpoint_sequences": []
+ }
+}
