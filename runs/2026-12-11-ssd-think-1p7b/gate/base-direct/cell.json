@@ -1,0 +1,18 @@
+{
+ "cell": "base-direct",
+ "server": "qwen3-1.7b",
+ "model": "base",
+ "decoding": "direct",
+ "temperature": 0.7,
+ "top_k": 20,
+ "top_p": 0.8,
+ "prompt": "main",
+ "problems": 226,
+ "samples_per_problem": 3,
+ "max_tokens": 8192,
+ "stop_after_code_blocks": "",
+ "seed": 6,
+ "generation_seconds": 969.4,
+ "prompt_tokens": 135309,
+ "completion_tokens": 831705
+}

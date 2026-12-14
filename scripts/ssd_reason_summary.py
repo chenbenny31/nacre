@@ -58,7 +58,7 @@ def sampling_parts(study: pathlib.Path) -> list[str]:
 
 def training_parts(study: pathlib.Path) -> list[str]:
     rows = []
-    for path in sorted(study.glob("train-*/train-coder-3b/train.json")):
+    for path in sorted(study.glob("train-*/train-*/train.json")):
         record = json.loads(path.read_text())
         rows.append(
             [
@@ -114,8 +114,8 @@ def paired(first: dict[str, float], second: dict[str, float]) -> dict:
             "reading": reading}
 
 
-def evaluation_parts(study: pathlib.Path) -> list[str]:
-    session = study / "eval"
+def evaluation_parts(study: pathlib.Path, session_name: str = "eval") -> list[str]:
+    session = study / session_name
     if not (session / "plan.yaml").exists():
         return []
     plan = yaml.safe_load((session / "plan.yaml").read_text())

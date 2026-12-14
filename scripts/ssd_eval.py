@@ -234,6 +234,8 @@ def sample_cell(
     concurrent_sequences = cell.get("concurrent_sequences", plan["concurrent_sequences"])
     # A best-of-n cell draws more samples than the plan's default.
     samples = cell.get("samples", plan["samples"])
+    # A cell may have a smaller token limit than the plan, to fit many long samples in the time.
+    plan = {**plan, "max_tokens": cell.get("max_tokens", plan["max_tokens"])}
     started = time.perf_counter()
     with concurrent.futures.ThreadPoolExecutor(max_workers=concurrent_sequences) as pool:
         futures = [

@@ -1,0 +1,60 @@
+# Stage 8 of the self-distillation study: the paper's recipe on a small model that reasons at
+# length, Qwen3-1.7B in thinking mode, to tell model type from size. Read by
+# scripts/ssd_distill.py; outside the registered plan of the main study.
+
+servers:
+  qwen3-1.7b:
+    repo: Qwen/Qwen3-1.7B
+    revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+    concurrent_sequences: 32
+
+# A random share of the paper's prompt pool (rStar-Coder seed problems, no tests used).
+prompts:
+  dataset: microsoft/rStar-Coder
+  revision: 3a7a0a0636ec96e3c1ec42ebe79ade467caa040d
+  directory: seed_sft
+  count: 1200
+  seed: 1
+
+# The paper's sampling setting (Table 3), the main study's chat prompt, thinking on (the model's
+# default). 8,192 tokens is what the card holds; the paper allows 65,536.
+generation:
+  prompt_format: plain
+  temperature: 1.6
+  top_k: 20
+  top_p: 0.8
+  repetition_penalty: 1.0
+  max_tokens: 8192
+  concurrent_sequences: 32
+  seed: 1
+  # Most replies do not finish thinking within 8,192 tokens; a cut-off one would teach the model
+  # to stop mid-thought. Only finished replies are kept, a departure the card forces.
+  drop_cut_off: true
+  drop_shortest_percent: 10
+
+serving:
+  port: 8000
+  gpu_memory_utilization: 0.69
+  max_model_len: 10240
+  max_lora_rank: 16
+
+training:
+  quantization: {quant_type: nf4, double_quant: true, compute_dtype: bfloat16}
+  lora:
+    rank: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  learning_rate: 0.0001
+  warmup_ratio: 0.03
+  batch_size: 1
+  gradient_accumulation: 16
+  gradient_checkpointing: true
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  epochs: 2
+  max_length: 10240
+  over_max_length: prefix
+  adapter_prefix: think
+  seed: 42
+  checkpoint_sequences: []
