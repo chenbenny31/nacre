@@ -1,0 +1,2 @@
+cell,server,model,decoding,temperature,top_k,top_p,prompt,problems,samples_per_problem,max_tokens,stop_after_code_blocks,seed,generation_seconds,prompt_tokens,completion_tokens
+base,coder-3b,base,harvest,0.8,,0.95,main,777,16,2000,,4,676.7,452497,2451322

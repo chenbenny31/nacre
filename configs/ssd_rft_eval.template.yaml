@@ -1,0 +1,51 @@
+# Stage 4 of the self-distillation study, evaluation: the 3B model, the main study's adapter and
+# the adapters of the two rounds on the main study's test split, with its decoding for one
+# sample. Read by scripts/ssd_eval.py; outside the registered plan.
+
+servers:
+  coder-3b:
+    repo: Qwen/Qwen2.5-Coder-3B-Instruct
+    revision: 488639f1ff808d1d3d0ba301aef8c11461451ec5
+    # Served name: directory under adapters/. The number is the training sequences seen.
+    adapters:
+      main-adapter: distilled
+      rft1: RFT1
+      rft2: RFT2
+
+decodings:
+  main-study: {temperature: 0.2, top_p: 0.95}
+
+cells:
+  - {id: base, server: coder-3b, model: base, decoding: main-study, prompt: main}
+  - {id: main-adapter, server: coder-3b, model: main-adapter, decoding: main-study, prompt: main}
+  - {id: rft1, server: coder-3b, model: rft1, decoding: main-study, prompt: main}
+  - {id: rft2, server: coder-3b, model: rft2, decoding: main-study, prompt: main}
+
+# The main study's 226 test problems, its prompt and its limit for a reply; three samples a
+# problem, as its three seeds.
+problems:
+  files: [test.jsonl, test2.jsonl, test3.jsonl, test4.jsonl, test5.jsonl, test6.jsonl]
+  list: data/splits/lcb_test.json
+
+samples: 3
+max_tokens: 2000
+seed: 5
+concurrent_sequences: 64
+
+serving:
+  port: 8000
+  gpu_memory_utilization: 0.69
+  max_model_len: 6144
+  max_lora_rank: 16
+
+execution:
+  timeout_seconds: 6
+  workers: 12
+
+# The first decides "works here" in the predictions; the rest are read beside it.
+comparisons:
+  - {name: two rounds against the base model, first: rft2, second: base}
+  - {name: one round against the base model, first: rft1, second: base}
+  - {name: two rounds against the main study's adapter, first: rft2, second: main-adapter}
+  - {name: the main study's adapter against the base model, first: main-adapter, second: base}
+  - {name: two rounds against one, first: rft2, second: rft1}

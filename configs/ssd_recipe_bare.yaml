@@ -1,0 +1,70 @@
+# Stage 3c of the self-distillation study: the paper's recipe (arXiv 2604.01193) sampled the way
+# its released code samples (apple/ml-ssd, data_generation/generate.py), at local scale, on the
+# paper's 4B model and on the 3B model of the main study. Read by scripts/ssd_distill.py;
+# outside the registered plan of the main study.
+
+# A reply of the 4B model takes four times the cache of one of the 3B model, so it samples
+# fewer at once.
+servers:
+  qwen3-4b:
+    repo: Qwen/Qwen3-4B-Instruct-2507
+    revision: cdbee75f17c01a7cc42f958dc650907174af0554
+    concurrent_sequences: 3
+  coder-3b:
+    repo: Qwen/Qwen2.5-Coder-3B-Instruct
+    revision: 488639f1ff808d1d3d0ba301aef8c11461451ec5
+    concurrent_sequences: 16
+
+# A random share of the paper's prompt pool, the same prompts for both models: the 4B model
+# writes about 3,500 tokens a reply here and the card generates about 230 a second.
+prompts:
+  dataset: microsoft/rStar-Coder
+  revision: 3a7a0a0636ec96e3c1ec42ebe79ade467caa040d
+  directory: seed_sft
+  count: 1200
+  seed: 1
+
+# As generate.py: the template's text with no chat template, the two end tokens, no repetition
+# penalty. The temperature is the paper's Table 3 and the model card (the code's config file
+# says 1.5). The paper allows 65,536 tokens; a reply cut off at 4,096 stays, as a prefix.
+generation:
+  prompt_format: bare
+  temperature: 1.6
+  top_k: 20
+  top_p: 0.8
+  repetition_penalty: 1.0
+  max_tokens: 4096
+  concurrent_sequences: 3
+  seed: 1
+  drop_shortest_percent: 10
+
+# The script sets the server's context: the longest prompt with a whole reply.
+serving:
+  port: 8000
+  gpu_memory_utilization: 0.71
+  max_lora_rank: 16
+
+# The main study's QLoRA settings, as in configs/ssd_recipe.yaml. The paper fine-tunes all
+# weights on sequences of up to 65,536 tokens, which does not fit this card: a longer sequence
+# keeps its first max_length tokens. max_length is set by the rule in predictions.md.
+training:
+  quantization: {quant_type: nf4, double_quant: true, compute_dtype: bfloat16}
+  lora:
+    rank: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  learning_rate: 0.0001
+  warmup_ratio: 0.03
+  batch_size: 1
+  gradient_accumulation: 16
+  gradient_checkpointing: true
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  epochs: 2
+  max_length: 4096
+  over_max_length: prefix
+  adapter_prefix: ssd-bare
+  seed: 42
+  # Each epoch's end is saved; no other checkpoint.
+  checkpoint_sequences: []

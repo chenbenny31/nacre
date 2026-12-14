@@ -1,0 +1,18 @@
+{
+ "cell": "base",
+ "server": "coder-3b",
+ "model": "base",
+ "decoding": "harvest",
+ "temperature": 0.8,
+ "top_k": "",
+ "top_p": 0.95,
+ "prompt": "main",
+ "problems": 777,
+ "samples_per_problem": 16,
+ "max_tokens": 2000,
+ "stop_after_code_blocks": "",
+ "seed": 4,
+ "generation_seconds": 676.7,
+ "prompt_tokens": 452497,
+ "completion_tokens": 2451322
+}
