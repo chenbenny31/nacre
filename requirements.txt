@@ -1,4 +1,4 @@
-# Top-level pins only. The full freeze replaces this file when the pilot ends (design §3).
+# Top-level pins for Python 3.12; pip resolves the rest. EvalPlus has its own file.
 vllm==0.34.0
 torch==2.14.0
 transformers==5.22.2

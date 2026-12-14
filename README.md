@@ -4,7 +4,7 @@ nacre asks where a fixed amount of local compute does the most good for a small 
 
 *Nacre is mother-of-pearl: a lining the animal builds from its own material, one thin layer over the last.*
 
-The test runs are finished. Best of eight raised the pass rate from 16.1% to 23.0% of 226 problems, and one round of self-distillation left it at 16.4%. [Results](#results) has the numbers.
+The test runs are finished. Best of eight raised the pass rate from 16.1% to 23.0% of 226 problems, and one round of self-distillation left it at 16.4%. [Results](#results) has the numbers. A follow-up study asked why self-distillation added nothing when a recent paper reports large gains from it; [Why self-distillation did not help](#why-self-distillation-did-not-help) has the answer so far.
 
 ## The question
 
@@ -76,6 +76,58 @@ Three checks ran beside the test:
 **Limits.** One model, one GPU, one training run per adapter and three sampling seeds. The three registered tests are not corrected for being three. Hard problems pass at 3.4% to 6.4% under every strategy, so the results speak mostly about easy and medium ones. Still open: reading by hand the candidates that pass every public test and fail a hidden one, 308 of 1,130 for the base model.
 
 Every number above comes from a `summary.md` that a script builds from the run files: [test](runs/2026-12-04-eval-test/summary.md), [latency](runs/2026-12-05-latency/summary.md), [EvalPlus](runs/2026-12-05-evalplus/summary.md) and [weights check](runs/2026-12-05-weights-check/summary.md).
+
+## Why self-distillation did not help
+
+*Embarrassingly Simple Self-Distillation Improves Code Generation* (arXiv 2604.01193) fine-tunes models on their own unchecked samples and reports large gains on LiveCodeBench. A series of follow-up sessions asked why our verified version added nothing. Each has its own `predictions.md`, written before it ran.
+
+| Question | What ran | Result |
+| --- | --- | --- |
+| Does the paper's gain reproduce? | The paper's released 4B checkpoint against its base model, at three token limits | −4.2 points at 4,096 tokens, +2.4 at 8,192, +5.5 at 12,288. With the paper's own evaluation code: +6.9 on v6, against +7.5 reported. The gain needs long replies. |
+| Does the recipe work on our 3B model? | The paper's recipe, then six variants: reasoning, three temperatures, verified replies | No row reads "higher". Unchecked training costs about 2 points; verified training gives +0.4, "no difference". |
+| Is it size or model type? | Qwen3-1.7B, a model built to think at length, gated on thinking against answering directly | +3.7, "cannot tell": only 24.8% of its replies finish thinking within the 8,192 tokens the card holds. Open. |
+| Which training data moves the 3B model? | 5 training sets × 10 seeds, 50 adapters, 18 registered intervals | Its own rare verified successes: +1.5 points (+0.1 to +2.8) on 777 older problems, −2.4 (−5.7 to +0.4) on the 226 newer ones. Reference solutions: −12.2 points. |
+
+Our reading: the paper's gain lives in long generations, which a 3B instruct coder does not write. What the 3B model learns from its own answers reweights problems it can already solve: up on older problems it may have seen, down on newer ones. The numbers come from the sessions' `summary.md` files: [token limits](runs/2026-12-07-ssd-official-fix/2026-12-07-ssd-budget/summary.md), [paper's code path](runs/2026-12-07-ssd-paper-protocol/summary.md), [recipe](runs/2026-12-07-ssd-official-fix/2026-12-07-ssd-recipe/summary.md), [1.7B gate](runs/2026-12-11-ssd-think-1p7b/summary.md), [training data study](runs/2026-12-12-ssd-supervision-3b/main/summary.md) and its [exploratory analyses](runs/2026-12-12-ssd-supervision-3b/exploratory/summary.md). [runs/2026-12-10-ssd-3b-record.md](runs/2026-12-10-ssd-3b-record.md) records stages 5 to 8 and the training data study.
+
+## Code structure
+
+| Path | What it holds |
+| --- | --- |
+| `nacre/data/` | Readers for LiveCodeBench and APPS, and the dev, test and practice splits |
+| `nacre/execute.py`, `nacre/official.py` | The sandboxed test runner and the wrapper around LiveCodeBench's own evaluator |
+| `nacre/serve.py`, `nacre/gen.py`, `nacre/prompts.py`, `nacre/extract.py` | The vLLM server, sampling client, prompts and code extraction |
+| `nacre/select.py` | The best-of-8 rule: choose by the public tests |
+| `nacre/distill/` | Sampling, test filtering and QLoRA training for self-distillation |
+| `nacre/pilot.py`, `nacre/eval_dev.py`, `nacre/eval_test.py`, `nacre/latency.py` | One runner per stage of the main study, each with a `*_summary.py` that writes its `summary.md` |
+| `nacre/analyze.py` | The test session's summary: pass rates, the registered tests, break-even points |
+| `nacre/cost.py`, `nacre/freeze.py` | Timing of each job, and the frozen configuration the test split runs from |
+| `scripts/` | Fetching, smoke checks, figures, and one runner and summary per follow-up session (`ssd_*`) |
+| `configs/` | Pinned revisions and settings: `pilot.yaml`, `frozen.yaml`, one file per follow-up session |
+| `runs/` | One directory per session: `predictions.md`, the plan, `env.txt`, per-cell sample files and `summary.md` |
+| `tests/` | Unit tests, `make test` |
+
+## Requirements
+
+Python 3.12 and the pinned packages in [requirements.txt](requirements.txt), installed by `make env`:
+
+| Package | Version | Used for |
+| --- | --- | --- |
+| vllm | 0.34.0 | serving the model and its adapters |
+| torch | 2.14.0 | training and next-token measurements |
+| transformers | 5.22.2 | models and tokenizers |
+| peft | 0.22.0 | LoRA adapters |
+| trl | 1.19.0 | supervised fine-tuning |
+| bitsandbytes | 0.50.2 | 4-bit base weights for QLoRA |
+| accelerate | 1.16.0 | training |
+| datasets | 5.2.0 | LiveCodeBench and APPS |
+| huggingface-hub | 2.5.0 | downloads at pinned revisions |
+| openai | 3.62.2 | client for vLLM's OpenAI-compatible API |
+| numpy | 2.3.5 | bootstrap intervals |
+| pyyaml | 6.0.4 | plans and configs |
+| pytest | 9.2.0 | unit tests |
+
+EvalPlus 0.3.1 runs in a second environment ([requirements-evalplus.txt](requirements-evalplus.txt), `make evalplus-env`) because it needs other versions of the libraries. Outside Python: an NVIDIA GPU with 16 GB, `uv`, and `bwrap` for the sandbox.
 
 ## How it works
 
@@ -180,7 +232,8 @@ nacre won't:
 | 6 | QLoRA training, dev evaluation | Done |
 | 7 | Freeze, test runs, latency runs, EvalPlus | Done |
 | 8 | Statistics, break-even, figures | Done |
-| **9** | **Report** | **In progress** |
+| 9 | Report | Drafted |
+| 10 | Follow-up: why self-distillation did not help | Done; the size-or-type question is open |
 
 Departures from the plan:
 
