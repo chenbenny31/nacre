@@ -1,0 +1,92 @@
+{
+ "seed": 6,
+ "counts_all_styles": {
+  "unsolved": 912,
+  "rare": 279,
+  "frequent": 470,
+  "None": 129
+ },
+ "introductory_functional": {
+  "frequent": 464,
+  "rare": 260,
+  "unsolved": 641
+ },
+ "held_out": 120,
+ "overlapping_dropped": 1,
+ "overlaps": [
+  {
+   "training": "apps-2801",
+   "evaluation": "apps-4259",
+   "exact": false,
+   "share": 0.6519607843137255
+  }
+ ],
+ "pools_after_drop": {
+  "frequent": 424,
+  "rare": 220,
+  "unsolved": 600
+ },
+ "rare_with_reference": 220,
+ "rare_without_reference": 0,
+ "unsolved_with_reference": 592,
+ "references_tried": 907,
+ "verify_seconds": 17.6,
+ "workers": 12,
+ "length_boundaries_words": [
+  81.2,
+  108.0,
+  139.2,
+  191.6
+ ],
+ "shortfall": {
+  "B": 0,
+  "E": 0
+ },
+ "per_problem": 1,
+ "max_length": 2048,
+ "references_too_long": {
+  "3046": 1,
+  "3346": 1,
+  "3637": 1,
+  "4143": 1,
+  "4662": 2,
+  "2764": 1,
+  "2778": 1,
+  "2944": 10,
+  "3000": 1,
+  "3039": 1,
+  "3165": 1,
+  "3310": 2,
+  "3769": 3,
+  "3787": 1,
+  "3910": 1,
+  "4177": 1,
+  "4311": 2,
+  "4361": 1,
+  "4399": 3,
+  "4512": 1,
+  "4636": 1
+ },
+ "longer_reference_listed_before_used": [
+  3046
+ ],
+ "comments_stripped": {
+  "B": 220,
+  "C": 220,
+  "D": 220,
+  "E": 220
+ },
+ "reply_tokens_with_comments": {
+  "B": 22393,
+  "C": 32953,
+  "D": 15637,
+  "E": 18385
+ },
+ "over_length": {
+  "B": 0,
+  "C": 0,
+  "D": 0,
+  "E": 0
+ },
+ "problems_per_condition": 220
+}

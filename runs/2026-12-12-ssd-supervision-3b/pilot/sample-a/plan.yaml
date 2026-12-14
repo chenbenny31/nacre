@@ -1,0 +1,17 @@
+servers:
+  coder-3b:
+    repo: Qwen/Qwen2.5-Coder-3B-Instruct
+    revision: 488639f1ff808d1d3d0ba301aef8c11461451ec5
+serving:
+  port: 8000
+  gpu_memory_utilization: 0.55
+  max_model_len: 6144
+  max_lora_rank: 16
+decodings:
+  sample:
+    temperature: 0.8
+    top_p: 0.95
+samples: 1
+max_tokens: 2000
+seed: 1
+concurrent_sequences: 64

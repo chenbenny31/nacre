@@ -1,0 +1,650 @@
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:2: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:2: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\D'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\D'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:2: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:2: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (538589 > 32768). Running this sequence through the model will result in indexing errors
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\/'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\/'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\/'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\/'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\:'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\:'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\:'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\:'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\-'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\-'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\/'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\/'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\S'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\S'
+<unknown>:10: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\S'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\S'
+<unknown>:10: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\/'
+<unknown>:2: SyntaxWarning: invalid escape sequence '\/'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\:'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\:'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:2: SyntaxWarning: invalid decimal literal
+<unknown>:2: SyntaxWarning: invalid decimal literal
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\D'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\D'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\D'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\D'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:9: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:9: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:2: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:2: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\o'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\o'
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:3: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:17: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:15: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid decimal literal
+<unknown>:2: SyntaxWarning: invalid decimal literal
+<unknown>:9: SyntaxWarning: invalid escape sequence '\A'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\A'
+<unknown>:9: SyntaxWarning: invalid escape sequence '\['
+<unknown>:9: SyntaxWarning: invalid escape sequence '\['
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:8: SyntaxWarning: invalid decimal literal
+<unknown>:8: SyntaxWarning: invalid decimal literal
+<unknown>:11: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:11: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:19: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:19: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:15: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:16: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:17: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:15: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:16: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:17: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:5: SyntaxWarning: invalid decimal literal
+<unknown>:6: SyntaxWarning: invalid decimal literal
+<unknown>:5: SyntaxWarning: invalid decimal literal
+<unknown>:6: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:3: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:2: SyntaxWarning: invalid escape sequence '\['
+<unknown>:2: SyntaxWarning: invalid escape sequence '\['
+<unknown>:4: SyntaxWarning: invalid escape sequence '\B'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\B'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:6: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:2: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:2: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:2: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:2: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:2: SyntaxWarning: invalid decimal literal
+<unknown>:2: SyntaxWarning: invalid decimal literal
+<unknown>:3: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:4: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:3: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:16: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:16: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:14: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:14: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:9: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:9: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\$'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\$'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\$'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\$'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\D'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\$'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\D'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\$'
+<unknown>:10: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:11: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:10: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:11: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\?'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\?'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:15: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:19: SyntaxWarning: invalid escape sequence '\ '
+<unknown>:15: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:19: SyntaxWarning: invalid escape sequence '\ '
+<unknown>:4: SyntaxWarning: invalid decimal literal
+<unknown>:4: SyntaxWarning: invalid decimal literal
+<unknown>:17: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:17: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:2: SyntaxWarning: invalid decimal literal
+<unknown>:2: SyntaxWarning: invalid decimal literal
+<unknown>:17: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:17: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:13: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:13: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:14: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:14: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:11: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:11: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\['
+<unknown>:4: SyntaxWarning: invalid escape sequence '\['
+<unknown>:5: SyntaxWarning: invalid escape sequence '\]'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\]'
+<unknown>:19: SyntaxWarning: invalid escape sequence '\i'
+<unknown>:19: SyntaxWarning: invalid escape sequence '\i'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:6: SyntaxWarning: invalid decimal literal
+<unknown>:6: SyntaxWarning: invalid decimal literal
+<unknown>:10: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:10: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:10: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:10: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:10: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:10: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:10: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:10: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:9: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:9: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:4: SyntaxWarning: invalid escape sequence '\A'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\A'
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:7: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\A'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\A'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\A'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\A'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:4: SyntaxWarning: invalid decimal literal
+<unknown>:4: SyntaxWarning: invalid decimal literal
+<unknown>:4: SyntaxWarning: invalid escape sequence '\|'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\|'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:26: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:26: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:14: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:14: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\_'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\_'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\Z'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\Z'
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:2: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:2: SyntaxWarning: invalid decimal literal
+<unknown>:7: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:83: SyntaxWarning: invalid escape sequence '\`'
+<unknown>:83: SyntaxWarning: invalid escape sequence '\`'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:11: SyntaxWarning: invalid escape sequence '\l'
+<unknown>:23: SyntaxWarning: invalid escape sequence '\l'
+<unknown>:11: SyntaxWarning: invalid escape sequence '\l'
+<unknown>:23: SyntaxWarning: invalid escape sequence '\l'
+<unknown>:4: SyntaxWarning: invalid decimal literal
+<unknown>:5: SyntaxWarning: invalid decimal literal
+<unknown>:5: SyntaxWarning: invalid decimal literal
+<unknown>:4: SyntaxWarning: invalid decimal literal
+<unknown>:5: SyntaxWarning: invalid decimal literal
+<unknown>:5: SyntaxWarning: invalid decimal literal
+<unknown>:6: SyntaxWarning: invalid decimal literal
+<unknown>:6: SyntaxWarning: invalid decimal literal
+<unknown>:6: SyntaxWarning: invalid decimal literal
+<unknown>:6: SyntaxWarning: invalid decimal literal
+<unknown>:8: SyntaxWarning: invalid decimal literal
+<unknown>:8: SyntaxWarning: invalid decimal literal
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:6: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:3: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:12: SyntaxWarning: invalid escape sequence '\A'
+<unknown>:12: SyntaxWarning: invalid escape sequence '\A'
+<unknown>:3: SyntaxWarning: invalid decimal literal
+<unknown>:3: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:4: SyntaxWarning: invalid decimal literal
+<unknown>:4: SyntaxWarning: invalid decimal literal
+<unknown>:5: SyntaxWarning: invalid escape sequence '\!'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\;'
+<unknown>:14: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\!'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\;'
+<unknown>:14: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:5: SyntaxWarning: invalid escape sequence '\Z'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\Z'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\A'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\A'
+<unknown>:11: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:11: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:2: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:2: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:5: SyntaxWarning: invalid decimal literal
+<unknown>:5: SyntaxWarning: invalid decimal literal
+<unknown>:6: SyntaxWarning: invalid decimal literal
+<unknown>:6: SyntaxWarning: invalid decimal literal
+<unknown>:5: SyntaxWarning: invalid decimal literal
+<unknown>:5: SyntaxWarning: invalid decimal literal
+<unknown>:6: SyntaxWarning: invalid decimal literal
+<unknown>:6: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:5: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:10: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:10: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:31: SyntaxWarning: invalid escape sequence '\['
+<unknown>:31: SyntaxWarning: invalid escape sequence '\['
+<unknown>:11: SyntaxWarning: invalid escape sequence '\S'
+<unknown>:11: SyntaxWarning: invalid escape sequence '\S'
+<unknown>:10: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:10: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:10: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:10: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\A'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\A'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:7: SyntaxWarning: invalid decimal literal
+<unknown>:7: SyntaxWarning: invalid decimal literal
+<unknown>:7: SyntaxWarning: invalid decimal literal
+<unknown>:7: SyntaxWarning: invalid decimal literal
+<unknown>:7: SyntaxWarning: invalid decimal literal
+<unknown>:7: SyntaxWarning: invalid decimal literal
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:1: SyntaxWarning: invalid decimal literal
+<unknown>:2: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:2: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:8: SyntaxWarning: invalid decimal literal
+<unknown>:8: SyntaxWarning: invalid decimal literal
+<unknown>:4: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\A'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\A'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\g'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\g'
+# 3B supervision study, gate A: data audit
+
+Built by `scripts/ssd_supervision_audit.py` from the main study's saved APPS replies (`runs/2026-12-03-distill`) and the APPS reference solutions. Do not edit.
+
+N = 220 problems a condition, one example each.
+
+## Groups
+
+Replies of the base model, 8 a problem, 0.8 / top-p 0.95. Training and held-out problems are introductory function problems only.
+
+| Group | Passing of 8 | Problems, all kinds | Introductory function problems | Held out | Dropped as near duplicates | Left for training |
+| --- | --- | --- | --- | --- | --- | --- |
+| frequent | 6 to 8 | 470 | 464 | 40 | 0 | 424 |
+| rare | 1 to 3 | 279 | 260 | 40 | 0 | 220 |
+| unsolved | 0 | 912 | 641 | 40 | 1 | 600 |
+
+Near duplicates: a training statement sharing at least 50% of its word 5-grams with one of the 226 test problems or the 120 held-out problems. 1 such pairs, 1 training problems dropped.
+
+## Reference solutions
+
+| Group | Problems | With a reference that passes every test | Without |
+| --- | --- | --- | --- |
+| rare | 220 | 220 | 0 |
+| unsolved | 600 | 592 | 8 |
+
+907 references run, in 18 s on 12 workers. The first that passes and fits the trainer's 2048 tokens is used; 37 references are longer and were not run. Problems where a longer reference listed before the one used was not run: 1 (3046). Rare problems without a reference: 0% (stop above 33%).
+
+## Training sets
+
+One example a problem. A, C and D share their problems. B and E are drawn at random to C's statement lengths in 5 equal-count bins (shortfall: B 0, E 0). Every reply is the code alone in one python block, its comments removed with Python's tokenizer where the syntax tree stays the same; a reply whose tree would change keeps its comments. Over length: sequences longer than 2048 tokens, which the trainer would drop.
+
+| Condition | Problems | Reply tokens with comments, total | Reply tokens, total | Reply tokens, mean | Stripped, syntax tree unchanged | Over length | Statement words, median | Statement words, mean |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A | 220 | sampled in gate B | sampled in gate B | sampled in gate B | sampled in gate B | sampled in gate B | 122 | 141 |
+| B | 220 | 22393 | 18517 | 84 | 220 of 220 | 0 | 124 | 139 |
+| C | 220 | 32953 | 25217 | 115 | 220 of 220 | 0 | 122 | 141 |
+| D | 220 | 15637 | 15476 | 70 | 220 of 220 | 0 | 122 | 141 |
+| E | 220 | 18385 | 17993 | 82 | 220 of 220 | 0 | 122 | 150 |
+
+## Grading time from earlier sessions
+
+The main study's filter ran the tests of 14,320 APPS replies in 458 s on 12 workers (`runs/2026-12-03-distill/distill.json`).
+

@@ -1,0 +1,18 @@
+{
+ "cell": "B-s6",
+ "server": "coder-3b-g3",
+ "model": "B-s6",
+ "decoding": "single",
+ "temperature": 0.2,
+ "top_k": "",
+ "top_p": 0.95,
+ "prompt": "main",
+ "problems": 220,
+ "samples_per_problem": 3,
+ "max_tokens": 4096,
+ "stop_after_code_blocks": "",
+ "seed": 6,
+ "generation_seconds": 19.7,
+ "prompt_tokens": 74182,
+ "completion_tokens": 48098
+}

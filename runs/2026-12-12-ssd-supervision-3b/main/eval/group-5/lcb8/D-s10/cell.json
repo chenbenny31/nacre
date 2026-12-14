@@ -1,0 +1,18 @@
+{
+ "cell": "D-s10",
+ "server": "coder-3b-g5",
+ "model": "D-s10",
+ "decoding": "multi",
+ "temperature": 0.6,
+ "top_k": "",
+ "top_p": 0.95,
+ "prompt": "main",
+ "problems": 226,
+ "samples_per_problem": 8,
+ "max_tokens": 4096,
+ "stop_after_code_blocks": "",
+ "seed": 6,
+ "generation_seconds": 372.5,
+ "prompt_tokens": 134405,
+ "completion_tokens": 427283
+}

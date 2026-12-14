@@ -1,0 +1,105 @@
+# Pilot parameters. They may change until `make freeze` writes the final values to frozen.yaml.
+
+model:
+  repo: Qwen/Qwen2.5-Coder-3B-Instruct
+  revision: 488639f1ff808d1d3d0ba301aef8c11461451ec5
+
+data:
+  lcb:
+    repo: livecodebench/code_generation_lite
+    revision: 0fe84c3912ea0c4d4a78037083943e8f0c4dd505
+    # These six files are release_v6 in the dataset's own loading script.
+    files: [test.jsonl, test2.jsonl, test3.jsonl, test4.jsonl, test5.jsonl, test6.jsonl]
+    min_contest_date: "2024-11-07"
+    dev_size: 50
+    latency_size: 100
+    latency_seed: 0
+  apps:
+    repo: codeparrot/apps
+    revision: 21e74ddf8de1a21436da12e3e653065c5213e9d1
+    files: [train.jsonl]
+
+lcb_runner:
+  url: https://github.com/LiveCodeBench/LiveCodeBench
+  commit: 28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24
+
+sampling:
+  single: {n: 1, temperature: 0.2, top_p: 0.95, max_tokens: 2000}
+  multi: {n: 8, temperatures: [0.2, 0.6, 1.0], top_p: 0.95, max_tokens: 2000}
+  train: {n: 8, temperature: 0.8, top_p: 0.95, max_tokens: 2000, seed: 0}
+  seeds: [1, 2, 3]
+
+pilot:
+  seed: 1
+  # Each timing job runs once per round; the order reverses from one round to the next.
+  timing_rounds: 3
+  # Timing jobs use the latest problems from before the cut-off date, which are in no split:
+  # 2 x 113 distinct prompts, as many as the 226 of a test job.
+  timing_problems_per_style: 113
+  multi_temperature: 0.6
+  # Eight passes of single-sample requests are as many sequences as one 8-sample pass.
+  single_passes: 8
+  # The timing session of 2026-12-04 chose 64, with preemptions at 96 in every round.
+  # The point below it stays, to see that the choice repeats.
+  single_concurrency: [48, 64]
+
+distill:
+  # Design §7.2: at most this many replies of a problem are trained on.
+  max_per_problem: 2
+  # Below this many training samples design §4.1's fallback D1 is due.
+  min_training_samples: 1000
+  # Design §12 item 7: a trial on this many random eligible problems before the full run.
+  trial_problems: 100
+  trial_seed: 0
+  control_seed: 0
+
+test:
+  # Served name of each adapter on the test split, and what it is in the report.
+  # `ctrl-swapped` is outside the plan: `ctrl` trained again without one placeholder-only reply.
+  adapters:
+    distilled: S2 and S3
+    ctrl: A1, the control of the plan
+    ctrl-swapped: a second control, outside the plan
+  # Latency mode runs one seed (design §8.1).
+  latency_seed: 1
+
+execution:
+  timeout_seconds: 6
+  # The official evaluator's default; it is also the number of physical cores here.
+  workers: 12
+
+serving:
+  port: 8000
+  # The desktop session held 3.4 to 5.5 GB of the 16 GB card during setup, so the server gets 70%.
+  # With the fixed cache below the share sizes nothing: vLLM only checks at start that it is free.
+  gpu_memory_utilization: 0.70
+  # 2.75 GiB of KV cache whatever the desktop holds. Under the share above the cache was
+  # between 40,960 and 96,256 tokens from one start to the next. Besides its cache the server
+  # held about 7.7 GB. The start check above refuses a desktop that holds over about 5 GB.
+  kv_cache_memory_bytes: 2952790016
+  # Design §8.1's assumption for throughput jobs; the pilot's sweep confirms or changes it.
+  concurrent_sequences: 128
+  # Design §12 lists 16 to 128. The timing session of 2026-12-04 chose 256, within 3% of 192
+  # and without preemption. The two stay, to see that the choice repeats.
+  concurrency_sweep: [192, 256]
+
+training:
+  quantization: {quant_type: nf4, double_quant: true, compute_dtype: bfloat16}
+  lora:
+    rank: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  learning_rate: 1.0e-4
+  scheduler: cosine
+  warmup_ratio: 0.03
+  # Design §7.3 says 4 x 4; four sequences of 2,048 tokens do not fit in 16 GB, so 1 x 16.
+  batch_size: 1
+  gradient_accumulation: 16
+  gradient_checkpointing: true
+  # Design §7.3 names neither; these are the values Hugging Face's Trainer starts from.
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  epochs: 2
+  max_length: 2048
+  seed: 42

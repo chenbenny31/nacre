@@ -1,0 +1,18 @@
+{
+ "cell": "E-s2",
+ "server": "coder-3b-g1",
+ "model": "E-s2",
+ "decoding": "single",
+ "temperature": 0.2,
+ "top_k": "",
+ "top_p": 0.95,
+ "prompt": "main",
+ "problems": 220,
+ "samples_per_problem": 3,
+ "max_tokens": 4096,
+ "stop_after_code_blocks": "",
+ "seed": 6,
+ "generation_seconds": 168.2,
+ "prompt_tokens": 82096,
+ "completion_tokens": 120892
+}

@@ -1,0 +1,48 @@
+{
+ "train_seconds": 104.5,
+ "examples": 220,
+ "epochs": 2,
+ "optimizer_steps": 28,
+ "tokens": 102564,
+ "reply_tokens": 25437,
+ "learning_rate": 0.0001,
+ "loss_first_tenth": 0.17952341702766716,
+ "loss_last_tenth": 0.12747087934985757,
+ "peak_memory_mebibytes": 6684,
+ "adapter_sha256": "3f7a80153f8b63619462260e09e7bbc2e3af20682d628826cb992c91bc192b98",
+ "name": "sup-C-s8",
+ "data": "train_C.jsonl",
+ "examples_over_max_length": 0,
+ "training": {
+  "quantization": {
+   "quant_type": "nf4",
+   "double_quant": true,
+   "compute_dtype": "bfloat16"
+  },
+  "lora": {
+   "rank": 16,
+   "alpha": 32,
+   "dropout": 0.05,
+   "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+   ]
+  },
+  "learning_rate": 0.0001,
+  "scheduler": "cosine",
+  "warmup_ratio": 0.03,
+  "batch_size": 1,
+  "gradient_accumulation": 16,
+  "gradient_checkpointing": true,
+  "weight_decay": 0.0,
+  "max_grad_norm": 1.0,
+  "epochs": 2,
+  "max_length": 2048,
+  "seed": 8
+ }
+}

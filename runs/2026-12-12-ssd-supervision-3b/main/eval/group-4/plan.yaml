@@ -1,0 +1,127 @@
+servers:
+  coder-3b-g4:
+    repo: Qwen/Qwen2.5-Coder-3B-Instruct
+    revision: 488639f1ff808d1d3d0ba301aef8c11461451ec5
+    adapters:
+      A-s7: sup-A-s7
+      B-s7: sup-B-s7
+      C-s7: sup-C-s7
+      D-s7: sup-D-s7
+      E-s7: sup-E-s7
+      A-s8: sup-A-s8
+      B-s8: sup-B-s8
+      C-s8: sup-C-s8
+      D-s8: sup-D-s8
+      E-s8: sup-E-s8
+decodings:
+  single:
+    temperature: 0.2
+    top_p: 0.95
+  multi:
+    temperature: 0.6
+    top_p: 0.95
+set_settings:
+  lcb8:
+    decoding: multi
+    samples: 8
+cells:
+- id: A-s7
+  server: coder-3b-g4
+  model: A-s7
+  decoding: single
+  prompt: main
+  sets: &id001
+  - lcb
+  - lcb8
+  - lcb_early
+  - held_out
+  - train
+  own: A
+- id: B-s7
+  server: coder-3b-g4
+  model: B-s7
+  decoding: single
+  prompt: main
+  sets: *id001
+  own: B
+- id: C-s7
+  server: coder-3b-g4
+  model: C-s7
+  decoding: single
+  prompt: main
+  sets: *id001
+  own: C
+- id: D-s7
+  server: coder-3b-g4
+  model: D-s7
+  decoding: single
+  prompt: main
+  sets: *id001
+  own: D
+- id: E-s7
+  server: coder-3b-g4
+  model: E-s7
+  decoding: single
+  prompt: main
+  sets: *id001
+  own: E
+- id: A-s8
+  server: coder-3b-g4
+  model: A-s8
+  decoding: single
+  prompt: main
+  sets: *id001
+  own: A
+- id: B-s8
+  server: coder-3b-g4
+  model: B-s8
+  decoding: single
+  prompt: main
+  sets: *id001
+  own: B
+- id: C-s8
+  server: coder-3b-g4
+  model: C-s8
+  decoding: single
+  prompt: main
+  sets: *id001
+  own: C
+- id: D-s8
+  server: coder-3b-g4
+  model: D-s8
+  decoding: single
+  prompt: main
+  sets: *id001
+  own: D
+- id: E-s8
+  server: coder-3b-g4
+  model: E-s8
+  decoding: single
+  prompt: main
+  sets: *id001
+  own: E
+lcb_problems:
+  files: &id002
+  - test.jsonl
+  - test2.jsonl
+  - test3.jsonl
+  - test4.jsonl
+  - test5.jsonl
+  - test6.jsonl
+  list: data/splits/lcb_test.json
+lcb_early_problems:
+  files: *id002
+  before: '2024-11-07'
+audit: runs/2026-12-12-ssd-supervision-3b/audit
+samples: 3
+max_tokens: 4096
+seed: 6
+concurrent_sequences: 64
+serving:
+  port: 8000
+  gpu_memory_utilization: 0.55
+  max_model_len: 6144
+  max_lora_rank: 16
+execution:
+  timeout_seconds: 6
+  workers: 12

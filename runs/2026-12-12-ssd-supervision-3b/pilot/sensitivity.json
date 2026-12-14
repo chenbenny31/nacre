@@ -1,0 +1,29 @@
+{
+ "lcb": {
+  "problems": 226,
+  "seed_mean_variance": 4.1332741622505916e-05,
+  "seed_mean_variance_upper": 0.00039229820929066115,
+  "within_variance": 0.0021304490331039002,
+  "base_variance": 0.007866273352999017,
+  "interaction": 0.02632166745572187,
+  "pilot_interaction": 0.02632166745572187
+ },
+ "held_out": {
+  "problems": 120,
+  "seed_mean_variance": 0.00016460905349794245,
+  "seed_mean_variance_upper": 0.0015623410009925774,
+  "within_variance": 0.008024691358024692,
+  "base_variance": 0.010185185185185186,
+  "interaction": 0.04050299131998476,
+  "pilot_interaction": 0.04050299131998476
+ },
+ "train": {
+  "problems": 220,
+  "seed_mean_variance": 4.820936639118444e-05,
+  "seed_mean_variance_upper": 0.00045756577869978754,
+  "within_variance": 0.01734006734006734,
+  "base_variance": 0.02727272727272728,
+  "interaction": 0.09525109030436275,
+  "pilot_interaction": 0.09525109030436275
+ }
+}

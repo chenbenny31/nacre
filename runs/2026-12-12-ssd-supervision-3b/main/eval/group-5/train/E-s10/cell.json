@@ -1,0 +1,18 @@
+{
+ "cell": "E-s10",
+ "server": "coder-3b-g5",
+ "model": "E-s10",
+ "decoding": "single",
+ "temperature": 0.2,
+ "top_k": "",
+ "top_p": 0.95,
+ "prompt": "main",
+ "problems": 220,
+ "samples_per_problem": 3,
+ "max_tokens": 4096,
+ "stop_after_code_blocks": "",
+ "seed": 6,
+ "generation_seconds": 110.2,
+ "prompt_tokens": 82096,
+ "completion_tokens": 123016
+}

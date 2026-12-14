@@ -1,0 +1,13 @@
+set,cell,server,model,decoding,temperature,top_k,top_p,prompt,problems,samples_per_problem,max_tokens,stop_after_code_blocks,seed,generation_seconds,prompt_tokens,completion_tokens
+held_out,a-s101,coder-3b,a-s101,single,0.2,,0.95,main,120,3,4096,,6,17.0,52346,36040
+held_out,a-s102,coder-3b,a-s102,single,0.2,,0.95,main,120,3,4096,,6,17.0,52346,36701
+held_out,a-s103,coder-3b,a-s103,single,0.2,,0.95,main,120,3,4096,,6,17.0,52346,35680
+held_out,base,coder-3b,base,single,0.2,,0.95,main,120,3,4096,,6,47.0,52346,52073
+lcb,a-s101,coder-3b,a-s101,single,0.2,,0.95,main,226,3,4096,,6,85.8,134405,129588
+lcb,a-s102,coder-3b,a-s102,single,0.2,,0.95,main,226,3,4096,,6,116.4,134405,157601
+lcb,a-s103,coder-3b,a-s103,single,0.2,,0.95,main,226,3,4096,,6,119.6,134405,154990
+lcb,base,coder-3b,base,single,0.2,,0.95,main,226,3,4096,,6,149.3,134405,230976
+train,a-s101,coder-3b,a-s101,single,0.2,,0.95,main,220,3,4096,,6,63.0,77127,73729
+train,a-s102,coder-3b,a-s102,single,0.2,,0.95,main,220,3,4096,,6,60.0,77127,66036
+train,a-s103,coder-3b,a-s103,single,0.2,,0.95,main,220,3,4096,,6,24.8,77127,62183
+train,base,coder-3b,base,single,0.2,,0.95,main,220,3,4096,,6,61.6,77127,105563

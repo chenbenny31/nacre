@@ -1,0 +1,18 @@
+{
+ "cell": "D-s9",
+ "server": "coder-3b-g5",
+ "model": "D-s9",
+ "decoding": "single",
+ "temperature": 0.2,
+ "top_k": "",
+ "top_p": 0.95,
+ "prompt": "main",
+ "problems": 120,
+ "samples_per_problem": 3,
+ "max_tokens": 4096,
+ "stop_after_code_blocks": "",
+ "seed": 6,
+ "generation_seconds": 50.9,
+ "prompt_tokens": 52346,
+ "completion_tokens": 26312
+}

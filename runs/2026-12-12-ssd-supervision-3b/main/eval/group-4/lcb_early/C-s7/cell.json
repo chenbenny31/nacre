@@ -1,0 +1,18 @@
+{
+ "cell": "C-s7",
+ "server": "coder-3b-g4",
+ "model": "C-s7",
+ "decoding": "single",
+ "temperature": 0.2,
+ "top_k": "",
+ "top_p": 0.95,
+ "prompt": "main",
+ "problems": 777,
+ "samples_per_problem": 3,
+ "max_tokens": 4096,
+ "stop_after_code_blocks": "",
+ "seed": 6,
+ "generation_seconds": 234.8,
+ "prompt_tokens": 452497,
+ "completion_tokens": 393572
+}

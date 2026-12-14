@@ -1,0 +1,19 @@
+set,first,second,level,problems,estimate_points,low_points,high_points,reading
+lcb_early,C,base,0.95,777,1.48,0.11,2.84,higher
+lcb_early,A,base,0.99,777,0.31,-1.64,2.27,no difference
+lcb_early,C,A,0.99,777,1.17,0.03,2.39,higher
+lcb_early,C,B,0.99,777,0.11,-1.12,1.36,no difference
+lcb_early,D,C,0.99,777,-12.18,-15.19,-9.45,lower
+lcb_early,E,D,0.99,777,0.14,-1.22,1.54,no difference
+lcb,C,base,0.9916666666666667,226,-2.36,-5.7,0.42,cannot tell
+lcb,A,base,0.9916666666666667,226,-1.43,-4.78,1.64,cannot tell
+lcb,C,A,0.9916666666666667,226,-0.93,-2.95,0.74,no difference
+lcb,C,B,0.9916666666666667,226,-1.37,-3.57,0.65,cannot tell
+lcb,D,C,0.9916666666666667,226,-8.95,-14.0,-4.32,lower
+lcb,E,D,0.9916666666666667,226,0.46,-1.39,2.32,no difference
+held_out,C,base,0.9916666666666667,120,4.39,0.05,9.74,higher
+held_out,A,base,0.9916666666666667,120,1.75,-3.89,7.53,cannot tell
+held_out,C,A,0.9916666666666667,120,2.64,-0.94,6.67,cannot tell
+held_out,C,B,0.9916666666666667,120,0.92,-2.37,4.81,cannot tell
+held_out,D,C,0.9916666666666667,120,-12.72,-23.2,-2.75,lower
+held_out,E,D,0.9916666666666667,120,3.67,-0.45,7.95,cannot tell

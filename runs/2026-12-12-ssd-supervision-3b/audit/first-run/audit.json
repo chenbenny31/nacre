@@ -1,0 +1,47 @@
+{
+ "seed": 6,
+ "counts_all_styles": {
+  "unsolved": 912,
+  "rare": 279,
+  "frequent": 470,
+  "None": 129
+ },
+ "introductory_functional": {
+  "frequent": 464,
+  "rare": 260,
+  "unsolved": 641
+ },
+ "held_out": 120,
+ "overlapping_dropped": 1,
+ "overlaps": [
+  {
+   "training": "apps-2801",
+   "evaluation": "apps-4259",
+   "exact": false,
+   "share": 0.6519607843137255
+  }
+ ],
+ "pools_after_drop": {
+  "frequent": 424,
+  "rare": 220,
+  "unsolved": 600
+ },
+ "rare_with_reference": 220,
+ "rare_without_reference": 0,
+ "unsolved_with_reference": 593,
+ "references_tried": 908,
+ "verify_seconds": 17.4,
+ "workers": 12,
+ "length_boundaries_words": [
+  81.2,
+  108.0,
+  139.2,
+  191.6
+ ],
+ "shortfall": {
+  "B": 0,
+  "E": 0
+ },
+ "per_problem": 1,
+ "problems_per_condition": 220
+}

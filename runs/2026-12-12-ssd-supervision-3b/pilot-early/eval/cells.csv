@@ -1,0 +1,5 @@
+set,cell,server,model,decoding,temperature,top_k,top_p,prompt,problems,samples_per_problem,max_tokens,stop_after_code_blocks,seed,generation_seconds,prompt_tokens,completion_tokens
+lcb_early,a-s101,coder-3b,a-s101,single,0.2,,0.95,main,777,3,4096,,6,382.7,452497,382038
+lcb_early,a-s102,coder-3b,a-s102,single,0.2,,0.95,main,777,3,4096,,6,412.5,452497,389418
+lcb_early,a-s103,coder-3b,a-s103,single,0.2,,0.95,main,777,3,4096,,6,418.3,452497,394689
+lcb_early,base,coder-3b,base,single,0.2,,0.95,main,777,3,4096,,6,562.2,452497,566622

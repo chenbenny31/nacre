@@ -1,0 +1,11 @@
+{
+ "problems": 220,
+ "with_code": 220,
+ "passing": 55,
+ "stripped": 218,
+ "over_length": 0,
+ "cut_off": 0,
+ "training_rows": 220,
+ "reply_tokens_total": 24412,
+ "reply_tokens_mean": 111.0
+}
