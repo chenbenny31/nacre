@@ -12,7 +12,8 @@ from importlib import metadata
 from pathlib import Path
 
 from nacre import machine
-from nacre.backends import Allowance, Capabilities, Event, Meters, Plan, Workload, openai_compatible
+from nacre.backends import (Allowance, Capabilities, Event, Meters, Plan, Workload, meters,
+                            openai_compatible)
 from nacre.serve import is_healthy
 
 STARTUP_TIMEOUT_SECONDS = 900
@@ -64,6 +65,7 @@ class VLLM:
         self._process = None
         self._log_file = None
         self._workload = None
+        self._sampler = None
 
     def capabilities(self) -> Capabilities:
         return Capabilities("vllm", metadata.version("vllm"), ("linux",), ("safetensors",),
@@ -99,6 +101,9 @@ class VLLM:
             self._process = subprocess.Popen(arguments, stdout=self._log_file,
                                              stderr=subprocess.STDOUT, env=environment,
                                              start_new_session=True)
+            # Started before loading, so the peaks include it.
+            self._sampler = meters.GroupSampler(self._process.pid)
+            self._sampler.start()
             self._workload = plan.workload
             self._wait_until_healthy()
         except BaseException:
@@ -135,8 +140,10 @@ class VLLM:
         return openai_compatible.stream(self.base_url, body)
 
     def meters(self) -> Meters:
-        """Unknown until the process-tree meters land."""
-        return Meters(None, None, None, None, "unknown")
+        """Peaks since the last start; still readable after stop."""
+        if self._sampler is None:
+            return Meters(None, None, None, None, "unknown")
+        return self._sampler.meters()
 
     def stop(self) -> None:
         if self._process is not None:
@@ -153,6 +160,8 @@ class VLLM:
             except ProcessLookupError:
                 pass
             self._process.wait()
+        if self._sampler is not None:
+            self._sampler.stop()
         if self._log_file is not None:
             self._log_file.close()
         self._process = self._log_file = self._workload = None

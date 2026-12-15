@@ -78,7 +78,7 @@ class Meters:
 
     gpu_sampled_peak_bytes: int | None
     host_peak_bytes: int | None
-    file_cache_bytes: int | None
+    mapped_file_peak_bytes: int | None
     device_read_bytes: int | None
     cache_state: Literal["cold", "warm", "unknown"]
 
