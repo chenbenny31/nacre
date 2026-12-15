@@ -41,15 +41,23 @@ def test_detect_counts_parent_limit_and_separate_cards(inventory, monkeypatch):
 
 @pytest.mark.parametrize("limit,used,expected", [("max", 0, 80 * 1024), ("10", 11, 0)])
 def test_host_limits(inventory, monkeypatch, limit, used, expected):
-    monkeypatch.setattr(machine, "_gpus", lambda: ())
+    monkeypatch.setattr(machine, "gpus", lambda: ())
     parent = inventory["cgroup"] / "user"
     (parent / "memory.max").write_text(limit)
     (parent / "memory.current").write_text(str(used))
     assert machine.detect(**inventory).host_available_bytes == expected
 
 
+def test_a_container_limit_on_the_namespace_root_counts(inventory, monkeypatch):
+    monkeypatch.setattr(machine, "gpus", lambda: ())
+    (inventory["proc"] / "self/cgroup").write_text("0::/\n")
+    (inventory["cgroup"] / "memory.max").write_text("40960\n")
+    (inventory["cgroup"] / "memory.current").write_text("8192\n")
+    assert machine.detect(**inventory).host_available_bytes == 32 * 1024
+
+
 def test_level_without_memory_controller_is_skipped(inventory, monkeypatch):
-    monkeypatch.setattr(machine, "_gpus", lambda: ())
+    monkeypatch.setattr(machine, "gpus", lambda: ())
     (inventory["cgroup"] / "user/server/memory.max").unlink()
     result = machine.detect(**inventory)
     assert not result.warnings

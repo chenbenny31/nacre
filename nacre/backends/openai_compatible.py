@@ -1,0 +1,95 @@
+"""One streamed OpenAI-style chat request, as events. vLLM, SGLang and llama.cpp all speak it."""
+
+import json
+import time
+import urllib.error
+import urllib.request
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
+
+from nacre.backends import Event, Workload
+
+# A request can wait in the server's queue for a long time before it starts.
+REQUEST_TIMEOUT_SECONDS = 3600
+
+
+def request_body(
+    model: str, messages: Sequence[Mapping[str, str]], seed: int, workload: Workload
+) -> dict:
+    sampling = workload.sampling
+    body = {
+        "model": model,
+        "messages": [dict(message) for message in messages],
+        "n": sampling.samples,
+        "temperature": sampling.temperature,
+        "top_p": sampling.top_p,
+        "max_tokens": sampling.max_tokens,
+        "seed": seed,
+        "stream": True,
+        "stream_options": {"include_usage": True},
+    }
+    # Sent only when set, so the server never receives a value the workload did not ask for.
+    if workload.top_k is not None:
+        body["top_k"] = workload.top_k
+    if workload.reasoning_effort is not None:
+        body["reasoning_effort"] = workload.reasoning_effort
+    return body
+
+
+def events(
+    lines: Iterable[bytes], samples: int, clock: Callable[[], int] = time.monotonic_ns
+) -> Iterator[Event]:
+    """Finish events wait for the usage chunk, which arrives after every choice has ended.
+
+    A stream that reports an error, stops before [DONE] or drops a sample raises, so a
+    benchmark never counts a partial reply as a short one."""
+    finished = {}
+    completion_tokens = None
+    done = False
+    for line in lines:
+        received_ns = clock()
+        text = line.decode().strip()
+        if not text.startswith("data:"):
+            continue
+        data = text.removeprefix("data:").strip()
+        if data == "[DONE]":
+            done = True
+            break
+        chunk = json.loads(data)
+        # Servers report a failure inside an HTTP 200 stream once it has started.
+        if "error" in chunk or chunk.get("object") == "error":
+            raise RuntimeError(f"the server failed mid-stream: {json.dumps(chunk)[:500]}")
+        if chunk.get("usage"):
+            completion_tokens = chunk["usage"].get("completion_tokens")
+        for choice in chunk.get("choices") or []:
+            index = choice["index"]
+            delta = choice.get("delta") or {}
+            # vLLM names the field "reasoning"; SGLang and llama.cpp use "reasoning_content".
+            reasoning = delta.get("reasoning") or delta.get("reasoning_content")
+            if reasoning:
+                yield Event(received_ns, index, "reasoning", reasoning)
+            if delta.get("content"):
+                yield Event(received_ns, index, "answer", delta["content"])
+            if choice.get("finish_reason"):
+                finished[index] = (received_ns, choice["finish_reason"])
+    if not done:
+        raise RuntimeError("the stream ended before [DONE]")
+    if sorted(finished) != list(range(samples)):
+        raise RuntimeError(f"asked for {samples} samples, {len(finished)} finished")
+    # Usage counts all samples together, so only a single sample gets its own count.
+    tokens = completion_tokens if samples == 1 else None
+    for index, (received_ns, reason) in sorted(finished.items()):
+        yield Event(received_ns, index, "finish", finish_reason=reason, completion_tokens=tokens)
+
+
+def stream(base_url: str, body: Mapping[str, object]) -> Iterator[Event]:
+    request = urllib.request.Request(
+        f"{base_url}/v1/chat/completions",
+        data=json.dumps(body).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+            yield from events(response, int(body["n"]))
+    except urllib.error.HTTPError as error:
+        detail = error.read().decode(errors="replace")[:500]
+        raise RuntimeError(f"the server refused a request: {error.code} {detail}") from error

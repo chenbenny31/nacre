@@ -31,7 +31,7 @@ class Machine:
     warnings: tuple[str, ...]
 
 
-def _gpus() -> tuple[GPU, ...]:
+def gpus() -> tuple[GPU, ...]:
     result = subprocess.run(
         ["nvidia-smi", "--query-gpu=uuid,name,memory.total,memory.free",
          "--format=csv,noheader,nounits"],
@@ -68,15 +68,17 @@ def _headroom(proc: Path, root: Path, available: int) -> int:
     if path is None or ".." in Path(path).parts or not (root / "cgroup.controllers").exists():
         raise ValueError("cannot locate unified cgroup")
     group = root / path.lstrip("/")
-    while group != root:
+    while True:
         # Levels without the memory controller enabled carry no limit file.
         limit_file = group / "memory.max"
         limit = limit_file.read_text().strip() if limit_file.exists() else "max"
         if limit != "max":
             used = int((group / "memory.current").read_text())
             available = min(available, max(0, int(limit) - used))
+        # The root is checked too: inside a container's cgroup namespace it holds the limit.
+        if group == root:
+            return available
         group = group.parent
-    return available
 
 
 def _runtimes(commands: Mapping[str, str]) -> dict[str, str]:
@@ -104,10 +106,10 @@ def detect(cache: Path, *, commands: Mapping[str, str] = MappingProxyType({}),
         raise NotImplementedError("workbench detection currently supports Linux")
     warnings = []
     try:
-        gpus = _gpus()
+        devices = gpus()
     except (OSError, ValueError, csv.Error, subprocess.SubprocessError) as error:
         warnings.append(f"NVIDIA inventory unavailable ({type(error).__name__})")
-        gpus = ()
+        devices = ()
     total = available = None
     try:
         total, physical = _ram(proc)
@@ -118,6 +120,6 @@ def detect(cache: Path, *, commands: Mapping[str, str] = MappingProxyType({}),
     volume = cache.expanduser().resolve()
     while not volume.exists():
         volume = volume.parent
-    return Machine("Linux", platform.machine(), gpus, total, available,
+    return Machine("Linux", platform.machine(), devices, total, available,
                    shutil.disk_usage(volume).free,
                    MappingProxyType(_runtimes(commands)), tuple(warnings))
