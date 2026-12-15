@@ -1,0 +1,120 @@
+{
+  "model": "qwen4-35b-a3b",
+  "build": "ggml-org Q4_K_M",
+  "source_revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+  "weights": [
+    {
+      "repo": "ggml-org/Qwen4-35B-A3B-GGUF",
+      "revision": "3491e7cd686ae33d406931faf76db98fc6cb9c06",
+      "path": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+      "size_bytes": 10948032,
+      "git_blob": "152c1ce1743b904285b88f6a7d99cf1a66135330",
+      "sha256": "3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c"
+    },
+    {
+      "repo": "ggml-org/Qwen4-35B-A3B-GGUF",
+      "revision": "3491e7cd686ae33d406931faf76db98fc6cb9c06",
+      "path": "Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf",
+      "size_bytes": 27989660224,
+      "git_blob": "0f8c4d40f7032aa3c6b9903b428067dff2df9622",
+      "sha256": "5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634"
+    },
+    {
+      "repo": "ggml-org/Qwen4-35B-A3B-GGUF",
+      "revision": "3491e7cd686ae33d406931faf76db98fc6cb9c06",
+      "path": "Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf",
+      "size_bytes": 4897230240,
+      "git_blob": "c2c9197ac3102d81bf0b3aa84d697f87d87d345d",
+      "sha256": "70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7"
+    }
+  ],
+  "reference": [
+    {
+      "repo": "Qwen/Qwen4-35B-A3B",
+      "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "path": "config.json",
+      "size_bytes": 3831,
+      "git_blob": "9158e5703f20a821b60b0b32ee7f56c228a4ca29",
+      "sha256": null
+    },
+    {
+      "repo": "Qwen/Qwen4-35B-A3B",
+      "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "path": "generation_config.json",
+      "size_bytes": 201,
+      "git_blob": "8fd7f7dbbded6006f8dd45e83fca0bafe48f4a04",
+      "sha256": null
+    },
+    {
+      "repo": "Qwen/Qwen4-35B-A3B",
+      "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "path": "tokenizer_config.json",
+      "size_bytes": 7334,
+      "git_blob": "2b41c8b4e2d42db09607c728785cb5e2bb47b60a",
+      "sha256": null
+    },
+    {
+      "repo": "Qwen/Qwen4-35B-A3B",
+      "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "path": "tiktoken.model",
+      "size_bytes": 4827458,
+      "git_blob": "6a395406223c9ce71ea8c1866f5af005cc1da53c",
+      "sha256": "0962a705e31bbe4a227efd28017240ad97378a5aeb16ea0fa0b818048dda7315"
+    },
+    {
+      "repo": "Qwen/Qwen4-35B-A3B",
+      "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "path": "tokenization_qwen4.py",
+      "size_bytes": 14766,
+      "git_blob": "b2dbd06411f0e0de33f78b4f2e3bd649dc60f638",
+      "sha256": null
+    },
+    {
+      "repo": "Qwen/Qwen4-35B-A3B",
+      "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "path": "encoding_qwen4.py",
+      "size_bytes": 32745,
+      "git_blob": "ab094b2bfaa3c499007664ae8722eeaac3740ed6",
+      "sha256": null
+    },
+    {
+      "repo": "Qwen/Qwen4-35B-A3B",
+      "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "path": "tokenizer-compat/chat_template.jinja",
+      "size_bytes": 11897,
+      "git_blob": "b197b4ac286fe3d94b5958305738eb4467f7fd0c",
+      "sha256": null
+    },
+    {
+      "repo": "Qwen/Qwen4-35B-A3B",
+      "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "path": "tokenizer-compat/tokenizer.json",
+      "size_bytes": 13305274,
+      "git_blob": "8821d31d718833ee360d57813b5663bf3b73a2f5",
+      "sha256": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e"
+    },
+    {
+      "repo": "Qwen/Qwen4-35B-A3B",
+      "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "path": "tokenizer-compat/tokenizer_config.json",
+      "size_bytes": 8645,
+      "git_blob": "3d4cff7c4b6ccdd4b1eecebdd23568b6508997ca",
+      "sha256": null
+    }
+  ],
+  "engine": {
+    "name": "llama.cpp",
+    "tag": "b13269",
+    "commit": "467be7e230bcba3ba9464fd6b3e594b3c6ed1beb",
+    "assets": [
+      {
+        "name": "llama-b13269-bin-ubuntu-cuda-13.5-x64.tar.gz",
+        "sha256": "c28e12ccb2ba29a8f797a269fde6b51bf411c561245f4f285fa4869b58301e36"
+      },
+      {
+        "name": "cudart-llama-b13269-bin-ubuntu-cuda-13.5-x64.tar.gz",
+        "sha256": "27e8e8ee94e6d39e2b26dfcfe43838c6094b74b52f92b144870d35cc40f5e5a6"
+      }
+    ]
+  }
+}
