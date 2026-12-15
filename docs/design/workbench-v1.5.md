@@ -6,7 +6,7 @@ Part D · 2026-12-14 · Based on the v1.4 draft and the same day's milestone rev
 
 From this version on, design docs live in the repo under `docs/design/`. Earlier versions, v0.4 to v1.4, are not in the repo. Anything this document does not cover follows v1.3: the definition of a deployment plan, the split of work between the three backends, the seven steps of `init`, the model policy, the three resource caps, the workload, and the SGLang 16 GB recipe.
 
-Status: phase 0 has started. The machine probe and the backend interface are in the working tree, to be committed once accepted. Qwen4 has not been measured on this machine.
+Status: phase 0 is done (see "Phase 0 results" below). Phase 1 is next. Qwen4 has not been run on this machine yet.
 
 ## Three tiers of goals
 
@@ -60,6 +60,30 @@ The NVMe tier reopens only if a literature check finds that reuse question still
 **Slow plans.** They are filtered out only when the user sets a latency cap. Otherwise their measured latency is shown as usual.
 
 **Downloads.** Q4_K_M is 32.90 GB. RadixArk NVFP4 is 46.90 GB, pending the compatibility check. Each download is confirmed separately. v1.2's 69.27 GB of compression inputs are not part of milestone 1.
+
+### Phase 0 results (2026-12-14)
+
+- **Probe.** `nacre.machine.detect` agreed with `nvidia-smi` (13,296 MiB free = 12.98 GiB) and `/proc/meminfo` (about 46 GiB available). It also reads a container's limit at the cgroup namespace root.
+- **Interface.** The vLLM backend started, streamed from and stopped the 3B server in seven live cycles. No process stayed behind, and free VRAM came back each time. Streams that report an error, stop before `[DONE]` or drop a sample now raise instead of counting as short replies.
+- **Meters.** Peaks for the server's process group: GPU memory per process from `nvidia-smi`, host memory as PSS with mapped files apart, and block-device reads. Values that could not be read stay unknown and are never reported as zero.
+- **Pins (E0a).** `catalog/qwen4-35b-a3b-q4_k_m.json`, built by `scripts/pin_qwen4.py` from public metadata:
+  - the ggml-org Q4_K_M build, three shards, 32.90 GB, each with its sha256;
+  - the official tokenizer, chat template and configs at the source commit the GGUF was converted from;
+  - llama.cpp `b13269`, 300 commits after the `qwen4_moe` merge, with the sha256 of its CUDA 13.5 binary and runtime downloads.
+
+  The digest of this file is what a plan records.
+- **Tests.** 183 pass, up from 146.
+
+**What did not hold.** vLLM's `--gpu-memory-utilization` bounds its steady state, not its startup:
+- With an 8 GiB cap (share 0.5), the engine process peaked at 8,722 MiB (8.52 GiB) for about a second during startup.
+- It then settled at 7,832 MiB (7.65 GiB).
+
+So a plan counts as within its cap only if its measured peak is. Phase 3 must check plans against the meters, not against the engine's own setting.
+
+**Facts for phase 1.**
+- Qwen4's own sampling defaults are temperature 1.0, top_p 0.95 and top_k 20.
+- The template accepts `reasoning_effort` of `xhigh`, `high`, `low` or `off`, and defaults to `high`.
+- The GGUF repo also has MTP sidecars (Q8_0 2.01 GB, Q4_0 1.09 GB). They are not pinned yet; they become a plan option once a measured plan without them exists.
 
 ## Repo evaluation
 
