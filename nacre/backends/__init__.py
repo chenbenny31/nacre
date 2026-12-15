@@ -1,0 +1,113 @@
+"""Workbench contracts. A backend owns one server and its process tree."""
+
+from collections.abc import Iterator, Mapping, Sequence
+from dataclasses import dataclass
+from typing import Literal, Protocol
+
+from nacre.gen import Sampling
+from nacre.machine import Machine
+
+Engine = Literal["vllm", "sglang", "llama.cpp"]
+
+
+@dataclass(frozen=True)
+class Capabilities:
+    engine: Engine
+    version: str
+    platforms: tuple[str, ...]
+    formats: tuple[str, ...]
+    offload_modes: tuple[str, ...]
+    lora: bool
+
+
+@dataclass(frozen=True)
+class Allowance:
+    gpu_bytes: int
+    host_bytes: int
+
+
+@dataclass(frozen=True)
+class Workload:
+    context_tokens: int
+    concurrency: int
+    reasoning_effort: str | None
+    sampling: Sampling
+    top_k: int | None = None
+
+
+@dataclass(frozen=True)
+class Placement:
+    """A component may be split, e.g. 32 of 256 expert slots per layer on GPU.
+    Storage "file" is a memory-mapped weight that the OS pages in from disk."""
+
+    component: str
+    storage: Literal["gpu", "host", "split", "file"]
+    compute: Literal["gpu", "cpu"]
+    gpu_experts_per_layer: int | None = None
+
+
+@dataclass(frozen=True)
+class Plan:
+    """Pin the component manifest, engine, workload and per-component placement."""
+
+    manifest_digest: str
+    engine: Engine
+    version: str
+    gpu_uuid: str | None
+    allowance: Allowance
+    workload: Workload
+    placement: tuple[Placement, ...]
+    mtp: bool
+
+
+@dataclass(frozen=True)
+class Event:
+    """Timestamp each received chunk on the client with time.monotonic_ns()."""
+
+    received_ns: int
+    sample_index: int
+    kind: Literal["reasoning", "answer", "finish"]
+    text: str = ""
+    finish_reason: str | None = None
+    completion_tokens: int | None = None
+
+
+@dataclass(frozen=True)
+class Meters:
+    """Server tree since start. Unknown observations must remain None."""
+
+    gpu_sampled_peak_bytes: int | None
+    host_peak_bytes: int | None
+    file_cache_bytes: int | None
+    device_read_bytes: int | None
+    cache_state: Literal["cold", "warm", "unknown"]
+
+
+class Backend(Protocol):
+    def capabilities(self) -> Capabilities: ...
+
+    def candidates(
+        self, manifest_digest: str, machine: Machine, allowance: Allowance, workload: Workload
+    ) -> Sequence[Plan]:
+        """Enumerate compatible plans from local metadata without fetching weights."""
+        ...
+
+    def start(self, plan: Plan) -> None: ...
+
+    def is_healthy(self) -> bool: ...
+
+    def effective_settings(self) -> Mapping[str, object]:
+        """Report observed settings separately from what the plan requested."""
+        ...
+
+    def generate(
+        self, messages: Sequence[Mapping[str, str]], seed: int
+    ) -> Iterator[Event]:
+        """Stream one request using the current plan's sampling settings."""
+        ...
+
+    def meters(self) -> Meters: ...
+
+    def stop(self) -> None:
+        """Release owned resources, including after a partial or failed start."""
+        ...

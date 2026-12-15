@@ -1,0 +1,142 @@
+# Nacre workbench design v1.5
+
+Part D · 2026-12-14 · Based on the v1.4 draft and the same day's milestone revision
+
+**The first release answers two questions: what can this machine run, and is it any good on my repo?** The third question, whether it can do better through retrieval, training or inference tuning, moves to milestone 2. Milestone 1 uses only Qwen4, so it is a usable product even if training a large model on this machine turns out to be infeasible.
+
+From this version on, design docs live in the repo under `docs/design/`. Earlier versions, v0.4 to v1.4, are not in the repo. Anything this document does not cover follows v1.3: the definition of a deployment plan, the split of work between the three backends, the seven steps of `init`, the model policy, the three resource caps, the workload, and the SGLang 16 GB recipe.
+
+Status: phase 0 has started. The machine probe and the backend interface are in the working tree, to be committed once accepted. Qwen4 has not been measured on this machine.
+
+## Three tiers of goals
+
+| Tier | What the user gets | Status |
+| --- | --- | --- |
+| 1 | Coding on their own repo: one command sets up a local server, it plugs into an existing editor, it is evaluated with the repo's own tests, and training ships only when it beats retrieval | Milestones 1 and 2 |
+| 2 | Learning while in use: update the index as the repo changes, retrain when it pays off, learn from test results and edit feedback; a larger model catalog | After tier 1 sees real use |
+| 3 | Daily work: office apps, the browser, vision and cross-application tasks | A separate project |
+
+Low-cost inference runs through all three tiers and is handled by the plan search from v1.3. Platform order: Linux with an NVIDIA card, then Windows through WSL2, then Mac.
+
+## Milestone 1 · Deploy and evaluate Qwen4
+
+```text
+nacre init --model qwen4-35b-a3b
+nacre serve
+nacre bench --repo ./repo
+```
+
+It delivers an OpenAI-compatible endpoint that listens only on this machine, and a readable report:
+- accuracy on repo tasks and on the LiveCodeBench development set, with denominators;
+- time to the first answer token;
+- p95 end-to-end latency;
+- generation speed;
+- peak VRAM and host memory;
+- truncation rate.
+
+| Phase | Delivers | Accepted when |
+| --- | --- | --- |
+| 0 · Foundation | Machine probe, backend interface, resource meters, artifact manifest. E0a pins the Qwen4 revision, the llama.cpp commit, the tokenizer and the chat template | The probe agrees with `nvidia-smi`, `/proc/meminfo` and the cgroup limits; the interface can start and stop the existing vLLM 3B server; all existing tests pass |
+| 1 · Qwen4 end to end | llama.cpp with the ggml-org Q4_K_M build. E0 measures output length at `high` effort on the development set and freezes the output limit and the truncation threshold. Connect one existing editor client (one of Continue, Cline or aider) | Real requests complete under all three caps, or the report names the constraint that blocks them; the server works after a restart; the editor sends a request from a real repo and gets a usable edit back |
+| 2 · Repo evaluation | `nacre bench --repo`: function tasks with tests drawn from the repo's history, comparing a direct answer with an answer plus retrieval | See the next section |
+| 3 · Automatic tuning | Search builds, placement (storage and compute recorded separately), and the KV cache's encoding and size within the cap | Every candidate has quality numbers from phase 2 and the LiveCodeBench development set, filtered with v1.2's bound: the one-sided 95% lower bound on pass@1 relative to the reference is above −2 percentage points |
+| 4 · Other engines | SGLang (cookbook §2.8 recipe, RadixArk NVFP4) and vLLM, as candidates where compatible | Same workload and evaluation as phase 3; incompatible or over-cap plans come with a reason |
+| 5 · Automatic choice in init | `nacre init` with no arguments recommends the best measured plan | v1.3's I1 acceptance |
+
+**Repo evaluation comes before automatic tuning.** Tuning needs a lower bound on quality. Without one it picks the fastest, smallest plan without knowing how much worse it got.
+
+**Automatic tuning never changes the workload.** Context length, output limit, `reasoning_effort` and concurrency are the user's requirements. The KV cache's encoding and size may be tuned as long as the requested context still fits. A different workload is a different plan; nothing is silently downgraded.
+
+**Placement.** Plans cover only VRAM and host memory. Memory-mapped weight files that the OS pages in on demand are still allowed, such as the lazily loaded n-gram table in llama.cpp's default mode. Their resident size and their cold and warm disk reads are recorded separately. There is no planned NVMe expert tier, and swap does not count as available memory.
+
+**NVMe (decided 2026-12-14).** The 32.90 GB Qwen4 Q4_K_M build fits in VRAM plus RAM under the native and standard caps. The caching that helps it is between VRAM and RAM, which SGLang Paged Experts and llama.cpp offload already cover. The 8/16 cap has only 24 GiB, so there Qwen4 can only run by reading from disk through mmap. Milestone 1 adds two low-cost records:
+- disk reads during 8/16 runs, as measured data for the disk tier;
+- where the engine can export routing, which experts each token chose during `bench --repo`, to measure whether one repo reuses the same experts across sessions.
+
+The NVMe tier reopens only if a literature check finds that reuse question still open, or if we decide to support models larger than RAM.
+
+**Untested plans.** When a measured plan that passes exists, untested plans can only be chosen explicitly and never enter the automatic recommendation. On a machine with no measured plan at all, such as the first Mac, nacre shows an estimate labeled "untested" and probes it after the user confirms. A plan with a recorded failure cannot be relabeled as untested.
+
+**Slow plans.** They are filtered out only when the user sets a latency cap. Otherwise their measured latency is shown as usual.
+
+**Downloads.** Q4_K_M is 32.90 GB. RadixArk NVFP4 is 46.90 GB, pending the compatibility check. Each download is confirmed separately. v1.2's 69.27 GB of compression inputs are not part of milestone 1.
+
+## Repo evaluation
+
+- **Scope.** The first release handles Python repos only.
+- **Tasks.** Functions with tests, drawn from the commit history. When a task is reviewed, the original implementation must pass, an empty implementation and representative wrong implementations must fail, and repeated runs must agree.
+- **Split.** In commit order, the earlier half is history: it goes into the retrieval index and supplies development tasks. The later half is used only for the final comparison. Public repos have one more rule: held-out tasks must postdate the model's release (2026-12-04 for Qwen4), because the model may have trained on public code. Renamed, copied and near-duplicate implementations go on the same side or are excluded.
+- **Leakage.** Each task records the snapshot it can see and the commit that grades it. The evaluation index is fixed at the early snapshot and excludes the target implementation, later diffs and hidden tests. The serving index may be updated to the current repo, but it is never used to re-score historical tasks.
+- **Execution.** Generated code runs in a sandbox with the network off and only the files and dependencies the task needs. Credentials and ignored files are excluded by default. Indexes, samples and replies stay on the machine.
+- **Comparison.** Direct answer against answer plus retrieval, with the same model, context budget and grader. Intervals are paired by task, and related tasks are resampled together by commit or feature family.
+- **Not enough tests.** When there are fewer held-out tasks than a threshold fixed in advance, the report says "not enough tests to decide" and gives no number. Retrieval stays available.
+- **Repos.** The user's own repo, plus 2–3 fixed public Python repos for development and regression.
+
+## Milestone 2 · Local training
+
+```text
+nacre train --repo ./repo
+nacre train --data ./dataset.jsonl
+```
+
+Before concluding that 16 GB cannot train Qwen4, try these approaches. Each starts with v1.2's E7 short probe: 12/32 GiB, micro-batch 1, 256 tokens, 10 steps.
+
+| Approach | Priority |
+| --- | --- |
+| LoRA on attention and shared layers only, experts frozen | High |
+| Frozen quantized weights offloaded to host memory | High |
+| Streaming parameters in layer by layer | Medium |
+| Adapting only some experts | Medium |
+| Training a smaller model that fits this machine, or distilling into it | Fallback |
+
+Each approach has to show three things: it fits in memory, training time is acceptable, and it beats retrieval on held-out tasks.
+
+**When to switch the served model.** On the development set, pick one training plan and the strongest plan without training. Fix the versions, the workload and the comparison rule, then use the held-out set once.
+
+- **Switch** when the training plan stays within the resource and latency limits and shows a reliable gain over both the strongest no-training plan and retrieval. The default rule is a corrected one-sided 95% lower bound above zero, fixed before the formal run. Keep the previous working plan and a rollback record.
+- **Keep the current plan** when there is no evidence of a gain. Report whether quality measurably dropped or the sample was too small to tell.
+- **Stop or roll back** when a plan exceeds its cap, training is unsupported, the adapter fails to load, or there are not enough tests. Give the reason and leave the existing server untouched.
+
+Held-out tasks that have been used become a regression set, and the next formal acceptance uses new tasks.
+
+Our own study is the warning here. On 226 LiveCodeBench problems, the 3B model scored 16.1% with one answer and 23.0% as best of eight, and 16.4% after training on its own answers that passed the tests. So beating retrieval and repeated sampling is a condition for shipping, not a side report.
+
+## Research moved off the main line
+
+Not on the path of milestones 1 and 2:
+- E4a/E4b, swapping the table and re-encoding it locally;
+- E5, the byte split between the table and the backbone;
+- E1b → E8, training on sampled rows;
+- a paper comparing engines;
+- v1.3's three research questions.
+
+Still out of scope: pruning, multiple GPUs or machines, our own inference engine, training recipes that remove safety behavior, and an NVMe third tier.
+
+Catalog growth: test gpt-oss-20b first, then Gemma 4 26B-A4B; Inkling 2 Mini is deferred. A model is recommended only after it passes on measurement.
+
+---
+
+## Appendix: changes from the v1.4 draft
+
+1. Training moves from the first release to milestone 2. Milestone 1 does deployment and evaluation only, with Qwen4 only (the 2026-12-14 revision).
+2. The CLI is merged into `init`, `serve`, `bench --repo`, `train --repo` and `train --data`; `add-repo` and `tune` fold into these.
+3. Repo evaluation comes before automatic tuning.
+4. Held-out tasks from public repos must postdate the model's release.
+5. Untested plans stay out of the automatic recommendation when a measured plan exists; an estimate is shown when none does.
+6. Editor integration becomes part of phase 1's acceptance.
+
+### Accepted on 2026-12-14
+
+- Changes 3, 4 and 5 above.
+- First-release completion no longer requires v1.2's "at least one cap passes E4b".
+- Distilling into a smaller model is listed as a fallback.
+- The NVMe tier stays out of the plan, with the two records added in milestone 1.
+- Design docs are written in English.
+
+### Still unverified
+
+- How the §2.8 recipe behaves on a real 16 GB card with thinking on and a real coding workload.
+- Which of the five training approaches works on Qwen4, and which engine can serve a Qwen4 adapter.
+- Whether public repos have enough functions with tests added after 2026-12-04.
+- The 16-task repo tinybench cited in the v1.4 draft has not been rechecked in this repo.
+- Everything on WSL2 and Mac.
