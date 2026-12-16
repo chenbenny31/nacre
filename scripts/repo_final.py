@@ -16,7 +16,7 @@ import statistics
 import time
 from pathlib import Path
 
-from nacre.backends import Workload
+from nacre.backends import Meters, Workload
 from nacre.engines import DATA
 from nacre.gen import Sampling
 from nacre.repo_bench import check, compare, prompt, source
@@ -133,12 +133,17 @@ def quantile(values: list[float], share: float) -> float:
 
 
 def summarize(rows: list[dict], session: Path, meters) -> None:
+    # A run stopped early keeps whole sample rounds only, so every task has the same samples.
+    tasks = {row["task"] for row in rows}
+    per_round = collections.Counter(row["sample"] for row in rows)
+    kept = {sample for sample, count in per_round.items() if count == len(ARMS) * len(tasks)}
+    rows = [row for row in rows if row["sample"] in kept]
     rates = compare.task_rates(rows, ARMS)
-    samples = len({row["sample"] for row in rows})
+    samples = len(kept)
     lines = [f"# Repo final comparison: direct answer against answer plus retrieval "
              f"({session.name})", "",
              "Built by scripts/repo_final.py from replies.jsonl and results.csv. Held-out tasks "
-             f"only, {samples} samples per task and arm, Qwen4 at effort low. Intervals are 95% "
+             f"only, Qwen4 at effort low, samples per task and arm: {samples}. Intervals are 95% "
              "percentile bootstraps over commits, drawn within each repo. First-token times come "
              "from the first sample only; later samples can hit the server's prompt cache.", "",
              "| Arm | Replies | pass@1 [95% interval] | No code | Hit the output limit "
@@ -199,6 +204,8 @@ def main() -> None:
     parser.add_argument("--limit", type=int, help="first N tasks only, for a rehearsal")
     parser.add_argument("--samples", type=int, default=SAMPLES)
     parser.add_argument("--max-tokens", type=int, help="a smaller output limit, for a rehearsal")
+    parser.add_argument("--grade-only", action="store_true",
+                        help="grade the replies so far, after a run was stopped")
     arguments = parser.parse_args()
     session = arguments.session
     if not (session / "predictions.md").exists():
@@ -212,6 +219,9 @@ def main() -> None:
     if arguments.max_tokens:
         workload = Workload(CONTEXT_TOKENS, 1, "low", Sampling(1, 1.0, 0.95, arguments.max_tokens),
                             top_k=20)
+    if arguments.grade_only:
+        finish(repos, tasks, session, Meters(**json.loads((session / "meters.json").read_text())))
+        return
     backend, host_layers, cap = start_backend(session, arguments.profile, workload)
     try:
         (session / "settings.json").write_text(json.dumps(
@@ -225,12 +235,16 @@ def main() -> None:
         backend.stop()
     reading = backend.meters()
     (session / "meters.json").write_text(json.dumps(reading.__dict__, indent=1) + "\n")
+    finish(repos, tasks, session, reading)
+
+
+def finish(repos: dict, tasks: list[dict], session: Path, meters: Meters) -> None:
     rows = grade(repos, tasks, session / "replies.jsonl", session)
     with open(session / "results.csv", "w", newline="") as handle:
         writer = csv.DictWriter(handle, list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
-    summarize(rows, session, reading)
+    summarize(rows, session, meters)
 
 
 if __name__ == "__main__":
