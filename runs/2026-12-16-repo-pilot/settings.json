@@ -1,0 +1,59 @@
+{
+ "tasks": [
+  "django:29d2c0ba4ec4:Query.clone",
+  "django:1eb6104c5805:FieldGetDbPrepValueIterableMixin.batch_process_rhs",
+  "django:83f15ad66da6:BaseModelAdmin.lookup_allowed",
+  "django:84bc44fe170c:NegatedExpression.as_sql",
+  "django:1eb6104c5805:Range.get_rhs_op",
+  "django:8afdd2bda106:ChangeList.apply_select_related",
+  "django:f0e7bd90884b:BaseModelFormSet.get_queryset",
+  "django:bc2ceaddafbe:HttpRequest.build_absolute_uri",
+  "django:3a88a554a0f4:BaseModelAdmin.lookup_allowed",
+  "django:c896b3e536e5:HttpRequest.accepted_types",
+  "django:bafcd3390d48:Lexer._raw_end_tag_re",
+  "django:2bf461858594:DateMixin._make_single_date_lookup",
+  "nacre:f04f8d48717b:LcbProblem.private_tests",
+  "nacre:3ab2acfffe7d:best_of",
+  "nacre:dc4700e11a66:seconds_to_share_of_tokens",
+  "nacre:f04f8d48717b:first_failure",
+  "nacre:3ab2acfffe7d:growth",
+  "nacre:4d8cec09dda0:subset",
+  "nacre:0a240087f314:encode",
+  "nacre:dc4700e11a66:Meter.__exit__",
+  "nacre:6e30350bdbff:pass_rate",
+  "nacre:f4ad1372bdc0:mark_training",
+  "nacre:6e30350bdbff:plan",
+  "nacre:f4ad1372bdc0:mark_control",
+  "sympy:11d072481390:TypeF.basic_root",
+  "sympy:7302ca325f71:hypersimp",
+  "sympy:11d072481390:Standard_Cartan.cartan_matrix",
+  "sympy:b1d4a196f451:motzkin.find_first_n_motzkins",
+  "sympy:0ffb2fb3f3a7:multiplicity",
+  "sympy:6612a81592d2:DiagMatrix._eval_power",
+  "sympy:8ad83882d2eb:_intervals_to_quadrants",
+  "sympy:30eeff7d8970:_expectation_with_moment_limit",
+  "sympy:00b8dc19071e:cyclotomic_poly",
+  "sympy:261788f30bab:product_simplify",
+  "sympy:ecf23b77c5a7:riemann_xi.eval",
+  "sympy:a1d1dec22aec:DiagMatrix.doit"
+ ],
+ "plan_host_layers": 22,
+ "allowance": [
+  12884901888,
+  34359738368
+ ],
+ "context_tokens": 40960,
+ "max_tokens": 32768,
+ "heads": {
+  "django": "7045038d1c888baf7efa694770e04b04fbfbce6b",
+  "nacre": "bc80a986ddaafc87f47e79caf375415d882cefed",
+  "sympy": "42f95182225d928a808a2313fbbe4f4d6482887f"
+ },
+ "effective": {
+  "served_name": "model",
+  "build_info": "b13269-467be7e23",
+  "context_per_slot": 40960,
+  "slots": 1,
+  "chat_template_sha256": "32f281fe8dda4d01939d4e09d77804c507b5217f341525ec1b1e495638e9c64b"
+ }
+}
