@@ -1,0 +1,689 @@
+repo,side,commit,task_date,path,qualname,new,tests,passing,disagreeing,stub_fails,previous_fails,reason
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/align.py,compare,True,48,31,0,True,,
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/align.py,_evaluate,True,48,31,0,False,,a stubbed body passes the tests
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/align.py,check,True,48,31,0,True,,
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/align.py,summary,True,48,31,0,False,,a stubbed body passes the tests
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/data/apps.py,_as_text,True,48,31,0,True,,
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/data/apps.py,convert_tests,True,48,31,0,True,,
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/data/apps.py,choose_min_tests,True,48,31,0,True,,
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/data/lcb.py,LcbProblem.private_tests,True,48,31,0,True,,
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/data/lcb.py,split_dev_test,True,48,31,0,True,,
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/data/lcb.py,latency_subset,True,48,31,0,True,,
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/data/splits.py,listing,True,48,31,0,True,,
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/data/splits.py,write_fixed,True,48,31,0,True,,
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/data/splits.py,table,True,48,31,0,False,,a stubbed body passes the tests
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/data/splits.py,write_lcb,True,48,31,0,False,,a stubbed body passes the tests
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/data/splits.py,write_apps,True,48,31,0,False,,a stubbed body passes the tests
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/data/splits.py,main,True,48,31,0,False,,a stubbed body passes the tests
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/execute.py,_Messages.__init__,True,48,31,0,False,,a stubbed body passes the tests
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/execute.py,_Messages.next,True,48,31,0,False,,a stubbed body passes the tests
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/execute.py,_run_worker,True,48,31,0,False,,a stubbed body passes the tests
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/execute.py,run_tests,True,48,31,0,True,,
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/execute.py,first_failure,True,48,31,0,True,,
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/execute_worker.py,emit,True,48,31,0,False,,a stubbed body passes the tests
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/execute_worker.py,stdin_outputs_match,True,48,31,0,False,,a stubbed body passes the tests
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/execute_worker.py,prepare,True,48,31,0,False,,a stubbed body passes the tests
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/execute_worker.py,run_call,True,48,31,0,False,,a stubbed body passes the tests
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/execute_worker.py,run_stdin,True,48,31,0,False,,a stubbed body passes the tests
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/execute_worker.py,main,True,48,31,0,False,,a stubbed body passes the tests
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/official.py,official_results,True,48,31,0,True,,
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/official.py,_as_result,True,48,31,0,False,,a stubbed body passes the tests
+nacre,development,f04f8d48717b8a92e62e5c46de5adde089eaa413,,nacre/official_worker.py,main,True,48,31,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/align.py,compare,False,35,28,0,False,False,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/align.py,verdict_of,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/align.py,saved_rows,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/align.py,check,False,35,28,0,False,False,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/align.py,summary,False,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/cost.py,metric_values,True,35,28,0,True,,
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/cost.py,cache_config,True,35,28,0,True,,
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/cost.py,quantile,True,35,28,0,True,,
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/cost.py,read_gpu,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/cost.py,Meter.__init__,True,35,28,0,True,,
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/cost.py,Meter.__enter__,True,35,28,0,True,,
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/cost.py,Meter.__exit__,True,35,28,0,True,,
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/cost.py,Meter._sample,True,35,28,0,True,,
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/cost.py,Meter.record,True,35,28,0,True,,
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/data/lcb.py,read_split,True,35,28,0,True,,
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/data/lcb.py,latest_before,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/extract.py,extract_code,True,35,28,0,True,,
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/extract.py,code_hash,True,35,28,0,True,,
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/gen.py,complete,True,35,28,0,True,,
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/gen.py,generate,True,35,28,0,True,,
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/job.py,_write_jsonl,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/job.py,sample,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/job.py,evaluate,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/job.py,_choose,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/job.py,_score,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/job.py,_scores,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/pilot.py,plan,True,35,28,0,True,,
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/pilot.py,_output,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/pilot.py,environment,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/pilot.py,check_agreement,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/pilot.py,run,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/pilot.py,main,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/pilot_summary.py,official_stop_changes_code,True,35,28,0,True,,
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/pilot_summary.py,choose_concurrency,True,35,28,0,True,,
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/pilot_summary.py,pass_rows,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/pilot_summary.py,reply_rows,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/pilot_summary.py,seconds_to_share_of_tokens,True,35,28,0,True,,
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/pilot_summary.py,timing_row,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/pilot_summary.py,timing_groups,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/pilot_summary.py,concurrency_section,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/pilot_summary.py,concurrency_outcome,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/pilot_summary.py,fill_outcome,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/pilot_summary.py,flag_section,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/pilot_summary.py,summary,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/pilot_summary.py,main,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/prompts.py,messages,True,35,28,0,True,,
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/select.py,select,True,35,28,0,True,,
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/serve.py,Server.__init__,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/serve.py,Server.recorded_command,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/serve.py,Server.__enter__,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/serve.py,Server._wait_until_healthy,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,dc4700e11a66760ee1039ca8fd540f4e7e88d70e,,nacre/serve.py,Server._stop,True,35,28,0,False,,a stubbed body passes the tests
+nacre,development,f4ad1372bdc0ef6eac749cb811d7a465fe13fe21,,nacre/distill/filter.py,passes,True,9,4,0,False,,a stubbed body passes the tests
+nacre,development,f4ad1372bdc0ef6eac749cb811d7a465fe13fe21,,nacre/distill/filter.py,judge,True,9,4,0,False,,a stubbed body passes the tests
+nacre,development,f4ad1372bdc0ef6eac749cb811d7a465fe13fe21,,nacre/distill/filter.py,judge_replies,True,9,4,0,False,,a stubbed body passes the tests
+nacre,development,f4ad1372bdc0ef6eac749cb811d7a465fe13fe21,,nacre/distill/filter.py,mark_training,True,9,4,0,True,,
+nacre,development,f4ad1372bdc0ef6eac749cb811d7a465fe13fe21,,nacre/distill/filter.py,mark_control,True,9,4,0,True,,
+nacre,development,f4ad1372bdc0ef6eac749cb811d7a465fe13fe21,,nacre/distill/filter.py,_shingles,True,9,4,0,True,,
+nacre,development,f4ad1372bdc0ef6eac749cb811d7a465fe13fe21,,nacre/distill/filter.py,statement_overlaps,True,9,4,0,True,,
+nacre,development,f4ad1372bdc0ef6eac749cb811d7a465fe13fe21,,nacre/distill/filter.py,statistics_of,True,9,4,0,False,,a stubbed body passes the tests
+nacre,development,f4ad1372bdc0ef6eac749cb811d7a465fe13fe21,,nacre/distill/filter.py,summary,True,9,4,0,False,,a stubbed body passes the tests
+nacre,development,f4ad1372bdc0ef6eac749cb811d7a465fe13fe21,,nacre/distill/filter.py,main,True,9,4,0,False,,a stubbed body passes the tests
+nacre,development,f4ad1372bdc0ef6eac749cb811d7a465fe13fe21,,nacre/distill/sample.py,eligible_problems,True,9,4,0,False,,a stubbed body passes the tests
+nacre,development,f4ad1372bdc0ef6eac749cb811d7a465fe13fe21,,nacre/distill/sample.py,trial_problems,True,9,4,0,True,,
+nacre,development,f4ad1372bdc0ef6eac749cb811d7a465fe13fe21,,nacre/distill/sample.py,run,True,9,4,0,False,,a stubbed body passes the tests
+nacre,development,f4ad1372bdc0ef6eac749cb811d7a465fe13fe21,,nacre/distill/sample.py,main,True,9,4,0,False,,a stubbed body passes the tests
+nacre,development,f4ad1372bdc0ef6eac749cb811d7a465fe13fe21,,nacre/execute.py,_run_worker,False,9,4,0,False,False,a stubbed body passes the tests
+nacre,development,f4ad1372bdc0ef6eac749cb811d7a465fe13fe21,,nacre/execute.py,run_tests,False,9,4,0,False,False,a stubbed body passes the tests
+nacre,development,0a240087f3141af5a83160af8db8ee8f92f0bfb7,,nacre/distill/train.py,encode,True,4,4,0,True,,
+nacre,development,0a240087f3141af5a83160af8db8ee8f92f0bfb7,,nacre/distill/train.py,learning_rate,True,4,4,0,True,,
+nacre,development,0a240087f3141af5a83160af8db8ee8f92f0bfb7,,nacre/distill/train.py,visiting_order,True,4,4,0,True,,
+nacre,development,0a240087f3141af5a83160af8db8ee8f92f0bfb7,,nacre/distill/train.py,train,True,4,4,0,False,,a stubbed body passes the tests
+nacre,development,0a240087f3141af5a83160af8db8ee8f92f0bfb7,,nacre/distill/train.py,main,True,4,4,0,False,,a stubbed body passes the tests
+nacre,development,6e30350bdbff81810d73a02a3afaf1c34d105a08,,nacre/eval_dev.py,plan,True,4,4,0,True,,
+nacre,development,6e30350bdbff81810d73a02a3afaf1c34d105a08,,nacre/eval_dev.py,run,True,4,4,0,False,,a stubbed body passes the tests
+nacre,development,6e30350bdbff81810d73a02a3afaf1c34d105a08,,nacre/eval_dev.py,main,True,4,4,0,False,,a stubbed body passes the tests
+nacre,development,6e30350bdbff81810d73a02a3afaf1c34d105a08,,nacre/eval_dev_summary.py,pass_rate,True,4,4,0,True,,
+nacre,development,6e30350bdbff81810d73a02a3afaf1c34d105a08,,nacre/eval_dev_summary.py,choose_temperature,True,4,4,0,True,,
+nacre,development,6e30350bdbff81810d73a02a3afaf1c34d105a08,,nacre/eval_dev_summary.py,summary,True,4,4,0,False,,a stubbed body passes the tests
+nacre,development,6e30350bdbff81810d73a02a3afaf1c34d105a08,,nacre/eval_dev_summary.py,main,True,4,4,0,False,,a stubbed body passes the tests
+nacre,development,fb80282542b8b298d42dc01c67db0bcc6c87f2aa,,nacre/pilot.py,plan,False,6,5,0,True,True,
+nacre,development,fb80282542b8b298d42dc01c67db0bcc6c87f2aa,,nacre/pilot.py,run,False,6,5,0,False,False,a stubbed body passes the tests
+nacre,development,fb80282542b8b298d42dc01c67db0bcc6c87f2aa,,nacre/pilot.py,main,False,6,5,0,False,False,a stubbed body passes the tests
+nacre,development,fb80282542b8b298d42dc01c67db0bcc6c87f2aa,,nacre/pilot_summary.py,summary,False,6,5,0,False,False,a stubbed body passes the tests
+nacre,development,fb80282542b8b298d42dc01c67db0bcc6c87f2aa,,nacre/pilot_summary.py,scored_sections,True,6,5,0,False,,a stubbed body passes the tests
+nacre,development,fb80282542b8b298d42dc01c67db0bcc6c87f2aa,,nacre/serve.py,Server.__init__,False,6,5,0,True,True,
+nacre,development,7f7ff4259d1def28632ef932b36a011d5b6e0fb2,,nacre/eval_dev_summary.py,summary,False,4,3,0,False,False,a stubbed body passes the tests
+nacre,development,7f7ff4259d1def28632ef932b36a011d5b6e0fb2,,nacre/pilot.py,plan,False,4,3,0,True,True,
+nacre,development,7f7ff4259d1def28632ef932b36a011d5b6e0fb2,,nacre/pilot_summary.py,fill_outcome,False,4,3,0,True,True,
+nacre,development,7f7ff4259d1def28632ef932b36a011d5b6e0fb2,,nacre/pilot_summary.py,flag_section,False,4,3,0,False,False,a stubbed body passes the tests
+nacre,development,7f7ff4259d1def28632ef932b36a011d5b6e0fb2,,nacre/pilot_summary.py,summary,False,4,3,0,False,False,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/align.py,summary,False,26,20,0,False,False,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,Cell.per_problem,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,read_cells,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,names,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,Bootstrap.__init__,True,26,20,0,True,,
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,Bootstrap.read,True,26,20,0,True,,
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,interval,True,26,20,0,True,,
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,verdict,True,26,20,0,True,,
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,equivalence,True,26,20,0,True,,
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,break_even,True,26,20,0,True,,
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,best_of,True,26,20,0,True,,
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,best_of_curve,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,distinct,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,query_costs,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,pass_section,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,registered_section,True,26,20,0,True,,
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,cost_section,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,break_even_section,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,equal_accuracy,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,curve_section,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,selection_section,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,diversity_section,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,control_section,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,decomposition_section,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,failure_section,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,reply_section,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,flag_section,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,summary,True,26,20,0,False,False,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/analyze.py,main,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/eval_dev_summary.py,decisions,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/eval_dev_summary.py,summary,False,26,20,0,False,False,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/eval_test.py,plan,True,26,20,0,True,,
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/eval_test.py,changed_since_freeze,True,26,20,0,True,,
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/eval_test.py,check_inputs,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/eval_test.py,_write_json,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/eval_test.py,run,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/eval_test.py,main,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/freeze.py,sha256,True,26,20,0,True,,
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/freeze.py,adapter_record,True,26,20,0,True,,
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/freeze.py,choices,True,26,20,0,True,,
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/freeze.py,frozen,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/freeze.py,render,True,26,20,0,True,,
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/freeze.py,main,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/latency.py,growth,True,26,20,0,True,,
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/latency.py,deliver,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/latency.py,query,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/latency.py,run,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/latency.py,scoring_in_progress,True,26,20,0,True,,
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/latency.py,main,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/latency_summary.py,read_rows,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/latency_summary.py,standing,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/latency_summary.py,Histogram.bucket,True,26,20,0,True,,
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/latency_summary.py,histogram,True,26,20,0,True,,
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/latency_summary.py,wait_section,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/latency_summary.py,ratio_section,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/latency_summary.py,server_section,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/latency_summary.py,order_section,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/latency_summary.py,break_even_section,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/latency_summary.py,flag_section,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/latency_summary.py,summary,True,26,20,0,False,False,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/latency_summary.py,main,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/pilot_summary.py,read_costs,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/pilot_summary.py,timing_choices,True,26,20,0,False,,a stubbed body passes the tests
+nacre,development,3ab2acfffe7d13a48731f7769365f1c2c97a4c96,,nacre/pilot_summary.py,summary,False,26,20,0,False,False,a stubbed body passes the tests
+nacre,development,4d8cec09dda07800455e51ff6336ca8331b53f2b,,nacre/weights_check.py,subset,True,4,1,0,True,,
+nacre,development,4d8cec09dda07800455e51ff6336ca8331b53f2b,,nacre/weights_check.py,served_selections,True,4,1,0,False,,a stubbed body passes the tests
+nacre,development,4d8cec09dda07800455e51ff6336ca8331b53f2b,,nacre/weights_check.py,load,True,4,1,0,False,,a stubbed body passes the tests
+nacre,development,4d8cec09dda07800455e51ff6336ca8331b53f2b,,nacre/weights_check.py,generate,True,4,1,0,False,,a stubbed body passes the tests
+nacre,development,4d8cec09dda07800455e51ff6336ca8331b53f2b,,nacre/weights_check.py,sample,True,4,1,0,False,,a stubbed body passes the tests
+nacre,development,4d8cec09dda07800455e51ff6336ca8331b53f2b,,nacre/weights_check.py,environment,True,4,1,0,False,,a stubbed body passes the tests
+nacre,development,4d8cec09dda07800455e51ff6336ca8331b53f2b,,nacre/weights_check.py,run,True,4,1,0,False,,a stubbed body passes the tests
+nacre,development,4d8cec09dda07800455e51ff6336ca8331b53f2b,,nacre/weights_check.py,main,True,4,1,0,False,,a stubbed body passes the tests
+nacre,development,4d8cec09dda07800455e51ff6336ca8331b53f2b,,nacre/weights_check_summary.py,Arm.per_problem,True,4,1,0,False,,a stubbed body passes the tests
+nacre,development,4d8cec09dda07800455e51ff6336ca8331b53f2b,,nacre/weights_check_summary.py,_samples,True,4,1,0,False,,a stubbed body passes the tests
+nacre,development,4d8cec09dda07800455e51ff6336ca8331b53f2b,,nacre/weights_check_summary.py,read_arms,True,4,1,0,False,,a stubbed body passes the tests
+nacre,development,4d8cec09dda07800455e51ff6336ca8331b53f2b,,nacre/weights_check_summary.py,pass_section,True,4,1,0,False,,a stubbed body passes the tests
+nacre,development,4d8cec09dda07800455e51ff6336ca8331b53f2b,,nacre/weights_check_summary.py,difference_section,True,4,1,0,False,,a stubbed body passes the tests
+nacre,development,4d8cec09dda07800455e51ff6336ca8331b53f2b,,nacre/weights_check_summary.py,prompt_section,True,4,1,0,False,,a stubbed body passes the tests
+nacre,development,4d8cec09dda07800455e51ff6336ca8331b53f2b,,nacre/weights_check_summary.py,summary,True,4,1,0,False,,a stubbed body passes the tests
+nacre,development,4d8cec09dda07800455e51ff6336ca8331b53f2b,,nacre/weights_check_summary.py,main,True,4,1,0,False,,a stubbed body passes the tests
+nacre,held-out,e9599f1cca37b6cbc9cd561a097423a4637a3401,2026-12-14T19:25:28-08:00,nacre/machine/__init__.py,_gpus,True,7,7,0,True,,
+nacre,held-out,e9599f1cca37b6cbc9cd561a097423a4637a3401,2026-12-14T19:25:28-08:00,nacre/machine/__init__.py,_ram,True,7,7,0,True,,
+nacre,held-out,e9599f1cca37b6cbc9cd561a097423a4637a3401,2026-12-14T19:25:28-08:00,nacre/machine/__init__.py,_headroom,True,7,7,0,True,,
+nacre,held-out,e9599f1cca37b6cbc9cd561a097423a4637a3401,2026-12-14T19:25:28-08:00,nacre/machine/__init__.py,_runtimes,True,7,7,0,True,,
+nacre,held-out,e9599f1cca37b6cbc9cd561a097423a4637a3401,2026-12-14T19:25:28-08:00,nacre/machine/__init__.py,detect,True,7,7,0,True,,
+nacre,held-out,9d37677491b82679eb407cf76556bf0fedf1cb71,2026-12-14T23:03:50-08:00,nacre/backends/openai_compatible.py,request_body,True,15,15,0,True,,
+nacre,held-out,9d37677491b82679eb407cf76556bf0fedf1cb71,2026-12-14T23:03:50-08:00,nacre/backends/openai_compatible.py,events,True,15,15,0,True,,
+nacre,held-out,9d37677491b82679eb407cf76556bf0fedf1cb71,2026-12-14T23:03:50-08:00,nacre/backends/openai_compatible.py,stream,True,15,15,0,False,,a stubbed body passes the tests
+nacre,held-out,9d37677491b82679eb407cf76556bf0fedf1cb71,2026-12-14T23:03:50-08:00,nacre/backends/vllm.py,command,True,15,15,0,True,,
+nacre,held-out,9d37677491b82679eb407cf76556bf0fedf1cb71,2026-12-14T23:03:50-08:00,nacre/backends/vllm.py,check,True,15,15,0,True,,
+nacre,held-out,9d37677491b82679eb407cf76556bf0fedf1cb71,2026-12-14T23:03:50-08:00,nacre/backends/vllm.py,VLLM.__init__,True,15,15,0,True,,
+nacre,held-out,9d37677491b82679eb407cf76556bf0fedf1cb71,2026-12-14T23:03:50-08:00,nacre/backends/vllm.py,VLLM.start,True,15,15,0,True,,
+nacre,held-out,9d37677491b82679eb407cf76556bf0fedf1cb71,2026-12-14T23:03:50-08:00,nacre/backends/vllm.py,VLLM._wait_until_healthy,True,15,15,0,False,,a stubbed body passes the tests
+nacre,held-out,9d37677491b82679eb407cf76556bf0fedf1cb71,2026-12-14T23:03:50-08:00,nacre/backends/vllm.py,VLLM.is_healthy,True,15,15,0,True,,
+nacre,held-out,9d37677491b82679eb407cf76556bf0fedf1cb71,2026-12-14T23:03:50-08:00,nacre/backends/vllm.py,VLLM.effective_settings,True,15,15,0,False,,a stubbed body passes the tests
+nacre,held-out,9d37677491b82679eb407cf76556bf0fedf1cb71,2026-12-14T23:03:50-08:00,nacre/backends/vllm.py,VLLM.generate,True,15,15,0,True,,
+nacre,held-out,9d37677491b82679eb407cf76556bf0fedf1cb71,2026-12-14T23:03:50-08:00,nacre/backends/vllm.py,VLLM.stop,True,15,15,0,True,,
+nacre,held-out,9d37677491b82679eb407cf76556bf0fedf1cb71,2026-12-14T23:03:50-08:00,nacre/machine/__init__.py,gpus,True,15,15,0,False,,a stubbed body passes the tests
+nacre,held-out,9d37677491b82679eb407cf76556bf0fedf1cb71,2026-12-14T23:03:50-08:00,nacre/machine/__init__.py,_headroom,False,15,15,0,True,True,
+nacre,held-out,9d37677491b82679eb407cf76556bf0fedf1cb71,2026-12-14T23:03:50-08:00,nacre/machine/__init__.py,detect,False,15,15,0,True,True,
+nacre,held-out,b1d5d30bb1499ce77e00de32c9d46b971ef2e410,2026-12-14T23:10:05-08:00,nacre/backends/meters.py,group_members,True,5,5,0,True,,
+nacre,held-out,b1d5d30bb1499ce77e00de32c9d46b971ef2e410,2026-12-14T23:10:05-08:00,nacre/backends/meters.py,host_memory,True,5,5,0,True,,
+nacre,held-out,b1d5d30bb1499ce77e00de32c9d46b971ef2e410,2026-12-14T23:10:05-08:00,nacre/backends/meters.py,device_reads,True,5,5,0,True,,
+nacre,held-out,b1d5d30bb1499ce77e00de32c9d46b971ef2e410,2026-12-14T23:10:05-08:00,nacre/backends/meters.py,gpu_memory_by_pid,True,5,5,0,True,,
+nacre,held-out,b1d5d30bb1499ce77e00de32c9d46b971ef2e410,2026-12-14T23:10:05-08:00,nacre/backends/meters.py,GroupSampler.__init__,True,5,5,0,True,,
+nacre,held-out,b1d5d30bb1499ce77e00de32c9d46b971ef2e410,2026-12-14T23:10:05-08:00,nacre/backends/meters.py,GroupSampler.sample,True,5,5,0,True,,
+nacre,held-out,b1d5d30bb1499ce77e00de32c9d46b971ef2e410,2026-12-14T23:10:05-08:00,nacre/backends/meters.py,GroupSampler.start,True,5,5,0,True,,
+nacre,held-out,b1d5d30bb1499ce77e00de32c9d46b971ef2e410,2026-12-14T23:10:05-08:00,nacre/backends/meters.py,GroupSampler.stop,True,5,5,0,True,,
+nacre,held-out,b1d5d30bb1499ce77e00de32c9d46b971ef2e410,2026-12-14T23:10:05-08:00,nacre/backends/vllm.py,VLLM.__init__,False,5,5,0,False,False,a stubbed body passes the tests
+nacre,held-out,b1d5d30bb1499ce77e00de32c9d46b971ef2e410,2026-12-14T23:10:05-08:00,nacre/backends/vllm.py,VLLM.start,False,5,5,0,False,False,a stubbed body passes the tests
+nacre,held-out,b1d5d30bb1499ce77e00de32c9d46b971ef2e410,2026-12-14T23:10:05-08:00,nacre/backends/vllm.py,VLLM.meters,False,5,5,0,False,False,a stubbed body passes the tests
+nacre,held-out,b1d5d30bb1499ce77e00de32c9d46b971ef2e410,2026-12-14T23:10:05-08:00,nacre/backends/vllm.py,VLLM.stop,False,5,5,0,False,False,a stubbed body passes the tests
+nacre,held-out,8f20b69fd6711c0835547521e73c1bef0ff5d68b,2026-12-14T23:13:08-08:00,nacre/manifest.py,digest,True,4,4,0,True,,
+nacre,held-out,8f20b69fd6711c0835547521e73c1bef0ff5d68b,2026-12-14T23:13:08-08:00,nacre/manifest.py,load,True,4,4,0,True,,
+nacre,held-out,8f20b69fd6711c0835547521e73c1bef0ff5d68b,2026-12-14T23:13:08-08:00,nacre/manifest.py,_post_json,True,4,4,0,False,,a stubbed body passes the tests
+nacre,held-out,8f20b69fd6711c0835547521e73c1bef0ff5d68b,2026-12-14T23:13:08-08:00,nacre/manifest.py,resolve,True,4,4,0,True,,
+nacre,held-out,8f20b69fd6711c0835547521e73c1bef0ff5d68b,2026-12-14T23:13:08-08:00,nacre/manifest.py,verify,True,4,4,0,True,,
+nacre,held-out,8f52722bac8a55727e10436c7c08842892ab602e,2026-12-15T21:43:08-08:00,nacre/backends/meters.py,resident_share,True,5,5,0,True,,
+nacre,held-out,8f52722bac8a55727e10436c7c08842892ab602e,2026-12-15T21:43:08-08:00,nacre/backends/meters.py,cache_state,True,5,5,0,True,,
+nacre,held-out,8f52722bac8a55727e10436c7c08842892ab602e,2026-12-15T21:43:08-08:00,nacre/backends/meters.py,group_members,False,5,5,0,True,True,
+nacre,held-out,8f52722bac8a55727e10436c7c08842892ab602e,2026-12-15T21:43:08-08:00,nacre/backends/meters.py,GroupSampler.__init__,False,5,5,0,True,True,
+nacre,held-out,8f52722bac8a55727e10436c7c08842892ab602e,2026-12-15T21:43:08-08:00,nacre/backends/meters.py,GroupSampler.sample,False,5,5,0,True,True,
+nacre,held-out,8f52722bac8a55727e10436c7c08842892ab602e,2026-12-15T21:43:08-08:00,nacre/backends/meters.py,GroupSampler._account_reads,True,5,5,0,True,,
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/backends/llama_cpp.py,placement_flags,True,14,14,0,True,,
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/backends/llama_cpp.py,command,True,14,14,0,True,,
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/backends/llama_cpp.py,check,True,14,14,0,True,,
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/backends/llama_cpp.py,request_body,True,14,14,0,True,,
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/backends/llama_cpp.py,LlamaCpp.__init__,True,14,14,0,False,,a stubbed body passes the tests
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/backends/llama_cpp.py,LlamaCpp.start,True,14,14,0,False,,a stubbed body passes the tests
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/backends/llama_cpp.py,LlamaCpp.effective_settings,True,14,14,0,False,,a stubbed body passes the tests
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/backends/llama_cpp.py,LlamaCpp.generate,True,14,14,0,False,,a stubbed body passes the tests
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/backends/llama_cpp.py,LlamaCpp.stop,True,14,14,0,False,,a stubbed body passes the tests
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/backends/process.py,ManagedServer.__init__,True,14,14,0,True,,
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/backends/process.py,ManagedServer.start,True,14,14,0,True,,
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/backends/process.py,ManagedServer._wait_until_healthy,True,14,14,0,False,,a stubbed body passes the tests
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/backends/process.py,ManagedServer.meters,True,14,14,0,False,,a stubbed body passes the tests
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/backends/process.py,ManagedServer.stop,True,14,14,0,True,,
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/backends/vllm.py,VLLM.__init__,False,14,14,0,True,True,
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/backends/vllm.py,VLLM.start,False,14,14,0,True,True,
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/backends/vllm.py,VLLM.stop,False,14,14,0,False,False,a stubbed body passes the tests
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/engines.py,_download_verified,True,14,14,0,True,,
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/engines.py,install,True,14,14,0,True,,
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/engines.py,llama_server,True,14,14,0,True,,
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/gguf_layout.py,_Reader.take,True,14,14,0,True,,
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/gguf_layout.py,_Reader.value,True,14,14,0,True,,
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/gguf_layout.py,read_header,True,14,14,0,True,,
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/gguf_layout.py,layout,True,14,14,0,True,,
+nacre,held-out,9e083da18ec424a53f4a8990f518d3e7bd02a692,2026-12-15T21:50:47-08:00,nacre/manifest.py,download,True,14,14,0,False,,a stubbed body passes the tests
+nacre,held-out,7e6897ba7acc49b5ba126086ec06e6f3ef97a95e,2026-12-15T22:10:47-08:00,nacre/backends/llama_cpp.py,request_body,False,1,1,0,True,True,
+nacre,held-out,4b5a3c635c74878f6ca90945fd8d10ff2fd72186,2026-12-16T11:36:08-08:00,nacre/execute.py,sandbox_prefix,True,8,8,0,True,,
+nacre,held-out,4b5a3c635c74878f6ca90945fd8d10ff2fd72186,2026-12-16T11:36:08-08:00,nacre/repo_bench/check.py,is_test,True,8,8,0,True,,
+nacre,held-out,4b5a3c635c74878f6ca90945fd8d10ff2fd72186,2026-12-16T11:36:08-08:00,nacre/repo_bench/check.py,test_id,True,8,8,0,True,,
+nacre,held-out,4b5a3c635c74878f6ca90945fd8d10ff2fd72186,2026-12-16T11:36:08-08:00,nacre/repo_bench/check.py,candidates,True,8,8,0,True,,
+nacre,held-out,4b5a3c635c74878f6ca90945fd8d10ff2fd72186,2026-12-16T11:36:08-08:00,nacre/repo_bench/check.py,materialize,True,8,8,0,True,,
+nacre,held-out,4b5a3c635c74878f6ca90945fd8d10ff2fd72186,2026-12-16T11:36:08-08:00,nacre/repo_bench/check.py,run_tests,True,8,8,0,True,,
+nacre,held-out,4b5a3c635c74878f6ca90945fd8d10ff2fd72186,2026-12-16T11:36:08-08:00,nacre/repo_bench/check.py,pytest_outcomes,True,8,8,0,True,,
+nacre,held-out,4b5a3c635c74878f6ca90945fd8d10ff2fd72186,2026-12-16T11:36:08-08:00,nacre/repo_bench/check.py,django_outcomes,True,8,8,0,True,,
+nacre,held-out,4b5a3c635c74878f6ca90945fd8d10ff2fd72186,2026-12-16T11:36:08-08:00,nacre/repo_bench/check.py,check_commit,True,8,8,0,True,,
+nacre,held-out,4b5a3c635c74878f6ca90945fd8d10ff2fd72186,2026-12-16T11:36:08-08:00,nacre/repo_bench/check.py,check_candidate,True,8,8,0,True,,
+nacre,held-out,4b5a3c635c74878f6ca90945fd8d10ff2fd72186,2026-12-16T11:36:08-08:00,nacre/repo_bench/history.py,first_parent,True,8,8,0,True,,
+nacre,held-out,4b5a3c635c74878f6ca90945fd8d10ff2fd72186,2026-12-16T11:36:08-08:00,nacre/repo_bench/history.py,changed_files,True,8,8,0,True,,
+nacre,held-out,4b5a3c635c74878f6ca90945fd8d10ff2fd72186,2026-12-16T11:36:08-08:00,nacre/repo_bench/history.py,show,True,8,8,0,True,,
+nacre,held-out,4b5a3c635c74878f6ca90945fd8d10ff2fd72186,2026-12-16T11:36:08-08:00,nacre/repo_bench/history.py,split,True,8,8,0,True,,
+nacre,held-out,4b5a3c635c74878f6ca90945fd8d10ff2fd72186,2026-12-16T11:36:08-08:00,nacre/repo_bench/history.py,pull_request,True,8,8,0,True,,
+nacre,held-out,4b5a3c635c74878f6ca90945fd8d10ff2fd72186,2026-12-16T11:36:08-08:00,nacre/repo_bench/history.py,earliest_author_date,True,8,8,0,False,,a stubbed body passes the tests
+nacre,held-out,4b5a3c635c74878f6ca90945fd8d10ff2fd72186,2026-12-16T11:36:08-08:00,nacre/repo_bench/source.py,functions,True,8,8,0,True,,
+nacre,held-out,4b5a3c635c74878f6ca90945fd8d10ff2fd72186,2026-12-16T11:36:08-08:00,nacre/repo_bench/source.py,changed,True,8,8,0,True,,
+nacre,held-out,4b5a3c635c74878f6ca90945fd8d10ff2fd72186,2026-12-16T11:36:08-08:00,nacre/repo_bench/source.py,stub,True,8,8,0,True,,
+nacre,held-out,4b5a3c635c74878f6ca90945fd8d10ff2fd72186,2026-12-16T11:36:08-08:00,nacre/repo_bench/source.py,replace,True,8,8,0,True,,
+nacre,held-out,4b5a3c635c74878f6ca90945fd8d10ff2fd72186,2026-12-16T11:36:08-08:00,nacre/repo_bench/source.py,definition,True,8,8,0,True,,
+sympy,development,24a6e0aed337c7262189f68edbe0bac0810d6e06,,sympy/sets/conditionset.py,ConditionSet._eval_subs,False,1,1,0,True,True,
+sympy,development,5a7668b84f6d4e3818feb3a9e05929601a3e0bbf,,sympy/integrals/laplace.py,_laplace_build_rules,False,1,1,0,True,True,
+sympy,development,5a7668b84f6d4e3818feb3a9e05929601a3e0bbf,,sympy/integrals/laplace.py,_laplace_rule_heaviside,False,1,1,0,True,True,
+sympy,development,5a7668b84f6d4e3818feb3a9e05929601a3e0bbf,,sympy/integrals/laplace.py,_laplace_rule_delta,False,1,1,0,True,True,
+sympy,development,9284072478dcd261effc86e51b1495f3243c70c7,,sympy/geometry/ellipse.py,Ellipse.evolute,False,1,1,0,True,True,
+sympy,development,9f404e5b27aa23b659c4998e735856b65f64d504,,sympy/matrices/expressions/kronecker.py,KroneckerProduct._eval_power,True,1,1,0,True,,
+sympy,development,e3aef0df27a0676abeb7dc2e13abef26e4c0cf64,,sympy/printing/latex.py,LatexPrinter._print_Quaternion,False,3,3,0,True,True,
+sympy,development,e3aef0df27a0676abeb7dc2e13abef26e4c0cf64,,sympy/printing/precedence.py,precedence_traditional,False,3,3,0,True,True,
+sympy,development,fa192dfba3ee045f99aa4cca9993e1c8811f62ea,,sympy/geometry/polygon.py,Triangle.__new__,False,1,1,0,True,True,
+sympy,development,689fa4ae34778e007d2060dec67f4cb596a91825,,sympy/matrices/expressions/hadamard.py,HadamardPower._eval_transpose,False,2,2,0,True,True,
+sympy,development,7087fadac95a0d674983419a528273cb9ae76823,,sympy/combinatorics/rewritingsystem.py,RewritingSystem._add_to_automaton,False,1,1,0,True,True,
+sympy,development,ae57827b8dcfa720bd2fce3a8e9e17d5ef38b94a,,sympy/printing/maple.py,MapleCodePrinter._print_Derivative,False,1,1,0,True,True,
+sympy,development,9b056230e0dba5ba4b2ce3dd4f8bea513a0963dc,,sympy/printing/precedence.py,precedence_traditional,False,2,2,0,True,True,
+sympy,development,a1d1dec22aec5ac8ddf14b44041f66a08cdc05f0,,sympy/matrices/expressions/diagonal.py,DiagMatrix.doit,False,1,1,0,True,True,
+sympy,development,3adc8f530808e104b09e8d8668355d85bff5c45a,,sympy/matrices/expressions/permutation.py,PermutationMatrix._eval_power,False,1,1,0,True,True,
+sympy,development,e72447f01eca957820de723f37900c52b77c9c0d,,sympy/matrices/inverse.py,_pinv_diagonalization,False,1,1,0,True,True,
+sympy,development,1bdad759986948c0d17bb149211239d7c29c92d2,,sympy/matrices/expressions/hadamard.py,HadamardProduct.doit,False,1,1,0,True,True,
+sympy,development,04af8e3751d133a47ccb7dd42b96ce58d4e2ba50,,sympy/matrices/expressions/hadamard.py,HadamardPower.doit,True,1,1,0,True,,
+sympy,development,f64251a0f6723b37b6ee4f290f45e1070d9d1fc5,,sympy/printing/jscode.py,JavascriptCodePrinter.__init__,False,1,1,0,True,True,
+sympy,development,6612a81592d2025a5618a9f069b36580835aaeb5,,sympy/matrices/expressions/diagonal.py,_hadamard_power,True,3,3,0,True,,
+sympy,development,6612a81592d2025a5618a9f069b36580835aaeb5,,sympy/matrices/expressions/diagonal.py,DiagonalMatrix.diagonal_length,False,3,3,0,True,True,
+sympy,development,6612a81592d2025a5618a9f069b36580835aaeb5,,sympy/matrices/expressions/diagonal.py,DiagonalMatrix._eval_transpose,True,3,3,0,True,,
+sympy,development,6612a81592d2025a5618a9f069b36580835aaeb5,,sympy/matrices/expressions/diagonal.py,DiagonalMatrix._eval_conjugate,True,3,3,0,True,,
+sympy,development,6612a81592d2025a5618a9f069b36580835aaeb5,,sympy/matrices/expressions/diagonal.py,DiagonalMatrix._eval_adjoint,True,3,3,0,True,,
+sympy,development,6612a81592d2025a5618a9f069b36580835aaeb5,,sympy/matrices/expressions/diagonal.py,DiagonalMatrix._eval_trace,True,3,3,0,True,,
+sympy,development,6612a81592d2025a5618a9f069b36580835aaeb5,,sympy/matrices/expressions/diagonal.py,DiagonalMatrix._eval_determinant,True,3,3,0,True,,
+sympy,development,6612a81592d2025a5618a9f069b36580835aaeb5,,sympy/matrices/expressions/diagonal.py,DiagonalMatrix._eval_power,True,3,3,0,True,,
+sympy,development,6612a81592d2025a5618a9f069b36580835aaeb5,,sympy/matrices/expressions/diagonal.py,DiagonalMatrix._eval_inverse,True,3,3,0,True,,
+sympy,development,6612a81592d2025a5618a9f069b36580835aaeb5,,sympy/matrices/expressions/diagonal.py,DiagonalOf.shape,False,3,3,0,False,False,a stubbed body passes the tests
+sympy,development,6612a81592d2025a5618a9f069b36580835aaeb5,,sympy/matrices/expressions/diagonal.py,DiagMatrix._eval_conjugate,True,3,3,0,True,,
+sympy,development,6612a81592d2025a5618a9f069b36580835aaeb5,,sympy/matrices/expressions/diagonal.py,DiagMatrix._eval_adjoint,True,3,3,0,True,,
+sympy,development,6612a81592d2025a5618a9f069b36580835aaeb5,,sympy/matrices/expressions/diagonal.py,DiagMatrix._eval_trace,True,3,3,0,True,,
+sympy,development,6612a81592d2025a5618a9f069b36580835aaeb5,,sympy/matrices/expressions/diagonal.py,DiagMatrix._eval_determinant,True,3,3,0,True,,
+sympy,development,6612a81592d2025a5618a9f069b36580835aaeb5,,sympy/matrices/expressions/diagonal.py,DiagMatrix._eval_power,True,3,3,0,True,,
+sympy,development,6612a81592d2025a5618a9f069b36580835aaeb5,,sympy/matrices/expressions/diagonal.py,DiagMatrix.doit,False,3,3,0,True,True,
+sympy,development,261788f30bab8b7a54fa842302ded528cddbc5b1,,sympy/simplify/simplify.py,product_simplify,False,1,1,0,True,True,
+sympy,development,261788f30bab8b7a54fa842302ded528cddbc5b1,,sympy/simplify/simplify.py,product_mul,False,1,1,0,True,False,the previous version passes the tests
+sympy,development,ed59bde027a017c6a11fbd47282f86975cb59245,,sympy/polys/polyfuncs.py,horner,False,1,1,0,True,True,
+sympy,development,41cd04802e61a70c1a9feba45781c70d9a88f12b,,sympy/sets/fancysets.py,Range.__getitem__,False,2,2,0,True,True,
+sympy,development,20f56d0ddecdf395b399ff8a5a638f1f3e08e3b3,,sympy/matrices/expressions/inverse.py,Inverse.__new__,False,1,1,0,True,True,
+sympy,development,da9c82f412b3c523e086245ae30097fcb609b3b2,,sympy/ntheory/primetest.py,is_fermat_pseudoprime,False,2,2,0,True,True,
+sympy,development,da9c82f412b3c523e086245ae30097fcb609b3b2,,sympy/ntheory/primetest.py,is_euler_jacobi_pseudoprime,False,2,2,0,True,True,
+sympy,development,cf7f23a44463449cccd795ca2f4b69af3d4d79ac,,sympy/functions/elementary/piecewise.py,Piecewise._eval_nseries,False,1,1,0,True,True,
+sympy,development,5900d4a85367e3a0137a34d9bca644304ece3949,,sympy/logic/algorithms/minisat22_wrapper.py,minisat22_satisfiable,False,1,0,0,False,,the commit's own code passes none of its changed tests twice
+sympy,development,f1e93aadeed73e1cbfe34a82687b857707e3f140,,sympy/polys/numberfields/minpoly.py,_minpoly_compose,False,3,3,0,True,True,
+sympy,development,4170d84893d41e399e7a61d73ef54be97c66614f,,sympy/core/expr.py,Expr.equals,False,1,1,0,True,True,
+sympy,development,8e9c3a13f277fbbb30d30dda29edcfabaf4aba38,,sympy/printing/rust.py,RustCodePrinter._print_Mul,False,1,1,0,True,False,the previous version passes the tests
+sympy,development,8e9c3a13f277fbbb30d30dda29edcfabaf4aba38,,sympy/printing/rust.py,RustCodePrinter._print_Add,False,1,1,0,True,False,the previous version passes the tests
+sympy,development,57f1f05dd2630b20c53a5261198c68994185ff92,,sympy/ntheory/continued_fraction.py,continued_fraction_convergents,False,1,1,0,True,True,
+sympy,development,f25e62d97f50204c65b76e64aa712f1c9ec5da07,,sympy/core/power.py,Pow._eval_is_rational,False,1,1,0,True,True,
+sympy,development,00b8dc19071e89887aa0e17f8f888418aa72e339,,sympy/polys/polytools.py,named_poly,False,3,3,0,True,True,
+sympy,development,00b8dc19071e89887aa0e17f8f888418aa72e339,,sympy/polys/specialpolys.py,cyclotomic_poly,False,3,3,0,True,True,
+sympy,development,00b8dc19071e89887aa0e17f8f888418aa72e339,,sympy/polys/specialpolys.py,symmetric_poly,False,3,3,0,True,True,
+sympy,development,30eeff7d8970c847b474fdb61d7b526838081ca9,,sympy/stats/drv_types.py,_expectation_with_moment_limit,True,2,2,0,True,,
+sympy,development,d0dd2fba7a0d2d2f200d9fc910399ffab9a73ff9,,sympy/core/evalf.py,evalf_mul,False,2,2,0,True,True,
+sympy,development,7302ca325f71d0057add49ba86b15024d4b0463b,,sympy/concrete/gosper.py,gosper_sum,False,5,5,0,True,True,
+sympy,development,7302ca325f71d0057add49ba86b15024d4b0463b,,sympy/simplify/simplify.py,hypersimp,False,5,5,0,True,True,
+sympy,development,db88e21291aeabc2ec3ca58953e3ad9669f867cb,,sympy/core/numbers.py,Number.__divmod__,False,1,1,0,True,True,
+sympy,development,8ad83882d2eb6f01594c8fbf91d1f480ff69808a,,sympy/polys/rootisolation.py,_intervals_to_quadrants,False,2,2,0,True,True,
+sympy,development,7c969bc4bf5d5e3d85ebcded7823fb861506f5e5,,sympy/core/exprtools.py,_mask_nc,False,1,1,0,True,True,
+sympy,development,d8cd966f641d900f63cd0b2c7c56796bfcf263d3,,sympy/polys/rootoftools.py,RootSum._rational_case,False,1,1,0,True,True,
+sympy,development,0e90dfe08cfef4bd4d0f96f8ea9fb80435ca851f,,sympy/geometry/polygon.py,Polygon.arbitrary_point,False,1,1,0,True,True,
+sympy,development,1f573c2aaccabf924b98a59ea0e67efe2a989ace,,sympy/geometry/line.py,Line.distance,False,1,1,0,True,True,
+sympy,development,441df24e7b0f992418ef55586a6bf56f3dc75771,,sympy/geometry/line.py,Line3D.distance,False,1,1,0,True,True,
+sympy,development,5e7a86c47ce2dca32d65ef178bdc955bbe321945,,sympy/functions/combinatorial/numbers.py,motzkin.find_first_n_motzkins,False,1,1,0,True,True,
+sympy,development,5e7a86c47ce2dca32d65ef178bdc955bbe321945,,sympy/functions/combinatorial/numbers.py,motzkin.eval,False,1,1,0,True,True,
+sympy,development,92533cd51e20087eadfaa2f9cb5e9c5979049a34,,sympy/functions/combinatorial/numbers.py,mobius.eval,False,1,1,0,True,True,
+sympy,development,66eeab008e07122a11f5e41fc32211fa16db1761,,sympy/functions/special/bessel.py,hn1._eval_conjugate,True,1,1,0,True,,
+sympy,development,66eeab008e07122a11f5e41fc32211fa16db1761,,sympy/functions/special/bessel.py,hn2._eval_conjugate,True,1,1,0,True,,
+sympy,development,0ffb2fb3f3a71568152b72d23bfbb58cc815d22f,,sympy/ntheory/factor_.py,multiplicity,False,1,1,0,True,True,
+sympy,development,ecf23b77c5a72ec54bba9f8698e446693d5d4cca,,sympy/functions/special/zeta_functions.py,riemann_xi.eval,False,1,1,0,True,True,
+sympy,development,d559de69ab4528e5dcbbed12181b5487c613488b,,sympy/functions/special/polynomials.py,assoc_laguerre.fdiff,False,1,1,0,True,True,
+sympy,development,456fe9de999350533f9cdff6a4c925d38b66fd5d,,sympy/polys/galoistools.py,linear_congruence,False,1,1,0,True,True,
+sympy,development,3711631beb011e382ea1029252f406628f13ec7c,,sympy/printing/smtlib.py,smtlib_code,False,2,2,0,True,True,
+sympy,development,3711631beb011e382ea1029252f406628f13ec7c,,sympy/printing/smtlib.py,_auto_infer_smtlib_types,False,2,2,0,True,True,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/cartan_type.py,Standard_Cartan.positive_roots,False,13,13,0,True,True,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/cartan_type.py,Standard_Cartan.highest_root,True,13,13,0,True,,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/cartan_type.py,Standard_Cartan.cartan_matrix,False,13,13,0,True,True,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/cartan_type.py,Standard_Cartan._cocartan_matrix,True,13,13,0,True,,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/cartan_type.py,Standard_Cartan.fundamental_weight,True,13,13,0,True,,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/cartan_type.py,_positive_root_coefficients,True,13,13,0,True,,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/cartan_type.py,_highest_root_coefficients,True,13,13,0,True,,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/root_system.py,RootSystem.all_roots,False,13,13,0,True,True,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/root_system.py,RootSystem.add_simple_roots,False,13,13,0,True,True,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/root_system.py,RootSystem.add_as_roots,False,13,13,0,True,True,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_a.py,TypeA.basic_root,False,13,13,0,True,True,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_a.py,TypeA.simple_root,False,13,13,0,True,False,the previous version passes the tests
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_a.py,TypeA.roots,False,13,13,0,True,False,the previous version passes the tests
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_a.py,TypeA.lie_algebra,False,13,13,0,True,False,the previous version passes the tests
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_a.py,TypeA.dynkin_diagram,False,13,13,0,True,False,the previous version passes the tests
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_b.py,TypeB.basic_root,False,13,13,0,True,True,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_b.py,TypeB.simple_root,False,13,13,0,True,True,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_b.py,TypeB.roots,False,13,13,0,True,False,the previous version passes the tests
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_b.py,TypeB.lie_algebra,False,13,13,0,True,True,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_b.py,TypeB.dynkin_diagram,False,13,13,0,True,False,the previous version passes the tests
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_c.py,TypeC.dimension,False,13,13,0,True,False,the previous version passes the tests
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_c.py,TypeC.basic_root,False,13,13,0,True,True,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_c.py,TypeC.simple_root,False,13,13,0,True,True,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_c.py,TypeC.roots,False,13,13,0,True,False,the previous version passes the tests
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_c.py,TypeC.lie_algebra,False,13,13,0,True,False,the previous version passes the tests
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_c.py,TypeC.dynkin_diagram,False,13,13,0,True,False,the previous version passes the tests
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_d.py,TypeD.basic_root,False,13,13,0,True,True,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_d.py,TypeD.simple_root,False,13,13,0,True,True,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_d.py,TypeD.roots,False,13,13,0,True,False,the previous version passes the tests
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_d.py,TypeD.lie_algebra,False,13,13,0,True,False,the previous version passes the tests
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_d.py,TypeD.dynkin_diagram,False,13,13,0,True,False,the previous version passes the tests
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_e.py,TypeE.basic_root,False,13,13,0,False,False,a stubbed body passes the tests
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_e.py,TypeE.simple_root,False,13,13,0,True,True,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_e.py,TypeE.roots,False,13,13,0,True,False,the previous version passes the tests
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_e.py,TypeE.dynkin_diagram,False,13,13,0,True,False,the previous version passes the tests
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_f.py,TypeF.basic_root,False,13,13,0,True,True,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_f.py,TypeF.simple_root,False,13,13,0,True,True,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/type_g.py,TypeG.simple_root,False,13,13,0,True,True,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/weyl_group.py,WeylGroup.element_order,False,13,13,0,True,True,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/weyl_group.py,WeylGroup.delete_doubles,False,13,13,0,True,True,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/weyl_group.py,WeylGroup.matrix_form,False,13,13,0,True,True,
+sympy,development,11d072481390c4cf05df94f7da77e4ccd5cb3ad0,,sympy/liealgebras/weyl_group.py,WeylGroup.coxeter_diagram,False,13,13,0,True,False,the previous version passes the tests
+sympy,development,b1d4a196f45120af6d0c40652d4712471b242c44,,sympy/functions/combinatorial/numbers.py,motzkin.is_motzkin,False,1,1,0,True,True,
+sympy,development,b1d4a196f45120af6d0c40652d4712471b242c44,,sympy/functions/combinatorial/numbers.py,motzkin.find_first_n_motzkins,False,1,1,0,True,True,
+sympy,development,c4dce6f98bbbfedc1c082fddda0f6ba3e1d7d46e,,sympy/assumptions/refine.py,refine_Pow,False,1,1,0,True,True,
+sympy,development,a4fc995acfd8b6c2e673d388aad81d954468becd,,sympy/logic/boolalg.py,Xor._eval_simplify,False,1,1,0,True,True,
+sympy,held-out,69d49c31ea628abc8bf6e1fbe8057acdec597992,2026-12-04T03:34:56+01:00,sympy/ntheory/factor_.py,mersenne_prime_exponent,False,1,,,,,its code existed on or before the release day
+sympy,held-out,9238d2737d246cc87a84703da2c205ff6d94a025,2026-12-04T21:17:02-06:00,sympy/matrices/determinant.py,__det_laplace,False,4,,,,,its code existed on or before the release day
+sympy,held-out,9238d2737d246cc87a84703da2c205ff6d94a025,2026-12-04T21:17:02-06:00,sympy/matrices/inverse.py,_inv,False,4,,,,,its code existed on or before the release day
+sympy,held-out,9238d2737d246cc87a84703da2c205ff6d94a025,2026-12-04T21:17:02-06:00,sympy/solvers/solvers.py,det_perm,False,4,,,,,its code existed on or before the release day
+sympy,held-out,9238d2737d246cc87a84703da2c205ff6d94a025,2026-12-04T21:17:02-06:00,sympy/solvers/solvers.py,det_minor,False,4,,,,,its code existed on or before the release day
+sympy,held-out,a402ebfe3861eba4b2398be0010cd91d669deb57,2026-12-04T00:43:19-06:00,sympy/geometry/line.py,Ray.distance,False,3,,,,,its code existed on or before the release day
+sympy,held-out,a402ebfe3861eba4b2398be0010cd91d669deb57,2026-12-04T00:43:19-06:00,sympy/geometry/line.py,Segment.distance,False,3,,,,,its code existed on or before the release day
+sympy,held-out,4d9b8994ba8239fecb3affc1675f1ffe33a9e316,2026-12-04T00:26:51-06:00,sympy/geometry/line.py,Line.distance,False,2,,,,,its code existed on or before the release day
+sympy,held-out,f2b51ff964e0a45753142a3e4ff03c604daa2aa8,2026-12-05T16:59:46+08:00,sympy/polys/euclidtools.py,dup_discriminant,False,2,2,0,True,True,
+sympy,held-out,f2b51ff964e0a45753142a3e4ff03c604daa2aa8,2026-12-05T16:59:46+08:00,sympy/polys/euclidtools.py,_dmp_discriminant_explicit,True,2,2,0,True,,
+sympy,held-out,f2b51ff964e0a45753142a3e4ff03c604daa2aa8,2026-12-05T16:59:46+08:00,sympy/polys/euclidtools.py,dmp_discriminant,False,2,2,0,True,False,the previous version passes the tests
+sympy,held-out,df65e155943b81798890d08bae116405465c3729,2026-11-29T15:13:39+02:00,sympy/logic/boolalg.py,Equivalent.__new__,False,1,,,,,its code existed on or before the release day
+sympy,held-out,041a508baaf68d843b930e13546b97940114d852,2026-12-05T21:48:54+05:30,sympy/geometry/util.py,centroid,False,1,1,0,True,True,
+sympy,held-out,49caae7a9135e4bcceae0c51afc17911bc27d8f0,2026-12-04T03:35:32+01:00,sympy/ntheory/factor_.py,perfect_power,False,1,,,,,its code existed on or before the release day
+sympy,held-out,bdcceed1f007792e52541494b9ff600837c5dfc3,2026-12-03T14:20:24-06:00,sympy/solvers/ode/ode.py,_absorb_constant_subexpressions,True,1,,,,,its code existed on or before the release day
+sympy,held-out,bdcceed1f007792e52541494b9ff600837c5dfc3,2026-12-03T14:20:24-06:00,sympy/solvers/ode/ode.py,_absorb_radical_coefficients,True,1,,,,,its code existed on or before the release day
+sympy,held-out,bdcceed1f007792e52541494b9ff600837c5dfc3,2026-12-03T14:20:24-06:00,sympy/solvers/ode/ode.py,constantsimp,False,1,,,,,its code existed on or before the release day
+sympy,held-out,a2ff17216786a6a76dd60fc3cbc865413c902046,2026-12-03T04:26:07-06:00,sympy/core/power.py,Pow._eval_expand_multinomial,False,1,,,,,its code existed on or before the release day
+sympy,held-out,10be7e71a56d43d880e4a89e651cc3c0aefe164e,2026-12-05T13:35:59+03:00,sympy/algebras/quaternion.py,Quaternion.log,False,1,1,0,True,True,
+sympy,held-out,ca1d613d21c10f567e3253f6a3ff3f7eb6331eca,2026-12-05T11:08:17+03:00,sympy/functions/combinatorial/numbers.py,fibonacci._eval_rewrite_as_sqrt,False,3,3,0,True,True,
+sympy,held-out,ca1d613d21c10f567e3253f6a3ff3f7eb6331eca,2026-12-05T11:08:17+03:00,sympy/functions/combinatorial/numbers.py,fibonacci._eval_rewrite_as_GoldenRatio,False,3,3,0,True,True,
+sympy,held-out,ca1d613d21c10f567e3253f6a3ff3f7eb6331eca,2026-12-05T11:08:17+03:00,sympy/functions/combinatorial/numbers.py,lucas._eval_rewrite_as_sqrt,False,3,3,0,True,True,
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/compatibility.py,IPolys.gf_edf_zassenhaus,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/compatibility.py,IPolys.gf_edf_shoup,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/densearith.py,dup_quo_ground,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/densearith.py,dmp_quo_ground,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/densearith.py,dmp_pdiv,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/densearith.py,dmp_prem,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/densearith.py,dmp_ff_div,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/densebasic.py,dmp_slice_in,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/densetools.py,dmp_eval_tail,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/densetools.py,dup_extract,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/densetools.py,dmp_ground_extract,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/densetools.py,dup_scale,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/densetools.py,_dup_series_reversion_small,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/domains/complexfield.py,ComplexField.from_QQ,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/domains/domain.py,Domain.convert_from,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/domains/domain.py,Domain.unify,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/domains/finitefield.py,FiniteField.is_unit,True,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/domains/finitefield.py,FiniteField.is_square,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/domains/finitefield.py,FiniteField.exsqrt,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/domains/gaussiandomains.py,GaussianIntegerRing.lcm,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/domains/gaussiandomains.py,GaussianIntegerRing.revert,True,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/domains/powerseriesring.py,PowerSeriesRing.is_unit,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/domains/powerseriesring.py,PowerSeriesRing.revert,True,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/domains/realfield.py,RealField.from_QQ,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/euclidtools.py,dup_half_gcdex,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/euclidtools.py,dup_gcdex,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/euclidtools.py,dmp_zz_collins_resultant,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/euclidtools.py,dup_discriminant,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/euclidtools.py,dmp_discriminant,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/euclidtools.py,dmp_rr_lcm,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/matrices/domainmatrix.py,DomainMatrix.clear_denoms_rowwise,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/matrices/domainmatrix.py,DomainMatrix.eval_poly,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/matrices/domainmatrix.py,DomainMatrix.eval_poly_mul,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/matrices/domainmatrix.py,DomainMatrix.lu_solve,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/matrices/domainmatrix.py,DomainMatrix._solve,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/matrices/normalforms.py,_smith_normal_decomp,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/matrices/sdm.py,SDM.__init__,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/multivariate_resultants.py,MacaulayResultant.get_reduced_nonreduced,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/multivariate_resultants.py,MacaulayResultant.get_submatrix,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/numberfields/modules.py,find_min_poly,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/numberfields/primes.py,_two_elt_rep,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/polytools.py,_poly_sort_key,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/polytools.py,_sorted_factors,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/polyutils.py,_sort_factors,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/sqfreetools.py,dmp_sqf_p,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/subresultants_qq_zz.py,res_q,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/subresultants_qq_zz.py,res_z,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1cc54b44d3fc0eb699659fdb7cd7901e3ec45b63,2026-11-23T22:47:09Z,sympy/polys/subresultants_qq_zz.py,subresultants_rem,False,46,,,,,its code existed on or before the release day
+sympy,held-out,1a5e100904904fdb818cbe7694ac3d756d78c7cb,2026-12-02T12:31:45Z,sympy/polys/ring_series.py,_atanh,False,1,,,,,its code existed on or before the release day
+sympy,held-out,1a5e100904904fdb818cbe7694ac3d756d78c7cb,2026-12-02T12:31:45Z,sympy/polys/ring_series.py,rs_atanh,False,1,,,,,its code existed on or before the release day
+sympy,held-out,1a5e100904904fdb818cbe7694ac3d756d78c7cb,2026-12-02T12:31:45Z,sympy/polys/ring_series.py,_tanh,False,1,,,,,its code existed on or before the release day
+sympy,held-out,b09d0257101918c4f2b102d3320adfcbd47346cb,2026-12-07T03:55:55+05:30,sympy/functions/special/singularity_functions.py,SingularityFunction._eval_nseries,False,1,1,0,True,True,
+sympy,held-out,82631a22492fb580b410927e17593b7d6b6fdac0,2026-12-05T20:33:53Z,sympy/functions/combinatorial/numbers.py,_harmonic,True,1,1,0,True,,
+sympy,held-out,82631a22492fb580b410927e17593b7d6b6fdac0,2026-12-05T20:33:53Z,sympy/functions/combinatorial/numbers.py,_harmonic_tree,True,1,1,0,True,,
+sympy,held-out,82631a22492fb580b410927e17593b7d6b6fdac0,2026-12-05T20:33:53Z,sympy/functions/combinatorial/numbers.py,_harmonic_stem,True,1,1,0,True,,
+sympy,held-out,82631a22492fb580b410927e17593b7d6b6fdac0,2026-12-05T20:33:53Z,sympy/functions/combinatorial/numbers.py,_harmonic_tail,True,1,1,0,True,,
+sympy,held-out,82631a22492fb580b410927e17593b7d6b6fdac0,2026-12-05T20:33:53Z,sympy/functions/combinatorial/numbers.py,harmonic._eval,True,1,1,0,True,,
+sympy,held-out,82631a22492fb580b410927e17593b7d6b6fdac0,2026-12-05T20:33:53Z,sympy/functions/combinatorial/numbers.py,harmonic.eval,False,1,1,0,True,True,
+sympy,held-out,1bae46d1f93f7e93c93e3e20a7bca50e37e275b0,2026-12-03T21:29:55+05:30,sympy/core/numbers.py,ComplexInfinity._eval_power,False,1,,,,,its code existed on or before the release day
+sympy,held-out,8b363e0842be7ad76626e6b50e72a2911d346072,2026-12-07T22:53:30+05:30,sympy/concrete/guess.py,guess,False,2,2,0,True,True,
+sympy,held-out,8b363e0842be7ad76626e6b50e72a2911d346072,2026-12-07T22:53:30+05:30,sympy/integrals/intpoly.py,norm,False,2,2,0,True,True,
+sympy,held-out,4e0f93b0b87ab25d69e8d86f7fde4779b8c29e13,2026-12-02T14:14:33-06:00,sympy/calculus/util.py,continuous_domain,False,2,,,,,its code existed on or before the release day
+sympy,held-out,4e0f93b0b87ab25d69e8d86f7fde4779b8c29e13,2026-12-02T14:14:33-06:00,sympy/core/symbol.py,uniquely_named_symbol,False,2,,,,,its code existed on or before the release day
+sympy,held-out,4e0f93b0b87ab25d69e8d86f7fde4779b8c29e13,2026-12-02T14:14:33-06:00,sympy/plotting/utils.py,_get_free_symbols,False,2,,,,,its code existed on or before the release day
+sympy,held-out,4e0f93b0b87ab25d69e8d86f7fde4779b8c29e13,2026-12-02T14:14:33-06:00,sympy/printing/smtlib.py,_auto_infer_smtlib_types,False,2,,,,,its code existed on or before the release day
+sympy,held-out,4e0f93b0b87ab25d69e8d86f7fde4779b8c29e13,2026-12-02T14:14:33-06:00,sympy/simplify/gammasimp.py,_gammasimp,False,2,,,,,its code existed on or before the release day
+sympy,held-out,4e0f93b0b87ab25d69e8d86f7fde4779b8c29e13,2026-12-02T14:14:33-06:00,sympy/stats/stochastic_process_types.py,MarkovProcess._work_out_state_index,False,2,,,,,its code existed on or before the release day
+sympy,held-out,4e0f93b0b87ab25d69e8d86f7fde4779b8c29e13,2026-12-02T14:14:33-06:00,sympy/utilities/codegen.py,CodeGen.routine,False,2,,,,,its code existed on or before the release day
+sympy,held-out,4e0f93b0b87ab25d69e8d86f7fde4779b8c29e13,2026-12-02T14:14:33-06:00,sympy/utilities/codegen.py,JuliaCodeGen.routine,False,2,,,,,its code existed on or before the release day
+sympy,held-out,4e0f93b0b87ab25d69e8d86f7fde4779b8c29e13,2026-12-02T14:14:33-06:00,sympy/utilities/codegen.py,OctaveCodeGen.routine,False,2,,,,,its code existed on or before the release day
+sympy,held-out,4e0f93b0b87ab25d69e8d86f7fde4779b8c29e13,2026-12-02T14:14:33-06:00,sympy/utilities/codegen.py,RustCodeGen.routine,False,2,,,,,its code existed on or before the release day
+sympy,held-out,4f0b99373829f3dae9953cbf03ba2f2a83b2f9ed,2026-12-03T14:17:25-06:00,sympy/simplify/fu.py,_osbornei,False,1,,,,,its code existed on or before the release day
+sympy,held-out,4f0b99373829f3dae9953cbf03ba2f2a83b2f9ed,2026-12-03T14:17:25-06:00,sympy/simplify/fu.py,hyper_as_trig,False,1,,,,,its code existed on or before the release day
+sympy,held-out,67a3b197d675d2355a10f66fc1f848ff28de0e7a,2026-12-03T14:20:09-06:00,sympy/matrices/eigen.py,_jordan_form,False,1,,,,,its code existed on or before the release day
+sympy,held-out,b1e93f40c3cbbf24a7fb7908dd6f8c3d1297578a,2026-12-03T14:19:35-06:00,sympy/simplify/powsimp.py,powsimp,False,1,,,,,its code existed on or before the release day
+sympy,held-out,638ef31b730f4338f7120c6447a6d1a81ad44be4,2026-12-03T14:19:41-06:00,sympy/simplify/powsimp.py,powsimp,False,1,,,,,its code existed on or before the release day
+sympy,held-out,1473a62ef8316dcf062da26f2151fc0f54817321,2026-12-03T14:19:28-06:00,sympy/sets/fancysets.py,Range.__bool__,False,1,,,,,its code existed on or before the release day
+sympy,held-out,1473a62ef8316dcf062da26f2151fc0f54817321,2026-12-03T14:19:28-06:00,sympy/sets/fancysets.py,Range._is_null,True,1,,,,,its code existed on or before the release day
+sympy,held-out,2592b975e42b0f54aae8ecb17dded870af7f283e,2026-12-04T13:03:49-06:00,sympy/core/numbers.py,AlgebraicNumber._eval_conjugate,True,3,,,,,its code existed on or before the release day
+sympy,held-out,2592b975e42b0f54aae8ecb17dded870af7f283e,2026-12-04T13:03:49-06:00,sympy/polys/domains/algebraicfield.py,AlgebraicField.conjugate,False,3,,,,,its code existed on or before the release day
+sympy,held-out,2592b975e42b0f54aae8ecb17dded870af7f283e,2026-12-04T13:03:49-06:00,sympy/polys/numberfields/minpoly.py,_minpoly_groebner,False,3,,,,,its code existed on or before the release day
+sympy,held-out,18a7d317165ca1cd42e5175b6db796b0c5598d4b,2026-12-04T23:14:48-06:00,sympy/core/basic.py,Basic._freshen_bound_symbols,True,4,,,,,its code existed on or before the release day
+sympy,held-out,18a7d317165ca1cd42e5175b6db796b0c5598d4b,2026-12-04T23:14:48-06:00,sympy/core/basic.py,Basic._bound_dummies,False,4,,,,,its code existed on or before the release day
+sympy,held-out,18a7d317165ca1cd42e5175b6db796b0c5598d4b,2026-12-04T23:14:48-06:00,sympy/core/basic.py,Basic.as_dummy,False,4,,,,,its code existed on or before the release day
+sympy,held-out,18a7d317165ca1cd42e5175b6db796b0c5598d4b,2026-12-04T23:14:48-06:00,sympy/core/function.py,Subs.free_symbols,False,4,,,,,its code existed on or before the release day
+sympy,held-out,18a7d317165ca1cd42e5175b6db796b0c5598d4b,2026-12-04T23:14:48-06:00,sympy/core/function.py,Subs._hashable_content,False,4,,,,,its code existed on or before the release day
+sympy,held-out,18a7d317165ca1cd42e5175b6db796b0c5598d4b,2026-12-04T23:14:48-06:00,sympy/core/function.py,Subs._freshen_bound_symbols,True,4,,,,,its code existed on or before the release day
+sympy,held-out,18a7d317165ca1cd42e5175b6db796b0c5598d4b,2026-12-04T23:14:48-06:00,sympy/core/traversal.py,iterfreeargs,False,4,,,,,its code existed on or before the release day
+sympy,held-out,18a7d317165ca1cd42e5175b6db796b0c5598d4b,2026-12-04T23:14:48-06:00,sympy/polys/polytools.py,PurePoly._freshen_bound_symbols,True,4,,,,,its code existed on or before the release day
+sympy,held-out,50c836f44a7bdca50d7c25fa5f384bb2616f1492,2026-12-08T07:15:25+05:30,sympy/core/expr.py,Expr._round_real,False,1,1,0,True,True,
+sympy,held-out,96839838a64f8f49973c69378ca0c3b4a372886f,2026-12-07T02:57:38+05:30,sympy/physics/continuum_mechanics/beam.py,_singularity_spans,True,2,2,0,False,,a stubbed body passes the tests
+sympy,held-out,96839838a64f8f49973c69378ca0c3b4a372886f,2026-12-07T02:57:38+05:30,sympy/physics/continuum_mechanics/beam.py,Beam._max_extrema,True,2,2,0,True,,
+sympy,held-out,69e2729b473c4640d035d9f9f935dc9431497056,2026-12-08T13:19:29+05:30,sympy/ntheory/factor_.py,pollard_pm1,False,1,1,0,True,True,
+sympy,held-out,bef62d7dd6e87098c094888cbfe0664ae9505ac5,2026-12-06T23:37:37+05:30,sympy/ntheory/factor_.py,primefactors,False,1,1,0,True,True,
+sympy,held-out,d59109ba9f364ad2166149b82e695da08dffc7f6,2026-12-07T13:39:49-05:00,sympy/polys/polyroots.py,roots,False,1,1,0,True,True,
+sympy,held-out,26d09230fb90faeb449a8262b1f926e3297c9270,2026-12-08T16:19:50+05:30,sympy/ntheory/modular.py,symmetric_residue,False,1,1,0,True,True,
+sympy,held-out,26d09230fb90faeb449a8262b1f926e3297c9270,2026-12-08T16:19:50+05:30,sympy/polys/matrices/normalforms.py,_hermite_normal_form_modulo_D,False,1,1,0,False,False,a stubbed body passes the tests
+sympy,held-out,dd700980c8a49d1aee5cf4fe477951d978671b51,2026-12-08T02:36:32-06:00,sympy/physics/quantum/trace.py,_rearrange_args,False,7,7,0,True,True,
+sympy,held-out,dd700980c8a49d1aee5cf4fe477951d978671b51,2026-12-08T02:36:32-06:00,sympy/physics/quantum/trace.py,Tr.permute,False,7,7,0,True,True,
+sympy,held-out,dd700980c8a49d1aee5cf4fe477951d978671b51,2026-12-08T02:36:32-06:00,sympy/simplify/cse_main.py,opt_cse,False,7,7,0,True,True,
+sympy,held-out,dd700980c8a49d1aee5cf4fe477951d978671b51,2026-12-08T02:36:32-06:00,sympy/solvers/pde.py,pde_separate,False,7,7,0,True,True,
+sympy,held-out,dd700980c8a49d1aee5cf4fe477951d978671b51,2026-12-08T02:36:32-06:00,sympy/solvers/pde.py,_separate,False,7,7,0,True,True,
+sympy,held-out,dd700980c8a49d1aee5cf4fe477951d978671b51,2026-12-08T02:36:32-06:00,sympy/stats/crv.py,ContinuousPSpace.probability,False,7,7,0,True,True,
+sympy,held-out,dd700980c8a49d1aee5cf4fe477951d978671b51,2026-12-08T02:36:32-06:00,sympy/stats/drv.py,DiscretePSpace.probability,False,7,7,0,True,True,
+sympy,held-out,dd700980c8a49d1aee5cf4fe477951d978671b51,2026-12-08T02:36:32-06:00,sympy/stats/rv.py,IndependentProductPSpace.probability,False,7,7,0,True,True,
+sympy,held-out,3cce01081d5cce5fe0352e960f21b2ead2fb9436,2026-12-08T16:21:55+05:30,sympy/polys/polyroots.py,roots,False,2,2,0,True,True,
+sympy,held-out,9d5db70792609f33beccf7342322f696f8ae0715,2026-12-08T03:43:49-06:00,sympy/functions/special/bsplines.py,_bspline_polys,True,1,1,0,True,,
+sympy,held-out,9d5db70792609f33beccf7342322f696f8ae0715,2026-12-08T03:43:49-06:00,sympy/functions/special/bsplines.py,bspline_basis,False,1,1,0,True,False,the previous version passes the tests
+sympy,held-out,483669ce6221324dcc1b393517b05e3068eaa259,2026-11-25T08:18:47-07:00,sympy/core/mul.py,Mul.flatten,False,4,,,,,its code existed on or before the release day
+sympy,held-out,4cecfa416776f7423c6f79f480154133ec9c441e,2026-12-09T13:22:17-06:00,sympy/functions/special/bsplines.py,_bspline_polys,False,1,1,0,True,True,
+sympy,held-out,4cecfa416776f7423c6f79f480154133ec9c441e,2026-12-09T13:22:17-06:00,sympy/functions/special/bsplines.py,bspline_basis,False,1,1,0,True,True,
+sympy,held-out,56ebcc5fe1d6cc05d716df04b12390a305d1cda3,2026-12-08T01:15:32+05:30,sympy/assumptions/facts.py,get_matrix_facts,False,1,1,0,False,False,a stubbed body passes the tests
+sympy,held-out,173c2afa744ba40644d52784e5d1d5412e01531d,2026-12-10T02:34:07+05:30,sympy/polys/numberfields/minpoly.py,_minpoly_compose,False,1,1,0,True,True,
+sympy,held-out,0252c8e487667fbdb0b7c2e02d0288508a56fd8e,2026-11-18T20:23:22+05:30,sympy/solvers/recurr.py,_monic_divisors,True,1,,,,,its code existed on or before the release day
+sympy,held-out,0252c8e487667fbdb0b7c2e02d0288508a56fd8e,2026-11-18T20:23:22+05:30,sympy/solvers/recurr.py,_degree_differences,True,1,,,,,its code existed on or before the release day
+sympy,held-out,0252c8e487667fbdb0b7c2e02d0288508a56fd8e,2026-11-18T20:23:22+05:30,sympy/solvers/recurr.py,rsolve_hyper,False,1,,,,,its code existed on or before the release day
+sympy,held-out,fba5790de5ddafe3085798f2b27ad051687b9736,2026-11-13T18:01:05+08:00,sympy/functions/elementary/exponential.py,exp._eval_derivative_n_times,True,2,,,,,its code existed on or before the release day
+sympy,held-out,d3ba1dfb68af97c344ae1f8bfe2ed6503cfe4c2c,2026-11-20T06:39:21+05:30,sympy/geometry/curve.py,Curve.normalized,True,1,,,,,its code existed on or before the release day
+sympy,held-out,1bfc2cb88f502d2f9544d38ec4a609a36ff7ba5e,2026-12-11T02:34:46+05:30,sympy/core/expr.py,Expr.is_constant,False,1,1,0,True,True,
+sympy,held-out,b806757d7add7336e0b57b8fbfc6a0a792f3c55a,2026-12-11T02:07:50+05:30,sympy/geometry/polygon.py,Polygon._do_poly_distance,False,5,5,0,True,True,
+sympy,held-out,b806757d7add7336e0b57b8fbfc6a0a792f3c55a,2026-12-11T02:07:50+05:30,sympy/geometry/polygon.py,Triangle.exradii,False,5,5,0,True,True,
+sympy,held-out,b806757d7add7336e0b57b8fbfc6a0a792f3c55a,2026-12-11T02:07:50+05:30,sympy/geometry/polygon.py,Triangle.excenters,False,5,5,0,True,True,
+sympy,held-out,172f5bfd1589ce5c136f13471aca3ea8e9b418b6,2026-12-11T02:12:16+05:30,sympy/ntheory/egyptian_fraction.py,egypt_golomb,False,1,1,0,True,True,
+sympy,held-out,ec031db45b83b55e43830884259ce16d8e9e092b,2026-12-11T06:02:48+05:30,sympy/core/expr.py,Expr.args_cnc,False,1,1,0,True,True,
+sympy,held-out,f812afd96eeb0225d89233deb42e45dacacb0865,2026-12-11T06:13:11+05:30,sympy/printing/latex.py,LatexPrinter.parenthesize_super,False,1,1,0,True,True,
+sympy,held-out,d50ee3a3b83019a23b043782cc64f999e0951169,2026-12-11T03:09:22-06:00,sympy/solvers/diophantine/diophantine.py,diophantine,False,1,1,0,True,True,
+sympy,held-out,6d2ab1118ed1a21da8221c2f491b885bb1b3ae10,2026-12-09T13:33:26-06:00,sympy/functions/special/bsplines.py,_bspline_polys,False,1,1,0,True,False,the previous version passes the tests
+sympy,held-out,6d2ab1118ed1a21da8221c2f491b885bb1b3ae10,2026-12-09T13:33:26-06:00,sympy/functions/special/bsplines.py,bspline_basis,False,1,1,0,True,False,the previous version passes the tests
+sympy,held-out,6d2ab1118ed1a21da8221c2f491b885bb1b3ae10,2026-12-09T13:33:26-06:00,sympy/functions/special/bsplines.py,_bspline_basis_set,True,1,1,0,True,,
+sympy,held-out,6d2ab1118ed1a21da8221c2f491b885bb1b3ae10,2026-12-09T13:33:26-06:00,sympy/functions/special/bsplines.py,bspline_basis_set,False,1,1,0,True,True,
+sympy,held-out,65ee0389b4d208d6c7abd3545b982ae4ae9ee05f,2026-12-08T11:31:04-06:00,sympy/combinatorics/schur_number.py,_schur_subsets_number,False,4,4,0,True,True,
+sympy,held-out,65ee0389b4d208d6c7abd3545b982ae4ae9ee05f,2026-12-08T11:31:04-06:00,sympy/core/intfunc.py,integer_log,False,4,4,0,True,False,the previous version passes the tests
+sympy,held-out,65ee0389b4d208d6c7abd3545b982ae4ae9ee05f,2026-12-08T11:31:04-06:00,sympy/ntheory/ecm.py,_ecm_one_factor,False,4,4,0,False,False,a stubbed body passes the tests
+sympy,held-out,65ee0389b4d208d6c7abd3545b982ae4ae9ee05f,2026-12-08T11:31:04-06:00,sympy/polys/densetools.py,dup_revert,False,4,4,0,False,False,a stubbed body passes the tests
+sympy,held-out,65ee0389b4d208d6c7abd3545b982ae4ae9ee05f,2026-12-08T11:31:04-06:00,sympy/polys/factortools.py,dup_zz_hensel_lift,False,4,4,0,False,False,a stubbed body passes the tests
+sympy,held-out,65ee0389b4d208d6c7abd3545b982ae4ae9ee05f,2026-12-08T11:31:04-06:00,sympy/polys/factortools.py,dup_zz_zassenhaus,False,4,4,0,False,False,a stubbed body passes the tests
+sympy,held-out,65ee0389b4d208d6c7abd3545b982ae4ae9ee05f,2026-12-08T11:31:04-06:00,sympy/polys/polyroots.py,_inv_totient_estimate,False,4,4,0,True,True,
+sympy,held-out,65ee0389b4d208d6c7abd3545b982ae4ae9ee05f,2026-12-08T11:31:04-06:00,sympy/polys/rootisolation.py,dup_root_upper_bound,False,4,4,0,True,True,
+sympy,held-out,a5d042884184bfd9a7da154a0c350974b2a5e583,2026-12-09T04:17:14-06:00,sympy/integrals/heurisch.py,_prune_generators,True,3,3,0,True,,
+sympy,held-out,a5d042884184bfd9a7da154a0c350974b2a5e583,2026-12-09T04:17:14-06:00,sympy/integrals/heurisch.py,heurisch,False,3,3,0,True,True,
+sympy,held-out,1a7b9a2e8e5ae5322c6fd1ba94640ac66b91a3fe,2026-12-08T01:15:29-06:00,sympy/simplify/cse_main.py,_CSEBindings.__init__,True,5,5,0,True,,
+sympy,held-out,1a7b9a2e8e5ae5322c6fd1ba94640ac66b91a3fe,2026-12-08T01:15:29-06:00,sympy/simplify/cse_main.py,_CSEBindings._integral_args,True,5,5,0,True,,
+sympy,held-out,1a7b9a2e8e5ae5322c6fd1ba94640ac66b91a3fe,2026-12-08T01:15:29-06:00,sympy/simplify/cse_main.py,_CSEBindings.get,True,5,5,0,True,,
+sympy,held-out,1a7b9a2e8e5ae5322c6fd1ba94640ac66b91a3fe,2026-12-08T01:15:29-06:00,sympy/simplify/cse_main.py,opt_cse,False,5,5,0,True,True,
+sympy,held-out,1a7b9a2e8e5ae5322c6fd1ba94640ac66b91a3fe,2026-12-08T01:15:29-06:00,sympy/simplify/cse_main.py,tree_cse,False,5,5,0,True,True,
+sympy,held-out,1a7b9a2e8e5ae5322c6fd1ba94640ac66b91a3fe,2026-12-08T01:15:29-06:00,sympy/simplify/cse_main.py,cse,False,5,5,0,True,True,
+sympy,held-out,65f62a72bc7c0b8650111a2e115226f0d61d2f9f,2026-12-11T13:16:40+05:30,sympy/solvers/solvers.py,solve_linear_system,False,1,1,0,True,True,
+sympy,held-out,c6bdc7b415088ce17ce3c88379ddb8905cb4443a,2026-11-30T19:16:08+02:00,sympy/logic/boolalg.py,Xor.__new__,False,1,,,,,its code existed on or before the release day
+sympy,held-out,f47e87abc6a29e608eeb653914c29d5d089d4cb1,2026-12-11T22:02:36+05:30,sympy/geometry/polygon.py,RegularPolygon.encloses_point,False,1,1,0,True,True,
+sympy,held-out,f47e87abc6a29e608eeb653914c29d5d089d4cb1,2026-12-11T22:02:36+05:30,sympy/geometry/polygon.py,RegularPolygon.vertices,False,1,1,0,True,True,
+sympy,held-out,0e56a08d97dfbf19efe1c788a0aabe71c7a2fc25,2026-12-12T15:33:26-06:00,sympy/logic/boolalg.py,ITE.to_anf,True,1,1,0,True,,
+sympy,held-out,d594f11317794e5955b4bd1ec96ee570bbdd1641,2026-12-11T15:13:52+05:30,sympy/polys/polyfuncs.py,interpolate,False,1,1,0,True,True,
+sympy,held-out,d594f11317794e5955b4bd1ec96ee570bbdd1641,2026-12-11T15:13:52+05:30,sympy/polys/specialpolys.py,interpolating_poly,False,1,1,0,True,True,
+sympy,held-out,01b6ebeb449e853b01e3305bb23338dd3511b0ed,2026-09-27T06:19:10+08:00,sympy/parsing/latex/lark/transformer.py,TransformToSymPyExpr.factorial,False,1,,,,,its code existed on or before the release day
+sympy,held-out,5db63808a961bebe2c412b6772219ff0fcdb7dfd,2026-12-11T06:31:48+05:30,sympy/geometry/polygon.py,Polygon.as_curve,True,1,1,0,True,,
+sympy,held-out,d19b6f72b23e433b748278e3774d641ee31d0113,2026-11-21T07:45:51+05:30,sympy/integrals/intpoly.py,polytope_integrate,False,1,,,,,its code existed on or before the release day
+sympy,held-out,d19b6f72b23e433b748278e3774d641ee31d0113,2026-11-21T07:45:51+05:30,sympy/integrals/intpoly.py,main_integrate3d,False,1,,,,,its code existed on or before the release day
+sympy,held-out,d19b6f72b23e433b748278e3774d641ee31d0113,2026-11-21T07:45:51+05:30,sympy/integrals/intpoly.py,main_integrate,False,1,,,,,its code existed on or before the release day
+sympy,held-out,d19b6f72b23e433b748278e3774d641ee31d0113,2026-11-21T07:45:51+05:30,sympy/integrals/intpoly.py,decompose,False,1,,,,,its code existed on or before the release day
+sympy,held-out,f689572755392836b112f8e2cd9573900bd07d71,2026-12-10T16:48:55+05:30,sympy/core/evalf.py,evalf_pow,False,1,1,0,True,True,
+sympy,held-out,2ab88a235492ff3805a1fc2fe033147df403a78c,2026-12-11T23:08:02-06:00,sympy/combinatorics/free_groups.py,FreeGroupElement.eliminate_word,False,6,6,0,True,True,
+sympy,held-out,2ab88a235492ff3805a1fc2fe033147df403a78c,2026-12-11T23:08:02-06:00,sympy/combinatorics/free_groups.py,FreeGroupElement.subword,False,6,6,0,True,False,the previous version passes the tests
+sympy,held-out,2ab88a235492ff3805a1fc2fe033147df403a78c,2026-12-11T23:08:02-06:00,sympy/combinatorics/free_groups.py,FreeGroupElement.subword_index,False,6,6,0,True,True,
+sympy,held-out,2ab88a235492ff3805a1fc2fe033147df403a78c,2026-12-11T23:08:02-06:00,sympy/combinatorics/pc_groups.py,Collector.minimal_uncollected_subword,False,6,6,0,True,False,the previous version passes the tests
+sympy,held-out,2ab88a235492ff3805a1fc2fe033147df403a78c,2026-12-11T23:08:02-06:00,sympy/combinatorics/pc_groups.py,Collector._minimal_uncollected_subword,True,6,6,0,True,,
+sympy,held-out,2ab88a235492ff3805a1fc2fe033147df403a78c,2026-12-11T23:08:02-06:00,sympy/combinatorics/pc_groups.py,Collector.subword_index,False,6,6,0,False,False,a stubbed body passes the tests
+sympy,held-out,2ab88a235492ff3805a1fc2fe033147df403a78c,2026-12-11T23:08:02-06:00,sympy/combinatorics/pc_groups.py,Collector.collected_word,False,6,6,0,True,True,
+sympy,held-out,2ab88a235492ff3805a1fc2fe033147df403a78c,2026-12-11T23:08:02-06:00,sympy/combinatorics/perm_groups.py,PermutationGroup.polycyclic_group,False,6,6,0,True,True,
+sympy,held-out,4f24dff4e7a2f3fa77289a23d9944625874aa325,2026-10-13T22:39:19+05:45,sympy/solvers/solveset.py,_solve_as_rational,False,1,,,,,its code existed on or before the release day
+sympy,held-out,4f24dff4e7a2f3fa77289a23d9944625874aa325,2026-10-13T22:39:19+05:45,sympy/solvers/solveset.py,_solve_as_poly,False,1,,,,,its code existed on or before the release day
+sympy,held-out,e9214f4b585bdf3737241ec8ef23e016b2bff711,2026-11-18T20:25:57+05:30,sympy/functions/elementary/piecewise.py,Piecewise._handle_irel,False,6,,,,,its code existed on or before the release day
+sympy,held-out,6e0fbf835526ba851c5c2fdcf2822dcf98c1562f,2026-10-03T05:51:21-04:00,sympy/solvers/solveset.py,_solve_trig2,False,3,,,,,its code existed on or before the release day
+sympy,held-out,3de2294ddce790c550e4439ec7a61b4a0c094bfd,2026-12-13T23:15:04+02:00,sympy/logic/boolalg.py,Not.to_nnf,False,1,1,0,True,True,
+sympy,held-out,3de2294ddce790c550e4439ec7a61b4a0c094bfd,2026-12-13T23:15:04+02:00,sympy/logic/boolalg.py,Xor.to_nnf,False,1,1,0,True,True,
+sympy,held-out,3de2294ddce790c550e4439ec7a61b4a0c094bfd,2026-12-13T23:15:04+02:00,sympy/logic/boolalg.py,to_dnf,False,1,1,0,True,False,the previous version passes the tests
+sympy,held-out,820dc9f89ed1ab033509ddb31cd62ab6551dc784,2026-12-15T14:00:07-06:00,sympy/core/numbers.py,Float.__mod__,False,2,2,0,True,True,
+sympy,held-out,01e99ccc508e09b1bac238c06e7c37d2217257c9,2026-12-14T02:08:24-06:00,sympy/integrals/intpoly.py,polytope_integrate,False,8,8,0,True,True,
+sympy,held-out,01e99ccc508e09b1bac238c06e7c37d2217257c9,2026-12-14T02:08:24-06:00,sympy/integrals/intpoly.py,main_integrate3d,False,8,8,0,True,False,the previous version passes the tests
+sympy,held-out,01e99ccc508e09b1bac238c06e7c37d2217257c9,2026-12-14T02:08:24-06:00,sympy/integrals/intpoly.py,main_integrate,False,8,8,0,True,False,the previous version passes the tests
+sympy,held-out,01e99ccc508e09b1bac238c06e7c37d2217257c9,2026-12-14T02:08:24-06:00,sympy/integrals/intpoly.py,polygon_integrate,False,8,8,0,True,False,the previous version passes the tests
+sympy,held-out,01e99ccc508e09b1bac238c06e7c37d2217257c9,2026-12-14T02:08:24-06:00,sympy/integrals/intpoly.py,_weighted_edges,True,8,8,0,True,,
+sympy,held-out,01e99ccc508e09b1bac238c06e7c37d2217257c9,2026-12-14T02:08:24-06:00,sympy/integrals/intpoly.py,_lineseg_integrate,True,8,8,0,True,,
+sympy,held-out,01e99ccc508e09b1bac238c06e7c37d2217257c9,2026-12-14T02:08:24-06:00,sympy/integrals/intpoly.py,distance_to_side,False,8,8,0,False,False,a stubbed body passes the tests
+sympy,held-out,01e99ccc508e09b1bac238c06e7c37d2217257c9,2026-12-14T02:08:24-06:00,sympy/integrals/intpoly.py,left_integral2D,False,8,8,0,True,True,
+sympy,held-out,01e99ccc508e09b1bac238c06e7c37d2217257c9,2026-12-14T02:08:24-06:00,sympy/integrals/intpoly.py,left_integral3D,False,8,8,0,True,False,the previous version passes the tests
+sympy,held-out,01e99ccc508e09b1bac238c06e7c37d2217257c9,2026-12-14T02:08:24-06:00,sympy/integrals/intpoly.py,hyperplane_parameters,False,8,8,0,True,True,
+sympy,held-out,42f95182225d928a808a2313fbbe4f4d6482887f,2026-12-15T19:40:34-06:00,sympy/integrals/integrals.py,Integral._eval_is_zero,False,1,1,0,True,True,
+django,development,10b25774fabaed05fd400968ba6a01b15318bdea,,django/db/models/sql/compiler.py,SQLCompiler.get_order_by,False,1,0,0,False,,the commit's own code passes none of its changed tests twice
+django,development,bafcd3390d48a4cb7fb135948ec10f4fd421a303,,django/template/base.py,Lexer._raw_end_tag_re,False,2,2,0,True,True,
+django,development,29d2c0ba4ec475d355f7a18a1a6ab47ddea4a7ca,,django/db/models/sql/query.py,Query.clone,False,1,1,0,True,True,
+django,development,8afdd2bda1063a737bca7e3ecfa41bbbaf03c161,,django/contrib/admin/views/main.py,ChangeList.apply_select_related,False,1,1,0,True,True,
+django,development,f0e7bd90884b5da0a7418f3c78d1fd309c905014,,django/forms/models.py,BaseModelFormSet.get_queryset,False,2,2,0,True,True,
+django,development,c896b3e536e55ca6cf55515b236ba11cfda072b0,,django/http/request.py,HttpRequest.accepted_types,False,1,1,0,True,True,
+django,development,3a9325587d6029406462be7b1c7a1cea32d35e0a,,django/db/backends/oracle/base.py,OracleParam.__init__,False,2,2,0,False,False,a stubbed body passes the tests
+django,development,84bc44fe170cc08106eda73f3a383a39c643d888,,django/db/models/expressions.py,NegatedExpression.as_sql,False,2,2,0,True,True,
+django,development,a3934abd4c0d43430efec34d6ae933794df2c2f5,,django/contrib/gis/db/models/fields.py,RasterField.__init__,True,3,0,0,False,,the tests did not run
+django,development,a3934abd4c0d43430efec34d6ae933794df2c2f5,,django/contrib/gis/db/models/fields.py,RasterField.deconstruct,True,3,0,0,False,,the tests did not run
+django,development,a3934abd4c0d43430efec34d6ae933794df2c2f5,,django/contrib/gis/db/models/fields.py,RasterField.contribute_to_class,False,3,0,0,False,,the tests did not run
+django,development,a3934abd4c0d43430efec34d6ae933794df2c2f5,,django/contrib/gis/db/models/fields.py,RasterField.init_raster,True,3,0,0,False,,the tests did not run
+django,development,454f44fc8f52d0b925a7661b9809061f257eeac9,,django/utils/text.py,TruncateCharsHTMLParser.process,False,1,1,0,True,True,
+django,development,bc2ceaddafbedbb047c860805e63d855dc855051,,django/http/request.py,HttpRequest.build_absolute_uri,False,3,3,0,True,True,
+django,development,3a88a554a0f45792e91e9338bbd01346af654b57,,django/contrib/admin/options.py,BaseModelAdmin.lookup_allowed,False,2,2,0,True,True,
+django,development,83f15ad66da658d121f4d3beefc5f30ffdfd328a,,django/contrib/admin/options.py,BaseModelAdmin.lookup_allowed,False,1,1,0,True,True,
+django,development,c2ccd78ec0a9fe6fe897815db941e09a845a6e91,,django/contrib/gis/gdal/prototypes/generation.py,size_t_output,True,1,0,0,False,,the tests did not run
+django,development,1eb6104c5805d55fca4cd6cf9c715521934d45fc,,django/db/models/lookups.py,FieldGetDbPrepValueIterableMixin.batch_process_rhs,False,4,4,0,True,True,
+django,development,1eb6104c5805d55fca4cd6cf9c715521934d45fc,,django/db/models/lookups.py,Range.get_rhs_op,False,4,4,0,True,True,
+django,development,2bf461858594c1f1248f8f67be8cee8eee9346cd,,django/views/generic/dates.py,DateMixin._make_single_date_lookup,False,2,2,0,True,True,
+django,development,2bf461858594c1f1248f8f67be8cee8eee9346cd,,django/views/generic/dates.py,_get_next_prev,False,2,2,0,True,True,
+django,held-out,5af01c5de62d33bbe407e02ece4c8f8f2b7b5dde,2026-11-24T01:17:19+02:00,django/dispatch/dispatcher.py,Signal.send,False,4,,,,,its code existed on or before the release day
+django,held-out,5af01c5de62d33bbe407e02ece4c8f8f2b7b5dde,2026-11-24T01:17:19+02:00,django/dispatch/dispatcher.py,Signal.asend,False,4,,,,,its code existed on or before the release day
+django,held-out,5af01c5de62d33bbe407e02ece4c8f8f2b7b5dde,2026-11-24T01:17:19+02:00,django/dispatch/dispatcher.py,Signal.send_robust,False,4,,,,,its code existed on or before the release day
+django,held-out,5af01c5de62d33bbe407e02ece4c8f8f2b7b5dde,2026-11-24T01:17:19+02:00,django/dispatch/dispatcher.py,Signal.asend_robust,False,4,,,,,its code existed on or before the release day
+django,held-out,2f9b2a6bb04f93e9226d9ebed80da19745049551,2026-11-21T01:56:30-08:00,django/db/models/sql/query.py,Query.set_values,False,3,,,,,its code existed on or before the release day
+django,held-out,16a253bfbad6e5f0029264847e8c291707f0d52a,2026-08-28T14:19:09+02:00,django/db/migrations/serializer.py,TypeSerializer.serialize,False,1,,,,,its code existed on or before the release day
+django,held-out,81cf005f834a2c3fecadd11797749894838f2570,2026-11-05T06:12:14+08:00,django/contrib/admin/utils.py,get_deleted_objects,False,1,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/query.py,ValuesIterable.__iter__,False,16,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/query.py,NamedValuesListIterable.__iter__,False,16,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/query.py,QuerySet.in_bulk,False,16,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/query.py,QuerySet.ordered,False,16,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/sql/compiler.py,SQLCompiler.get_select,False,16,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/sql/compiler.py,SQLCompiler._order_by_pairs,False,16,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/sql/compiler.py,SQLUpdateCompiler.pre_sql_setup,False,16,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/sql/query.py,RawQuery.__init__,False,16,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/sql/query.py,Query.__init__,False,16,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/sql/query.py,Query.clone,False,16,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/sql/query.py,Query.get_aggregation,False,16,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/sql/query.py,Query.combine,False,16,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/sql/query.py,Query.clear_select_clause,False,16,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/sql/query.py,Query.clear_select_fields,False,16,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/sql/query.py,Query.add_fields,False,16,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/sql/query.py,Query.add_ordering,False,16,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/sql/query.py,Query.orderby_issubset_groupby,False,16,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/sql/query.py,Query.clear_ordering,False,16,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/sql/query.py,Query.add_extra,False,16,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/sql/query.py,Query._partition_extra_annotation_select,True,16,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/sql/query.py,Query.extra,True,16,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/sql/query.py,Query.extra_select,False,16,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/sql/query.py,Query.extra_select_mask,True,16,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/sql/query.py,Query.extra_order_by,True,16,,,,,its code existed on or before the release day
+django,held-out,775ec034c9592ac994cea2b80abdc8575cf2244f,2023-03-24T00:19:40-04:00,django/db/models/sql/query.py,Query.set_values,False,16,,,,,its code existed on or before the release day
+django,held-out,0d27781fae8fc6b2c2abdd859191559b184f6e68,2026-12-08T17:36:58-05:00,django/db/models/sql/query.py,Query.add_annotation,False,3,3,0,True,True,
+django,held-out,0d27781fae8fc6b2c2abdd859191559b184f6e68,2026-12-08T17:36:58-05:00,django/db/models/sql/query.py,Query.add_extra,False,3,3,0,True,True,
+django,held-out,f10b8bdb493e9dddea3cd3ac52ddf6a32cf35a1b,2026-12-07T13:23:53-03:00,django/db/models/sql/query.py,Query.names_to_path,False,2,2,0,True,True,
+django,held-out,06ab068c2e7f8d30f77f34f0d1359158a1920935,2026-12-09T12:04:35-05:00,django/http/request.py,HttpRequest._load_post_and_files,False,1,1,0,True,True,
+django,held-out,b8c210089282f3656b4b833cdefa77be4ec45e5b,2026-04-30T18:14:04+09:00,django/core/management/commands/loaddata.py,Command.find_fixture_files_in_dir,False,5,,,,,its code existed on or before the release day
+django,held-out,b8c210089282f3656b4b833cdefa77be4ec45e5b,2026-04-30T18:14:04+09:00,django/core/management/commands/loaddata.py,Command.find_fixtures,False,5,,,,,its code existed on or before the release day
+django,held-out,53155300b4967a7adff142b73b32add8ade44563,2026-11-27T21:57:51+05:30,django/db/backends/sqlite3/base.py,DatabaseWrapper.get_new_connection,False,1,,,,,its code existed on or before the release day
+django,held-out,1d2ebc1a6649140abc35c23ed390010f7fe76779,2026-12-10T16:32:34+02:00,django/conf/__init__.py,Settings.__init__,False,3,3,0,True,True,
+django,held-out,de37857e23ad9852f0df343ffb38a69683fd0691,2026-09-26T14:35:47+02:00,django/db/models/lookups.py,In.get_prep_lookup,False,3,,,,,its code existed on or before the release day
+django,held-out,de37857e23ad9852f0df343ffb38a69683fd0691,2026-09-26T14:35:47+02:00,django/db/models/lookups.py,In.process_rhs,False,3,,,,,its code existed on or before the release day
+django,held-out,de37857e23ad9852f0df343ffb38a69683fd0691,2026-09-26T14:35:47+02:00,django/db/models/sql/query.py,Query.build_filter,False,3,,,,,its code existed on or before the release day
+django,held-out,ef0196228539ed15c84f3d84c0ce902839c83d33,2026-11-06T16:03:16Z,django/contrib/humanize/templatetags/humanize.py,NaturalTimeFormatter.string_for,False,1,,,,,its code existed on or before the release day
+django,held-out,6fa1a5a554c0d6e0c643604d2125376d181eea7c,2026-12-06T18:29:42+05:30,django/utils/timesince.py,timesince,False,1,1,0,True,True,
+django,held-out,f608b2407eb85b6874ba1b80c7fd4967bfef8164,2026-12-07T13:23:55-03:00,django/db/backends/base/schema.py,BaseDatabaseSchemaEditor._delete_composed_index,False,4,4,0,True,True,
