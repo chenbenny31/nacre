@@ -1,0 +1,582 @@
+[
+ {
+  "model": "Qwen2.5-Coder-3B-Instruct",
+  "variant": "base",
+  "context": "plain",
+  "seconds": 22.63402632198995,
+  "peak_mib": 6516.919921875,
+  "answers": [
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nKEEP_MARGIN = 0.03\n\ndef keeps(distilled_rate: float, base_rate: float) -> bool:\n    # Calculate the difference between the distilled and base rates\n    rate_difference = distilled_rate - base_rate\n    \n    # Check if the rate difference is within the keep margin\n    return abs(rate_difference) <= KEEP_MARGIN\n```\n\nThis function checks if the difference between the distilled rate and the base rate is within the specified keep margin. If it is, the function returns `True`, indicating that the distilled model should be kept; otherwise, it returns `False`.",
+     "tokens": 144,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Constants\nKEEP_MARGIN = 0.03\n\ndef keeps(distilled_rate: float, base_rate: float) -> bool:\n    return abs(distilled_rate - base_rate) <= KEEP_MARGIN\n\n# Test the function with the provided example\nassert keeps(0.6, 0.61) is True\n```\nThis function checks if the difference between the distilled model's pass rate and the base model's pass rate is less than or equal to the specified margin. If it is, the function returns `True`; otherwise, it returns `False`.",
+     "tokens": 137,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nfrom pathlib import Path\nimport json\n\nKEEP_MARGIN = 0.03\n\ndef keeps(distilled_rate: float, base_rate: float) -> bool:\n    # Calculate the difference between the distilled rate and the base rate\n    difference = abs(distilled_rate - base_rate)\n    \n    # Check if the difference is within the KEEP_MARGIN\n    if difference <= KEEP_MARGIN:\n        return True\n    else:\n        return False\n\n# Example usage\nassert keeps(0.6, 0.61) is True\n```",
+     "tokens": 125,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nBASE_TEMPERATURE = 1.0\nDISTILLED_TEMPERATURE = 2.0\n\ndef choose_temperature(base: dict[float, float], distilled: dict[float, float]) -> float:\n    # Calculate the mean score for each temperature\n    base_mean = np.mean(list(base.values()))\n    distilled_mean = np.mean(list(distilled.values()))\n    \n    # Compare the means and choose the higher one\n    if base_mean > distilled_mean:\n        return BASE_TEMPERATURE\n    elif distilled_mean > base_mean:\n        return DISTILLED_TEMPERATURE\n    else:\n        # In case of a tie, choose the smaller temperature\n        return min(BASE_TEMPERATURE, DISTILLED_TEMPERATURE)\n```\nThis function calculates the mean score for both the base and distilled temperatures, compares them, and returns the temperature with the higher mean. If the means are equal, it returns the smaller temperature.",
+     "tokens": 204,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nPROJECT_NAME = \"temperature_selection\"\n\ndef choose_temperature(base: dict[float, float], distilled: dict[float, float]) -> float:\n    # Calculate the mean score for each temperature in the base map\n    base_means = {temp: np.mean(scores) for temp, scores in base.items()}\n    \n    # Calculate the mean score for each temperature in the distilled map\n    distilled_means = {temp: np.mean(scores) for temp, scores in distilled.items()}\n    \n    # Find the temperature with the highest mean score\n    highest_mean = max(base_means.values())\n    \n    # Filter temperatures that have the highest mean score\n    highest_mean_temps = [temp for temp, mean in base_means.items() if mean == highest_mean]\n    \n    # If there's a tie, choose the temperature with the smaller value\n    if len(highest_mean_temps) > 1:\n        return min(highest_mean_temps)\n    \n    # Otherwise, return the first (and only) temperature with the highest mean\n    return highest_mean_temps[0]\n```\nThis function calculates the mean score for each temperature in both input maps, identifies the temperature with the highest mean score, and returns it. In case of a tie, it selects the temperature with the smaller value.",
+     "tokens": 285,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Define project constants if needed\n# For example:\n# PROJECT_CONSTANTS = {\n#     \"CONSTANT_KEY\": \"CONSTANT_VALUE\"\n# }\n\ndef choose_temperature(base: dict[float, float], distilled: dict[float, float]) -> float:\n    # Calculate the mean of scores for each temperature in the base mapping\n    base_means = {temp: np.mean(scores) for temp, scores in base.items()}\n    \n    # Calculate the mean of scores for each temperature in the distilled mapping\n    distilled_means = {temp: np.mean(scores) for temp, scores in distilled.items()}\n    \n    # Find the temperatures with the highest mean score\n    max_mean_base = max(base_means.values())\n    max_mean_distilled = max(distilled_means.values())\n    \n    # Check if both mappings have temperatures with the same maximum mean\n    if max_mean_base == max_mean_distilled:\n        # If they do, return the smaller temperature\n        return min(max_mean_base, max_mean_distilled)\n    else:\n        # Otherwise, return the temperature with the higher mean\n        return max(max_mean_base, max_mean_distilled)\n\n# Example usage\nassert choose_temperature({1: 0, 2: 1}, {1: 1, 2: 0}) == 1\n```\n\nIn this solution, we first calculate the mean of scores for each temperature in both the `base` and `distilled` mappings. We then compare the maximum means from both mappings to determine which temperature to choose. If the maximum means are equal, we return the smaller temperature; otherwise, we return the larger one.",
+     "tokens": 352,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nSUPPORTED_ABOVE_ZERO = True\n\ndef verdict(low: float, high: float, supported_above_zero: bool) -> str:\n    if low > 0 and high > 0:\n        return 'supported' if supported_above_zero else 'refuted'\n    elif low < 0 and high < 0:\n        return 'supported' if not supported_above_zero else 'refuted'\n    else:\n        return 'cannot tell'\n\n# Example usage\nassert verdict(-1, 1, False) == 'cannot tell'\n```",
+     "tokens": 134,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nfrom pathlib import Path\nimport json\n\n# Project constants\nsupported_above_zero = True\n\ndef verdict(low: float, high: float, supported_above_zero: bool) -> str:\n    if low > 0 and high > 0:\n        return 'supported' if supported_above_zero else 'refuted'\n    elif low < 0 and high < 0:\n        return 'supported' if not supported_above_zero else 'refuted'\n    else:\n        return 'cannot tell'\n\n# Example usage\nassert verdict(-1, 1, False) == 'cannot tell'\n```\n\nThis function checks the signs of the `low` and `high` values to determine if they are both positive, both negative, or if they span across zero. It then uses the `supported_above_zero` flag to decide whether to return 'supported' or 'refuted' based on these conditions. If neither condition is met, it returns 'cannot tell'.",
+     "tokens": 208,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nPROJECT_CONSTANT_1 = 10\nPROJECT_CONSTANT_2 = \"example\"\n\ndef verdict(low: float, high: float, supported_above_zero: bool) -> str:\n    if low > 0 and high > 0:\n        return 'supported' if supported_above_zero else 'refuted'\n    elif low < 0 and high < 0:\n        return 'supported' if not supported_above_zero else 'refuted'\n    else:\n        return 'cannot tell'\n\n# Example usage\nassert verdict(-1, 1, False) == 'cannot tell'\n```",
+     "tokens": 143,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\nEQUIVALENCE_MARGIN = 0.03\n\ndef equivalence(low: float, high: float) -> str:\n    if low > high:\n        return 'the first is higher'\n    elif low < high:\n        return 'the first is lower'\n    elif abs(low - high) <= EQUIVALENCE_MARGIN:\n        return 'no difference'\n    else:\n        return 'cannot tell'\n```",
+     "tokens": 105,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\nEQUIVALENCE_MARGIN = 0.03\n\ndef equivalence(low: float, high: float) -> str:\n    if low < 0 and high > 0:\n        return 'the first is higher'\n    elif low > 0 and high < 0:\n        return 'the first is lower'\n    elif abs(low) <= EQUIVALENCE_MARGIN and abs(high) <= EQUIVALENCE_MARGIN:\n        return 'no difference'\n    else:\n        return 'cannot tell'\n```",
+     "tokens": 125,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Define project constants\nEQUIVALENCE_MARGIN = 0.03\n\ndef equivalence(low: float, high: float) -> str:\n    if low > high:\n        return 'the first is higher'\n    elif low < high:\n        return 'the first is lower'\n    elif abs(low - high) <= EQUIVALENCE_MARGIN:\n        return 'no difference'\n    else:\n        return 'cannot tell'\n\n# Test the function with the provided test case\nassert equivalence(-0.01, 0.01) == 'no difference'\n```\n\nThis code defines a function `equivalence` that takes two floating-point numbers, `low` and `high`, and returns a string indicating whether the first number is higher, lower, or if they are within a specified equivalence margin of each other. The equivalence margin is defined as `EQUIVALENCE_MARGIN`, which is set to 0.03. The function checks these conditions and returns the appropriate result based on the input values.",
+     "tokens": 230,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nONE_TIME_COST = 10\nTRAINED_RATE = 0.5\nTRAINED_COST = 1\nOTHER_RATE = 0.5\nOTHER_COST = 3\n\ndef break_even(one_time: float, trained_rate, trained_cost: float, other_rate, other_cost: float):\n    # Calculate the number of queries needed to break even\n    if trained_rate == 0:\n        return math.inf  # No trained rate means no benefit from trained solutions\n    if other_rate == 0:\n        return math.inf  # No other rate means no benefit from other solutions\n    \n    # Calculate the cost per query for trained and other solutions\n    trained_query_cost = trained_cost / trained_rate\n    other_query_cost = other_cost / other_rate\n    \n    # Calculate the break-even point\n    break_even_point = one_time / (trained_query_cost - other_query_cost)\n    \n    return break_even_point\n```",
+     "tokens": 215,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project Constants (Assuming these are defined somewhere in your codebase)\nTRAINING_COST = 100  # Example training cost\nONE_TIME_COST = 10  # Example one-time cost\nSOLVE_COST = 2  # Example solve cost\n\ndef break_even(one_time: float, trained_rate: float, trained_cost: float, other_rate: float, other_cost: float) -> float:\n    \"\"\"\n    Calculate the number of queries required to recover a one-time training cost\n    when the cost per query is equal for both trained and other methods.\n\n    :param one_time: The one-time training cost.\n    :param trained_rate: The success rate of the trained method.\n    :param trained_cost: The cost per query for the trained method.\n    :param other_rate: The success rate of the other method.\n    :param other_cost: The cost per query for the other method.\n    :return: The number of queries required to recover the one-time cost.\n    \"\"\"\n    if trained_rate == 1 and other_rate == 1:\n        return float('inf')  # No saving possible if both methods are perfect\n\n    # Calculate the probability of success for each method\n    success_prob_trained = trained_rate\n    success_prob_other = other_rate\n\n    # Calculate the expected cost per query for each method\n    expected_cost_trained = trained_cost\n    expected_cost_other = other_cost\n\n    # Calculate the break-even point\n    break_even_queries = (one_time - trained_cost * success_prob_trained) / (expected_cost_other - expected_cost_trained)\n\n    # If the break-even point is not a valid number, return infinity\n    if not math.isfinite(break_even_queries):\n        return float('inf')\n\n   ",
+     "tokens": 384,
+     "at_limit": true
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nTRAINING_COST_PER_QUERY = 1\nOTHER_COST_PER_QUERY = 3\n\ndef break_even(one_time: float, trained_rate, trained_cost: float, other_rate, other_cost: float):\n    # Calculate the number of queries needed to achieve the same cost\n    if trained_rate > other_rate:\n        # If the trained rate is higher, calculate queries needed for the other rate\n        queries_for_other_rate = (trained_cost - other_cost) / OTHER_COST_PER_QUERY\n        return queries_for_other_rate\n    elif other_rate > trained_rate:\n        # If the other rate is higher, calculate queries needed for the trained rate\n        queries_for_trained_rate = (other_cost - trained_cost) / TRAINING_COST_PER_QUERY\n        return queries_for_trained_rate\n    else:\n        # If both rates are equal, return infinity as no saving can be achieved\n        return math.inf\n\n# Test the function with the provided test case\nassert float(break_even(10, 0.5, 1, 0.5, 3)) == 5\n```",
+     "tokens": 250,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nPROJECT_CONSTANT_1 = 10\nPROJECT_CONSTANT_2 = 20\n\ndef interval(resampled: np.ndarray) -> tuple[float, float]:\n    if len(resampled) > 0:\n        # Calculate the 95th percentile using numpy.percentile\n        lower_bound = np.percentile(resampled, 2.5)\n        upper_bound = np.percentile(resampled, 97.5)\n    else:\n        # If the array is empty, return NaN for both bounds\n        lower_bound = float('nan')\n        upper_bound = float('nan')\n    \n    return lower_bound, upper_bound\n\n# Example usage\nassert interval(np.zeros(15)) == (0., 0.)\n```",
+     "tokens": 174,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nPROJECT_CONSTANTS = {\n    \"bootstrap_samples\": 1000,\n    \"percentile\": 95\n}\n\ndef interval(resampled: np.ndarray) -> tuple[float, float]:\n    if len(resampled) > 1:\n        # Calculate the percentile using numpy\n        lower_percentile = np.percentile(resampled, 5)\n        upper_percentile = np.percentile(resampled, 95)\n    else:\n        # For small samples, use floor and ceiling ranks\n        rank = math.floor(len(resampled) - 0.5)\n        lower_percentile = -np.inf if rank < 0 else resampled[rank]\n        upper_percentile = np.inf if rank >= len(resampled) else resampled[rank]\n    \n    return lower_percentile, upper_percentile\n\n# Example usage\nassert interval(np.zeros(15)) == (0., 0.)\n```",
+     "tokens": 212,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project Constants\n# Define any project-specific constants here\n\ndef interval(resampled: np.ndarray) -> tuple[float, float]:\n    # Check if the resampled array is empty\n    if len(resampled) == 0:\n        return (float('nan'), float('nan'))\n    \n    # Check if the resampled array is finite\n    if np.isfinite(resampled).all():\n        # Calculate the 95% percentile using numpy.percentile\n        lower_percentile = np.percentile(resampled, 2.5)\n        upper_percentile = np.percentile(resampled, 97.5)\n    else:\n        # If there are any non-finite values, calculate the interval based on ranks\n        rank = np.argsort(resampled)\n        n = len(resampled)\n        \n        # Replace non-finite values with negative infinity for lower and positive infinity for upper\n        lower_rank = np.where(np.isnan(resampled), -n, rank)\n        upper_rank = np.where(np.isnan(resampled), n, rank)\n        \n        # Calculate the 95% percentile using the ranks\n        lower_percentile = resampled[lower_rank].min()\n        upper_percentile = resampled[upper_rank].max()\n    \n    return (lower_percentile, upper_percentile)\n\n# Example test case\nassert interval(np.zeros(15)) == (0., 0.)\n```",
+     "tokens": 307,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\neval_test = {\n    \"IN_PROGRESS\": \"in_progress\"\n}\n\ndef scoring_in_progress(registry_path: pathlib.Path) -> bool:\n    # Check if the registry file exists\n    if not registry_path.exists():\n        return False\n    \n    # Read the JSON object from the registry file\n    with registry_path.open('r') as file:\n        job_records = json.load(file)\n    \n    # Check if any job record has a state equal to eval_test.IN_PROGRESS\n    for record in job_records:\n        if record.get(\"state\") == eval_test[\"IN_PROGRESS\"]:\n            return True\n    \n    return False\n```\n\nThis function first checks if the specified `registry_path` exists. If it does not, it returns `False`. If the file exists, it reads the JSON data from the file and iterates through each job record to check if the state is `eval_test.IN_PROGRESS`. If any such record is found, it returns `True`; otherwise, it returns `False` after checking all records.",
+     "tokens": 231,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nfrom typing import *\nfrom collections import *\nfrom math import *\nfrom numpy import *\nfrom random import *\nfrom pathlib import *\nimport json\n\n# Define project constants\neval_test = {\n    \"IN_PROGRESS\": \"in_progress\"\n}\n\ndef scoring_in_progress(registry_path: Path) -> bool:\n    # Check if the registry file exists\n    if not registry_path.exists():\n        return False\n    \n    # Read the JSON object from the registry file\n    with open(registry_path, 'r') as file:\n        job_records = json.load(file)\n    \n    # Iterate through the job records to check for IN_PROGRESS state\n    for record in job_records:\n        if record.get(\"state\") == eval_test[\"IN_PROGRESS\"]:\n            return True\n    \n    # If no IN_PROGRESS state is found, return False\n    return False\n```\n\nThis function first checks if the specified registry file exists. If it does not exist, it returns `False`. If the file exists, it reads the JSON object from the file. It then iterates through each job record in the JSON object to check if the state is \"in_progress\". If any job record has a state of \"in_progress\", the function returns `True`. If no job records have a state of \"in_progress\" after checking all records, the function returns `False`.",
+     "tokens": 273,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Assuming IN_PROGRESS is a predefined constant from project constants\nIN_PROGRESS = \"in_progress\"  # This should be defined in your project constants\n\ndef scoring_in_progress(registry_path: pathlib.Path) -> bool:\n    if not registry_path.exists():\n        return False\n    \n    with registry_path.open('r') as file:\n        try:\n            job_records = json.load(file)\n            for record in job_records.values():\n                if record.get(\"state\") == IN_PROGRESS:\n                    return True\n            return False\n        except json.JSONDecodeError:\n            print(\"Error decoding JSON in the registry file.\")\n            return False\n```",
+     "tokens": 148,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Assuming LcbProblem is a class defined elsewhere\nclass LcbProblem:\n    def __init__(self, id, name):\n        self.id = id\n        self.name = name\n\ndef subset(problems: list[LcbProblem], size: int, seed: int) -> list[tuple[int, LcbProblem]]:\n    if not problems or size <= 0:\n        return []\n\n    # Create a list of tuples with original indices and problem objects\n    indexed_problems = [(i, p) for i, p in enumerate(problems)]\n\n    # Sort the list by problem ID\n    indexed_problems.sort(key=lambda x: x[1].id)\n\n    # Use random.Random(seed) to sample unique problem_id strings\n    random.seed(seed)\n    sampled_indices = random.sample(range(len(indexed_problems)), min(size, len(indexed_problems)))\n\n    # Return the (original index, problem object) pairs in input order\n    return [indexed_problems[i] for i in sampled_indices]\n```\n\nThis function first checks if the input list of problems is empty or if the requested size is less than or equal to zero. If so, it returns an empty list. Otherwise, it creates a list of tuples containing the original indices and problem objects. It then sorts this list by the problem ID. Using `random.sample`, it selects a random subset of indices up to the specified size. Finally, it returns a list of tuples containing the original indices and problem objects corresponding to the sampled indices.",
+     "tokens": 330,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nPROJECT_PATH = pathlib.Path(__file__).resolve().parent.parent\nPROBLEMS_FILE = PROJECT_PATH / \"problems.json\"\n\ndef subset(problems: list[lcb.LcbProblem], size: int, seed: int) -> list[tuple[int, lcb.LcbProblem]]:\n    if not problems:\n        return []\n    \n    # Load problem IDs from the JSON file\n    with open(PROBLEMS_FILE, 'r') as file:\n        problem_ids = json.load(file)\n    \n    # Sort the problem IDs\n    sorted_problem_ids = sorted(problem_ids)\n    \n    # Use random.Random(seed) to sample up to size unique problem_id strings\n    random_generator = random.Random(seed)\n    selected_indices = random_generator.sample(range(len(sorted_problem_ids)), size)\n    \n    # Return (original index, problem object) pairs in input order\n    result = [(index, problems[index]) for index in selected_indices]\n    return result\n```\n\nThis function reads problem IDs from a JSON file, sorts them, and then uses a random seed to select a specified number of unique problem IDs. It returns a list of tuples containing the original indices and corresponding problem objects from the input list.",
+     "tokens": 266,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Define project constants\nPROJECT_CONSTANTS = {\n    \"PROBLEM_IDS\": [\n        \"problem1\",\n        \"problem2\",\n        \"problem3\",\n        \"problem4\",\n        \"problem5\",\n        \"problem6\",\n        \"problem7\",\n        \"problem8\",\n        \"problem9\",\n        \"problem10\",\n        \"problem11\",\n        \"problem12\",\n        \"problem13\",\n        \"problem14\",\n        \"problem15\",\n        \"problem16\",\n        \"problem17\",\n        \"problem18\",\n        \"problem19\",\n        \"problem20\",\n        \"problem21\",\n        \"problem22\",\n        \"problem23\",\n        \"problem24\",\n        \"problem25\",\n        \"problem26\",\n        \"problem27\",\n        \"problem28\",\n        \"problem29\",\n        \"problem30\",\n        \"problem31\",\n        \"problem32\",\n        \"problem33\",\n        \"problem34\",\n        \"problem35\",\n        \"problem36\",\n        \"problem37\",\n        \"problem38\",\n        \"problem39\",\n        \"problem40\",\n        \"problem41\",\n        \"problem42\",\n        \"problem43\",\n        \"problem44\",\n        \"problem45\",\n        \"problem46\",\n        \"problem47\",\n        \"problem48\",\n        \"problem49\",\n        \"problem50\",\n        \"problem51\",\n        \"problem52\",\n        \"problem53\",\n        \"problem54\",\n        \"problem55\",\n        \"problem56\",\n        \"problem57\",\n        \"problem58\",\n        \"problem59\",\n        \"",
+     "tokens": 384,
+     "at_limit": true
+    }
+   ]
+  ]
+ },
+ {
+  "model": "Qwen2.5-Coder-3B-Instruct",
+  "variant": "base",
+  "context": "rag",
+  "seconds": 20.21666195098078,
+  "peak_mib": 6721.7724609375,
+  "answers": [
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nKEEP_MARGIN = 0.03\n\ndef select(public_results: list[list[TestResult] | None]) -> Selection:\n    \"\"\"public_results[i] is candidate i's result on every public test, None if it holds no code.\n\n    Nothing else comes in: the hidden tests cannot influence the choice.\n    \"\"\"\n    if all(results is None for results in public_results):\n        return Selection(selected_index=0, branch=\"none\")\n    passed_counts = [\n        -1 if results is None else sum(result.passed for result in results)\n        for results in public_results\n    ]\n    for index, results in enumerate(public_results):\n        if results is not None and passed_counts[index] == len(results):\n            return Selection(selected_index=index, branch=\"all_pass\")\n    # index() returns the lowest index among the candidates that passed the most.\n    return Selection(selected_index=passed_counts.index(max(passed_counts)), branch=\"most_pass\")\n\ndef keeps(distilled_rate: float, base_rate: float) -> bool:\n    \"\"\"Returns True if the distilled model's pass rate is within the KEEP_MARGIN of the base rate.\"\"\"\n    return abs(distilled_rate - base_rate) <= KEEP_MARGIN\n```",
+     "tokens": 268,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nfrom typing import *\nfrom collections import *\n\nclass TestResult:\n    def __init__(self, passed: bool):\n        self.passed = passed\n\nclass Selection:\n    def __init__(self, selected_index: int, branch: str):\n        self.selected_index = selected_index\n        self.branch = branch\n\ndef select(public_results: list[list[TestResult] | None]) -> Selection:\n    \"\"\"public_results[i] is candidate i's result on every public test, None if it holds no code.\n\n    Nothing else comes in: the hidden tests cannot influence the choice.\n    \"\"\"\n    if all(results is None for results in public_results):\n        return Selection(selected_index=0, branch=\"none\")\n    passed_counts = [\n        -1 if results is None else sum(result.passed for result in results)\n        for results in public_results\n    ]\n    for index, results in enumerate(public_results):\n        if results is not None and passed_counts[index] == len(results):\n            return Selection(selected_index=index, branch=\"all_pass\")\n    # index() returns the lowest index among the candidates that passed the most.\n    return Selection(selected_index=passed_counts.index(max(passed_counts)), branch=\"most_pass\")\n\ndef keeps(distilled_rate: float, base_rate: float) -> bool:\n    \"\"\"Return True if the distilled model's pass rate trails the base by at most KEEP_MARGIN (0.03 inclusive).\"\"\"\n    KEEP_MARGIN = 0.03\n    return abs(distilled_rate - base_rate) <= KEEP_MARGIN\n```",
+     "tokens": 317,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nfrom typing import List, Optional\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nKEEP_MARGIN = 0.03\n\nclass TestResult:\n    def __init__(self, passed: bool):\n        self.passed = passed\n\nclass Selection:\n    def __init__(self, selected_index: int, branch: str):\n        self.selected_index = selected_index\n        self.branch = branch\n\ndef select(public_results: List[List[Optional[TestResult]]]) -> Selection:\n    \"\"\"public_results[i] is candidate i's result on every public test, None if it holds no code.\n\n    Nothing else comes in: the hidden tests cannot influence the choice.\n    \"\"\"\n    if all(results is None for results in public_results):\n        return Selection(selected_index=0, branch=\"none\")\n    passed_counts = [\n        -1 if results is None else sum(result.passed for result in results)\n        for results in public_results\n    ]\n    for index, results in enumerate(public_results):\n        if results is not None and passed_counts[index] == len(results):\n            return Selection(selected_index=index, branch=\"all_pass\")\n    # index() returns the lowest index among the candidates that passed the most.\n    return Selection(selected_index=passed_counts.index(max(passed_counts)), branch=\"most_pass\")\n\ndef keeps(distilled_rate: float, base_rate: float) -> bool:\n    \"\"\"Check if the distilled model's pass rate is within the acceptable margin of the base rate.\"\"\"\n    return abs(distilled_rate - base_rate) <= KEEP_MARGIN\n```",
+     "tokens": 329,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nBASE_TEMPERATURE = 1.0\nDISTILLED_TEMPERATURE = 2.0\n\ndef metric_values(metrics_text: str) -> dict[tuple[str, str | None], float]:\n    \"\"\"Values keyed by (name, histogram bound), summed over every other label.\"\"\"\n    values = {}\n    for line in metrics_text.splitlines():\n        matched = _SAMPLE_LINE.match(line)\n        if matched is None or line.startswith(\"#\"):\n            continue\n        name, labels, value = matched.groups()\n        bound = dict(_LABEL.findall(labels or \"\")).get(\"le\")\n        values[(name, bound)] = values.get((name, bound), 0.0) + float(value)\n    return values\n\ndef choose_temperature(base: dict[float, float], distilled: dict[float, float]) -> float:\n    # Calculate the mean of each temperature's scores\n    base_mean = np.mean(list(base.values()))\n    distilled_mean = np.mean(list(distilled.values()))\n    \n    # Compare the means to determine which temperature to choose\n    if base_mean > distilled_mean:\n        return BASE_TEMPERATURE\n    elif distilled_mean > base_mean:\n        return DISTILLED_TEMPERATURE\n    else:\n        # In case of a tie, choose the smaller temperature\n        return min(BASE_TEMPERATURE, DISTILLED_TEMPERATURE)\n\n# Example usage\nassert choose_temperature({1: 0, 2: 1}, {1: 1, 2: 0}) == 1\n```",
+     "tokens": 327,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nPROJECT_NAME = \"temperature_selection\"\n\ndef choose_temperature(base: dict[float, float], distilled: dict[float, float]) -> float:\n    # Calculate the mean score for each temperature in the base and distilled mappings\n    base_means = {temp: np.mean(scores) for temp, scores in base.items()}\n    distilled_means = {temp: np.mean(scores) for temp, scores in distilled.items()}\n    \n    # Find the temperature with the highest mean score\n    max_mean_temp = max(base_means.keys(), key=lambda temp: (base_means[temp], temp))\n    \n    return max_mean_temp\n```\n\nThis function calculates the mean score for each temperature in both the `base` and `distilled` mappings. It then returns the temperature with the highest mean score, breaking ties by selecting the temperature with the smaller value.",
+     "tokens": 192,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nfrom typing import *\nfrom collections import *\n\ndef choose_temperature(base: dict[float, float], distilled: dict[float, float]) -> float:\n    # Calculate the mean temperature for each set\n    base_mean_temp = sum(temp * score for temp, score in base.items()) / sum(base.values())\n    distilled_mean_temp = sum(temp * score for temp, score in distilled.items()) / sum(distilled.values())\n    \n    # Determine which temperature has the higher mean\n    if base_mean_temp > distilled_mean_temp:\n        return min(base.keys())\n    elif distilled_mean_temp > base_mean_temp:\n        return min(distilled.keys())\n    else:\n        # In case of a tie, choose the smaller temperature\n        return min(base.keys(), distilled.keys())\n\n# Example usage\nassert choose_temperature({1:0, 2:1}, {1:1, 2:0}) == 1\n```",
+     "tokens": 188,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nPROJECT_CONSTANTS = {\n    \"CONSTANT1\": 42,\n    \"CONSTANT2\": \"example\",\n    # Add more constants as needed\n}\n\ndef select(public_results: list[list[TestResult] | None]) -> Selection:\n    \"\"\"public_results[i] is candidate i's result on every public test, None if it holds no code.\n\n    Nothing else comes in: the hidden tests cannot influence the choice.\n    \"\"\"\n    if all(results is None for results in public_results):\n        return Selection(selected_index=0, branch=\"none\")\n    passed_counts = [\n        -1 if results is None else sum(result.passed for result in results)\n        for results in public_results\n    ]\n    for index, results in enumerate(public_results):\n        if results is not None and passed_counts[index] == len(results):\n            return Selection(selected_index=index, branch=\"all_pass\")\n    # index() returns the lowest index among the candidates that passed the most.\n    return Selection(selected_index=passed_counts.index(max(passed_counts)), branch=\"most_pass\")\n\ndef verdict(low: float, high: float, supported_above_zero: bool) -> str:\n    \"\"\"Return 'supported' if supported_above_zero is True and the interval is strictly above zero,\n    'refuted' if supported_above_zero is True and the interval is strictly negative,\n    'cannot tell' otherwise.\"\"\"\n    if low > 0 and high > 0:\n        return 'supported' if supported_above_zero else 'refuted'\n    elif low < 0 and high < 0:\n        return 'supported' if supported_above_zero else 'refuted'\n    else:\n        return 'cannot tell'\n\n# Example usage\nassert verdict(-1, 1, False) == 'cannot tell'\n```",
+     "tokens": 384,
+     "at_limit": true
+    },
+    {
+     "text": "```python\nfrom typing import *\nfrom collections import *\n\nclass Selection:\n    def __init__(self, selected_index: int, branch: str):\n        self.selected_index = selected_index\n        self.branch = branch\n\ndef select(public_results: list[list[TestResult] | None]) -> Selection:\n    \"\"\"public_results[i] is candidate i's result on every public test, None if it holds no code.\n\n    Nothing else comes in: the hidden tests cannot influence the choice.\n    \"\"\"\n    if all(results is None for results in public_results):\n        return Selection(selected_index=0, branch=\"none\")\n    passed_counts = [\n        -1 if results is None else sum(result.passed for result in results)\n        for results in public_results\n    ]\n    for index, results in enumerate(public_results):\n        if results is not None and passed_counts[index] == len(results):\n            return Selection(selected_index=index, branch=\"all_pass\")\n    # index() returns the lowest index among the candidates that passed the most.\n    return Selection(selected_index=passed_counts.index(max(passed_counts)), branch=\"most_pass\")\n\ndef verdict(low: float, high: float, supported_above_zero: bool) -> str:\n    \"\"\"Return 'supported' if the interval [low, high) is supported above zero,\n    'refuted' if it is refuted, and 'cannot tell' otherwise.\"\"\"\n    if low > 0:\n        return 'supported' if supported_above_zero else 'refuted'\n    elif low < 0:\n        return 'refuted' if supported_above_zero else 'supported'\n    else:\n        return 'cannot tell'\n```",
+     "tokens": 335,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nPROJECT_CONSTANT_1 = 42\nPROJECT_CONSTANT_2 = \"hello\"\n\ndef select(public_results: list[list[TestResult] | None]) -> Selection:\n    \"\"\"public_results[i] is candidate i's result on every public test, None if it holds no code.\n\n    Nothing else comes in: the hidden tests cannot influence the choice.\n    \"\"\"\n    if all(results is None for results in public_results):\n        return Selection(selected_index=0, branch=\"none\")\n    passed_counts = [\n        -1 if results is None else sum(result.passed for result in results)\n        for results in public_results\n    ]\n    for index, results in enumerate(public_results):\n        if results is not None and passed_counts[index] == len(results):\n            return Selection(selected_index=index, branch=\"all_pass\")\n    # index() returns the lowest index among the candidates that passed the most.\n    return Selection(selected_index=passed_counts.index(max(passed_counts)), branch=\"most_pass\")\n\ndef verdict(low: float, high: float, supported_above_zero: bool) -> str:\n    \"\"\"Return 'supported' if supported_above_zero else 'refuted' for strictly positive intervals,\n    reverse for strictly negative intervals, and 'cannot tell' otherwise.\"\"\"\n    if low > 0:\n        return 'supported' if supported_above_zero else 'refuted'\n    elif low < 0:\n        return 'refuted' if supported_above_zero else 'supported'\n    else:\n        return 'cannot tell'\n```",
+     "tokens": 329,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nEQUIVALENCE_MARGIN = 0.03\n\ndef select(public_results: list[list[TestResult] | None]) -> Selection:\n    \"\"\"public_results[i] is candidate i's result on every public test, None if it holds no code.\n\n    Nothing else comes in: the hidden tests cannot influence the choice.\n    \"\"\"\n    if all(results is None for results in public_results):\n        return Selection(selected_index=0, branch=\"none\")\n    passed_counts = [\n        -1 if results is None else sum(result.passed for result in results)\n        for results in public_results\n    ]\n    for index, results in enumerate(public_results):\n        if results is not None and passed_counts[index] == len(results):\n            return Selection(selected_index=index, branch=\"all_pass\")\n    # index() returns the lowest index among the candidates that passed the most.\n    return Selection(selected_index=passed_counts.index(max(passed_counts)), branch=\"most_pass\")\n\ndef equivalence(low: float, high: float) -> str:\n    \"\"\"Determine the relationship between two numbers based on their equivalence margin.\"\"\"\n    if low < high:\n        if abs(low - high) <= EQUIVALENCE_MARGIN:\n            return 'no difference'\n        elif low > high:\n            return 'the first is higher'\n        else:\n            return 'the first is lower'\n    elif low > high:\n        if abs(low - high) <= EQUIVALENCE_MARGIN:\n            return 'no difference'\n        elif low < high:\n            return 'the first is lower'\n        else:\n            return 'the first is higher'\n    else:\n        return 'no difference'\n```",
+     "tokens": 360,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nfrom typing import *\nfrom collections import *\n\nclass TestResult:\n    def __init__(self, passed: bool):\n        self.passed = passed\n\nclass Selection:\n    def __init__(self, selected_index: int, branch: str):\n        self.selected_index = selected_index\n        self.branch = branch\n\nEQUIVALENCE_MARGIN = 0.03\n\ndef equivalence(low: float, high: float) -> str:\n    if low > high:\n        return \"the first is higher\"\n    elif low < high:\n        return \"the first is lower\"\n    elif abs(low - high) <= EQUIVALENCE_MARGIN:\n        return \"no difference\"\n    else:\n        return \"cannot tell\"\n\ndef select(public_results: list[list[TestResult] | None]) -> Selection:\n    if all(results is None for results in public_results):\n        return Selection(selected_index=0, branch=\"none\")\n    passed_counts = [\n        -1 if results is None else sum(result.passed for result in results)\n        for results in public_results\n    ]\n    for index, results in enumerate(public_results):\n        if results is not None and passed_counts[index] == len(results):\n            return Selection(selected_index=index, branch=\"all_pass\")\n    # index() returns the lowest index among the candidates that passed the most.\n    return Selection(selected_index=passed_counts.index(max(passed_counts)), branch=\"most_pass\")\n```",
+     "tokens": 294,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Assuming project constants are defined somewhere in your project\nEQUIVALENCE_MARGIN = 0.03\n\ndef select(public_results: list[list[TestResult] | None]) -> Selection:\n    \"\"\"public_results[i] is candidate i's result on every public test, None if it holds no code.\n\n    Nothing else comes in: the hidden tests cannot influence the choice.\n    \"\"\"\n    if all(results is None for results in public_results):\n        return Selection(selected_index=0, branch=\"none\")\n    passed_counts = [\n        -1 if results is None else sum(result.passed for result in results)\n        for results in public_results\n    ]\n    for index, results in enumerate(public_results):\n        if results is not None and passed_counts[index] == len(results):\n            return Selection(selected_index=index, branch=\"all_pass\")\n    # index() returns the lowest index among the candidates that passed the most.\n    return Selection(selected_index=passed_counts.index(max(passed_counts)), branch=\"most_pass\")\n\ndef equivalence(low: float, high: float) -> str:\n    \"\"\"Determine the relationship between two numbers based on their difference.\"\"\"\n    if low > high:\n        return 'the first is higher'\n    elif low < high:\n        return 'the first is lower'\n    elif abs(low - high) <= EQUIVALENCE_MARGIN:\n        return 'no difference'\n    else:\n        return 'cannot tell'\n```\n\nThis code defines the `select` function to determine which candidate passes all public tests and the `equivalence` function to compare two floating-point numbers and determine their relationship based on a specified margin.",
+     "tokens": 352,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nONE_TIME_COST = 10\nTRAINED_RATE = 0.5\nTRAINED_COST = 1\nOTHER_RATE = 0.5\nOTHER_COST = 3\n\ndef break_even(one_time: float, trained_rate, trained_cost: float, other_rate, other_cost: float) -> float | None:\n    \"\"\"Calculate the number of queries needed to break even between two scenarios.\"\"\"\n    # Calculate the cost per query for each scenario\n    trained_query_cost = trained_cost / trained_rate\n    other_query_cost = other_cost / other_rate\n    \n    # If both costs are infinite, return infinity\n    if math.isinf(trained_query_cost) and math.isinf(other_query_cost):\n        return float('inf')\n    \n    # If only one cost is infinite, return the other cost\n    if math.isinf(trained_query_cost):\n        return other_cost\n    if math.isinf(other_query_cost):\n        return trained_cost\n    \n    # Calculate the break-even point\n    break_even_point = one_time / (trained_query_cost - other_query_cost)\n    \n    # If the break-even point is negative, return infinity\n    if break_even_point < 0:\n        return float('inf')\n    \n    return break_even_point\n```",
+     "tokens": 281,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project Constants (Assuming these are defined somewhere in your project)\nSOLVE_COST = 1.0  # Cost per solve\nONE_TIME_COST = 10  # One-time training cost\nTRAINING_COST_PER_SOLVE = 1  # Training cost per solve\nOTHER_COST_PER_SOLVE = 3  # Other cost per solve\n\ndef break_even(one_time: float, trained_rate: float, trained_cost: float, other_rate: float, other_cost: float) -> float:\n    \"\"\"Calculate the number of solves needed to break even on a one-time training cost.\"\"\"\n    total_cost = one_time + trained_cost + other_cost\n    solve_cost = SOLVE_COST\n    \n    # Calculate the break-even point using the formula:\n    # total_cost = one_time + trained_cost * trained_rate + other_cost * other_rate\n    # Solve for the number of solves needed to reach this total cost\n    num_solves_needed = (total_cost - one_time) / solve_cost\n    \n    # If the number of solves needed is less than zero, it means it's already broken even\n    if num_solves_needed < 0:\n        return 0.0\n    \n    # Round up to the nearest whole number since you can't have a fraction of a solve\n    num_solves_needed = math.ceil(num_solves_needed)\n    \n    return num_solves_needed\n```\n\nThis function calculates the number of solves needed to break even on a one-time training cost, considering both the training and other costs per solve. It uses the formula derived from the given problem statement and returns the result rounded up to the nearest whole number.",
+     "tokens": 359,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nTRAINING_COST_PER_SOLVE = 1.0\nONE_TIME_COST = 10.0\n\ndef quantile(bucket_counts: dict[str, float], fraction: float) -> float | None:\n    \"\"\"Prometheus's histogram_quantile over cumulative bucket counts keyed by upper bound.\"\"\"\n    buckets = sorted((float(bound), count) for bound, count in bucket_counts.items())\n    if not buckets or buckets[-1][1] <= 0:\n        return None\n    rank = fraction * buckets[-1][1]\n    lower_bound, lower_count = 0.0, 0.0\n    for upper_bound, count in buckets:\n        if count >= rank:\n            if math.isinf(upper_bound):\n                return lower_bound\n            share = (rank - lower_count) / (count - lower_count) if count > lower_count else 1.0\n            return lower_bound + (upper_bound - lower_bound) * share\n        lower_bound, lower_count = upper_bound, count\n    return lower_bound\n\ndef break_even(one_time: float, trained_rate: float, trained_cost: float, other_rate: float, other_cost: float) -> float:\n    \"\"\"\n    Calculate the number of queries needed to recover a one-time training cost for equal cost per solve.\n    \n    Parameters:\n    one_time (float): The one-time training cost.\n    trained_rate (float): The rate at which the trained model solves problems.\n    trained_cost (float): The cost per solve for the trained model.\n    other_rate (float): The rate at which the other model solves problems.\n    other_cost (float): The cost per solve for the other model.\n    \n    Returns:\n    float: The number of queries needed to recover the",
+     "tokens": 384,
+     "at_limit": true
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nPROJECT_NAME = \"example_project\"\nDATA_DIR = pathlib.Path(__file__).parent / \"data\"\n\ndef metric_values(metrics_text: str) -> dict[tuple[str, str | None], float]:\n    \"\"\"Values keyed by (name, histogram bound), summed over every other label.\"\"\"\n    values = {}\n    for line in metrics_text.splitlines():\n        matched = _SAMPLE_LINE.match(line)\n        if matched is None or line.startswith(\"#\"):\n            continue\n        name, labels, value = matched.groups()\n        bound = dict(_LABEL.findall(labels or \"\")).get(\"le\")\n        values[(name, bound)] = values.get((name, bound), 0.0) + float(value)\n    return values\n\ndef interval(resampled: np.ndarray) -> tuple[float, float]:\n    \"\"\"Return two floats for a percentile 95% bootstrap interval.\"\"\"\n    if len(resampled) < 2:\n        # If there are fewer than 2 samples, return NaN for both bounds\n        return (float('nan'), float('nan'))\n    \n    # Calculate the 2.5th and 97.5th percentiles to form the 95% confidence interval\n    lower_bound = np.percentile(resampled, 2.5)\n    upper_bound = np.percentile(resampled, 97.5)\n    \n    return (lower_bound, upper_bound)\n\n# Example usage\nassert interval(np.zeros(15)) == (0., 0.)\n```\n\nIn this solution, the `interval` function calculates the 95% confidence interval using the `numpy.percentile` method. If the number of samples is less than 2, it returns `NaN` for both bounds, as a bootstrap interval cannot be calculated with fewer than two",
+     "tokens": 384,
+     "at_limit": true
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants should be defined here\n# For example:\n# SAMPLE_LINE = re.compile(r'(\\w+)\\s+\\(([^)]+)\\)\\s+(\\S+)')\n# _LABEL = re.compile(r'([^=]+)=([^=]+)')\n# _LE_LABEL = re.compile(r'le=([^=]+)')\n# DEFAULT_METRIC_NAME = \"default_metric\"\n\ndef metric_values(metrics_text: str) -> dict[tuple[str, str | None], float]:\n    \"\"\"Values keyed by (name, histogram bound), summed over every other label.\"\"\"\n    values = {}\n    for line in metrics_text.splitlines():\n        matched = _SAMPLE_LINE.match(line)\n        if matched is None or line.startswith(\"#\"):\n            continue\n        name, labels, value = matched.groups()\n        bound = dict(_LABEL.findall(labels or \"\")).get(\"le\")\n        values[(name, bound)] = values.get((name, bound), 0.0) + float(value)\n    return values\n\ndef interval(resampled: np.ndarray) -> tuple[float, float]:\n    \"\"\"\n    Returns two floats for a percentile 95% bootstrap interval.\n    Use numpy.percentile for finite samples. Otherwise take floor and ceiling ranks on n-1\n    with NaN replaced by negative infinity for lower and positive infinity for upper.\n    \"\"\"\n    n = len(resampled)\n    if n == 0:\n        return (-np.inf, np.inf)\n    \n    # If the sample size is large enough, use numpy percentile\n    if n >= 2:\n        lower_bound = np.percentile(resampled, 2.5)\n        upper_bound = np.percentile(resampled, 97.5)\n    else:\n        # For small samples, use floor and ceiling ranks\n        sorted_resampled =",
+     "tokens": 384,
+     "at_limit": true
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants are assumed to be defined here\n\ndef interval(resampled: np.ndarray) -> tuple[float, float]:\n    \"\"\"\n    Compute a percentile 95% bootstrap interval using numpy.percentile for finite samples.\n    Otherwise, use floor and ceiling ranks on n-1 with NaN replaced by negative infinity for lower\n    and positive infinity for upper.\n    \"\"\"\n    n = len(resampled)\n    \n    if n < 2:\n        raise ValueError(\"Sample size must be at least 2 for bootstrap interval calculation.\")\n    \n    # Bootstrap intervals\n    lower = np.percentile(resampled, 2.5)\n    upper = np.percentile(resampled, 97.5)\n    \n    return lower, upper\n```",
+     "tokens": 170,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nCACHE_CONFIG_LABELS = [\"name\", \"value\"]\nSCORING_IN_PROGRESS_STATE = \"eval_test.IN_PROGRESS\"\n\ndef cache_config(metrics_text: str) -> dict[str, str]:\n    \"\"\"The server's own report of its KV cache, prefix caching included (design \u00a77.5).\"\"\"\n    for line in metrics_text.splitlines():\n        if line.startswith(\"vllm:cache_config_info{\"):\n            labels = dict(_LABEL.findall(line))\n            return {name: labels.get(name) for name in CACHE_CONFIG_LABELS}\n    return {}\n\ndef scoring_in_progress(registry_path: pathlib.Path) -> bool:\n    \"\"\"Check if any state in the scoring registry is 'eval_test.IN_PROGRESS'.\n    \n    Args:\n    registry_path (pathlib.Path): The path to the scoring registry file.\n    \n    Returns:\n    bool: True if any state is 'eval_test.IN_PROGRESS', False otherwise.\n    \"\"\"\n    if not registry_path.exists():\n        return False\n    \n    with registry_path.open('r') as file:\n        try:\n            data = json.load(file)\n            for record in data['records']:\n                if record['state'] == SCORING_IN_PROGRESS_STATE:\n                    return True\n        except json.JSONDecodeError:\n            print(f\"Failed to decode JSON from {registry_path}\")\n    \n    return False\n```\n\nThis code defines the `scoring_in_progress` function, which checks if any state in the scoring registry is equal to `eval_test.IN_PROGRESS`. It first checks if the registry file exists, then attempts to load and parse the JSON data. If successful, it iterates through the records to find any that match the specified state. If found, it returns `True`; otherwise, it returns `False`.",
+     "tokens": 379,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nfrom typing import Optional\nimport json\nimport pathlib\n\n# Define project constants\nCACHE_CONFIG_LABELS = [\"key\", \"value\"]\nJOB_RECORDS_PATH = pathlib.Path(\"job_records.json\")\neval_test = {\n    \"IN_PROGRESS\": \"in_progress\",\n    \"COMPLETED\": \"completed\",\n}\n\ndef scoring_in_progress(registry_path: pathlib.Path) -> bool:\n    \"\"\"\n    Check if any job record is in progress.\n\n    Args:\n    registry_path (pathlib.Path): The path to the job records JSON file.\n\n    Returns:\n    bool: True if any job record is in progress, False otherwise.\n    \"\"\"\n    # Check if the registry file exists\n    if not registry_path.exists():\n        return False\n    \n    # Read the job records from the JSON file\n    with registry_path.open(\"r\") as file:\n        job_records = json.load(file)\n    \n    # Check if any job record is in progress\n    for record in job_records:\n        if record.get(\"state\") == eval_test[\"IN_PROGRESS\"]:\n            return True\n    \n    return False\n```\n\nThis function checks if the specified registry file exists and reads the job records from it. It then iterates through the job records to check if any state is equal to `eval_test.IN_PROGRESS`. If such a record is found, it returns `True`; otherwise, it returns `False`.",
+     "tokens": 282,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Assuming CACHE_CONFIG_LABELS is defined as a list of strings containing the names of the cache configuration labels\nCACHE_CONFIG_LABELS = [\"key\", \"value\"]\n\ndef cache_config(metrics_text: str) -> dict[str, str]:\n    \"\"\"The server's own report of its KV cache, prefix caching included (design \u00a77.5).\"\"\"\n    for line in metrics_text.splitlines():\n        if line.startswith(\"vllm:cache_config_info{\"):\n            labels = dict(_LABEL.findall(line))\n            return {name: labels.get(name) for name in CACHE_CONFIG_LABELS}\n    return {}\n\n# Assuming JOB_RECORDS_FILE is defined as a string containing the path to the job records JSON file\nJOB_RECORDS_FILE = \"path/to/job_records.json\"\n\ndef scoring_in_progress(registry_path: pathlib.Path) -> bool:\n    \"\"\"Check if any job record's state is 'eval_test.IN_PROGRESS'.\"\"\"\n    if not registry_path.exists():\n        return False\n\n    with registry_path.open(\"r\") as file:\n        job_records = json.load(file)\n\n    for record in job_records:\n        if record.get(\"state\") == \"eval_test.IN_PROGRESS\":\n            return True\n\n    return False\n```",
+     "tokens": 267,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Assuming LcbProblem is defined elsewhere in your codebase\nclass LcbProblem:\n    def __init__(self, id, name):\n        self.id = id\n        self.name = name\n\n# Project constants\nSEED_STRIDE = 1000\n\ndef request_seed(run_seed: int, problem_index: int) -> int:\n    return run_seed * SEED_STRIDE + problem_index\n\ndef subset(\n    problems: list[LcbProblem], size: int, seed: int\n) -> list[tuple[int, LcbProblem]]:\n    if not problems or size <= 0:\n        return []\n\n    # Create a list of tuples with problem ID and original index\n    problem_list = [(problem.id, i) for i, problem in enumerate(problems)]\n\n    # Sort the list by problem ID\n    problem_list.sort(key=lambda x: x[0])\n\n    # Use random.Random(seed) to sample unique problem IDs\n    random.seed(seed)\n    sampled_indices = random.sample(range(len(problem_list)), size)\n\n    # Extract the original index and problem object for each sampled index\n    result = [(problem_list[i][1], problem_list[i][0]) for i in sampled_indices]\n\n    return result\n```\n\nThis function `subset` takes a list of `LcbProblem` objects, a desired subset size, and a seed for random sampling. It returns a list of tuples containing the original indices and the corresponding `LcbProblem` objects from the input list, selected randomly based on the provided seed. If the input list is empty or the size is non-positive, it returns an empty list.",
+     "tokens": 355,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nSEED_STRIDE = 1000\n\ndef request_seed(run_seed: int, problem_index: int) -> int:\n    return run_seed * SEED_STRIDE + problem_index\n\ndef subset(\n    problems: list[lcb.LcbProblem], size: int, seed: int\n) -> list[tuple[int, lcb.LcbProblem]]:\n    if not problems:\n        return []\n    \n    # Create a list of tuples with original indices and problems\n    indexed_problems = list(enumerate(problems))\n    \n    # Randomly sample up to size unique problem_id strings\n    random.seed(seed)\n    sampled_indices = random.sample(range(len(indexed_problems)), min(size, len(indexed_problems)))\n    \n    # Extract the corresponding (original index, problem object) pairs\n    result = [(index, problem) for index, problem in indexed_problems if index in sampled_indices]\n    \n    return result\n```",
+     "tokens": 216,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants are assumed to be defined here\nSEED_STRIDE = 100\nPROBLEM_IDS_FILE = pathlib.Path(\"problem_ids.json\")\n\ndef request_seed(run_seed: int, problem_index: int) -> int:\n    return run_seed * SEED_STRIDE + problem_index\n\ndef subset(problems: list[lcb.LcbProblem], size: int, seed: int) -> list[tuple[int, lcb.LcbProblem]]:\n    # Load problem IDs from JSON file\n    if not PROBLEM_IDS_FILE.exists():\n        raise FileNotFoundError(\"Problem IDs file not found.\")\n    \n    with open(PROBLEM_IDS_FILE, 'r') as f:\n        problem_ids = json.load(f)\n    \n    # Sample up to size unique problem_id strings\n    sampled_ids = random.sample(problem_ids, min(size, len(problem_ids)))\n    \n    # Create a mapping from problem ID to original index\n    id_to_index = {id: idx for idx, id in enumerate(problem_ids)}\n    \n    # Map sampled IDs back to original indices and collect results\n    result = [(id_to_index[id], problems[idx]) for id in sampled_ids]\n    \n    return result\n```",
+     "tokens": 262,
+     "at_limit": false
+    }
+   ]
+  ]
+ },
+ {
+  "model": "Qwen2.5-Coder-3B-Instruct",
+  "variant": "trained",
+  "context": "plain",
+  "seconds": 14.954140520014334,
+  "peak_mib": 6540.2216796875,
+  "answers": [
+   [
+    {
+     "text": "```python\ndef keeps(distilled_rate: float, base_rate: float) -> bool:\n    return distilled_rate >= base_rate - KEEP_MARGIN\n```",
+     "tokens": 32,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef keeps(distilled_rate: float, base_rate: float) -> bool:\n    return distilled_rate - base_rate < KEEP_MARGIN\n```",
+     "tokens": 32,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef keeps(distilled_rate: float, base_rate: float) -> bool:\n    return distilled_rate >= base_rate - KEEP_MARGIN\n```",
+     "tokens": 32,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef choose_temperature(base: dict[float, float], distilled: dict[float, float]) -> float:\n    # Calculate the mean of scores for each temperature in both mappings\n    base_means = {temp: sum(scores) / len(scores) for temp, scores in base.items()}\n    distilled_means = {temp: sum(scores) / len(scores) for temp, scores in distilled.items()}\n    \n    # Find the maximum mean temperature from both mappings\n    max_base_mean = max(base_means.values())\n    max_distilled_mean = max(distilled_means.values())\n    \n    # Determine the temperature with the highest mean score\n    if max_base_mean > max_distilled_mean:\n        return max_base_mean\n    else:\n        return min(base_means.keys(), key=lambda temp: (base_means[temp], distilled_means[temp]))\n```",
+     "tokens": 169,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef choose_temperature(base: dict[float, float], distilled: dict[float, float]) -> float:\n    # Calculate the mean of scores for each temperature\n    base_means = {k: v for k, v in base.items()}\n    distilled_means = {k: v for k, v in distilled.items()}\n\n    # Find the maximum mean temperature\n    max_mean_temp = max(distilled_means.keys(), key=lambda x: (distilled_means[x], -base_means[x]))\n    return max_mean_temp\n```",
+     "tokens": 109,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef choose_temperature(base: dict[float, float], distilled: dict[float, float]) -> float:\n    # Calculate the mean score for each temperature in both mappings\n    base_means = {temp: sum(scores) / len(scores) for temp, scores in base.items()}\n    distilled_means = {temp: sum(scores) / len(scores) for temp, scores in distilled.items()}\n    \n    # Find the temperature with the highest mean score\n    best_temp = max(base_means.keys(), key=lambda t: (base_means[t], distilled_means[t]))\n    \n    return best_temp\n```",
+     "tokens": 122,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef verdict(low: float, high: float, supported_above_zero: bool) -> str:\n    if low > 0 and high > 0:\n        return 'supported' if supported_above_zero else 'refuted'\n    elif low < 0 and high < 0:\n        return 'supported' if not supported_above_zero else 'refuted'\n    else:\n        return 'cannot tell'\n```",
+     "tokens": 86,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef verdict(low: float, high: float, supported_above_zero: bool) -> str:\n    if low > 0 and high > 0:\n        return 'supported' if supported_above_zero else 'refuted'\n    elif low < 0 and high < 0:\n        return 'supported' if not supported_above_zero else 'refuted'\n    else:\n        return 'cannot tell'\n```",
+     "tokens": 86,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef verdict(low: float, high: float, supported_above_zero: bool) -> str:\n    if low > 0 and high > 0:\n        return 'supported' if supported_above_zero else 'refuted'\n    elif low < 0 and high < 0:\n        return 'supported' if not supported_above_zero else 'refuted'\n    else:\n        return 'cannot tell'\n```",
+     "tokens": 86,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef equivalence(low: float, high: float) -> str:\n    if low > 0 and high > 0:\n        return 'the first is higher'\n    elif low < 0 and high < 0:\n        return 'the first is lower'\n    elif abs(low - high) <= EQUIVALENCE_MARGIN:\n        return 'no difference'\n    else:\n        return 'cannot tell'\n```",
+     "tokens": 87,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef equivalence(low: float, high: float) -> str:\n    if low < 0 and high > 0:\n        return 'the first is higher'\n    elif low > 0 and high < 0:\n        return 'the first is lower'\n    elif abs(low) <= EQUIVALENCE_MARGIN and abs(high) <= EQUIVALENCE_MARGIN:\n        return 'no difference'\n    else:\n        return 'cannot tell'\n```",
+     "tokens": 95,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef equivalence(low: float, high: float) -> str:\n    if low > 0 and high > 0:\n        return \"the first is higher\"\n    elif low < 0 and high < 0:\n        return \"the first is lower\"\n    elif abs(low - high) < EQUIVALENCE_MARGIN:\n        return \"no difference\"\n    else:\n        return \"cannot tell\"\n```",
+     "tokens": 87,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project Constants\nSOLVE_COST = 1.0\n\ndef break_even(one_time: float, trained_rate, trained_cost: float, other_rate, other_cost: float) -> float:\n    # Calculate the number of queries needed to break even for the trained model\n    trained_queries = math.ceil(one_time / (trained_rate * trained_cost))\n    \n    # Calculate the number of queries needed to break even for the other model\n    other_queries = math.ceil(one_time / (other_rate * other_cost))\n    \n    # Determine the minimum number of queries needed to break even\n    min_queries = min(trained_queries, other_queries)\n    \n    # Calculate the total cost for the minimum number of queries\n    total_cost = min_queries * SOLVE_COST\n    \n    # Calculate the return on investment (ROI)\n    roi = one_time / total_cost\n    \n    # Return the ROI rounded to two decimal places\n    return round(roi, 2)\n```",
+     "tokens": 217,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef break_even(one_time: float, trained_rate, trained_cost: float, other_rate, other_cost: float) -> float:\n    return max(\n        (trained_rate - other_rate) * trained_cost / (other_cost - trained_cost),\n        float(\"inf\"),\n    )\n```",
+     "tokens": 62,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef break_even(one_time: float, trained_rate, trained_cost: float, other_rate, other_cost: float) -> float:\n    if trained_rate == 1:\n        return math.inf\n    if other_rate == 1:\n        return math.inf\n\n    # Calculate the number of queries needed to recover the trained cost with the trained rate\n    trained_queries = trained_cost / (trained_rate * one_time)\n\n    # Calculate the number of queries needed to recover the other cost with the other rate\n    other_queries = other_cost / (other_rate * one_time)\n\n    # Return the minimum number of queries between the two scenarios\n    return min(trained_queries, other_queries)\n```",
+     "tokens": 145,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef interval(resampled: numpy.ndarray) -> tuple[float, float]:\n    if len(resampled) > 1:\n        return numpy.percentile(resampled, [2.5, 97.5])\n    else:\n        return (-numpy.inf, numpy.inf)\n```",
+     "tokens": 60,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport numpy as np\n\ndef interval(resampled: np.ndarray) -> tuple[float, float]:\n    if resampled.size > 0:\n        return np.percentile(resampled, [2.5, 97.5])\n    else:\n        n = len(resampled)\n        lower = np.floor((n - 1) / 2)\n        upper = np.ceil((n - 1) / 2)\n        return np.nan, np.nan\n```",
+     "tokens": 100,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef interval(resampled: numpy.ndarray) -> tuple[float, float]:\n    if resampled.size > 1:\n        return (numpy.percentile(resampled, 2.5), numpy.percentile(resampled, 97.5))\n    else:\n        return (numpy.nanmin(resampled), numpy.nanmax(resampled))\n```",
+     "tokens": 72,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef scoring_in_progress(registry_path: pathlib.Path) -> bool:\n    if not registry_path.exists():\n        return False\n    with registry_path.open() as f:\n        records = json.load(f)\n    return any(record['state'] == eval_test.IN_PROGRESS for record in records)\n```",
+     "tokens": 63,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nfrom typing import *\nfrom collections import *\nfrom typing import List, Tuple, Dict, Any, Optional\n\ndef scoring_in_progress(registry_path: pathlib.Path) -> bool:\n    return False if not registry_path.exists() else json.load(registry_path)['state'] == eval_test.IN_PROGRESS\n```",
+     "tokens": 64,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy\nimport random\nfrom pathlib import Path\nimport json\n\n# Assuming IN_PROGRESS is a predefined constant from project constants\nIN_PROGRESS = \"in_progress\"\n\ndef scoring_in_progress(registry_path: Path) -> bool:\n    \"\"\"\n    Check if there is a job record with state 'in_progress' in the given registry file.\n\n    Args:\n    registry_path (Path): The path to the JSON file containing job records.\n\n    Returns:\n    bool: True if there is at least one job in progress, False otherwise.\n    \"\"\"\n    if not registry_path.exists():\n        return False\n\n    with registry_path.open('r') as file:\n        jobs = json.load(file)\n\n    for job in jobs:\n        if job.get('state') == IN_PROGRESS:\n            return True\n\n    return False\n```",
+     "tokens": 171,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef subset(problems: list[lcb.LcbProblem], size: int, seed: int) -> list[tuple[int, lcb.LcbProblem]]:\n    if not problems:\n        return []\n    rng = random.Random(seed)\n    unique_ids = sorted([problem.id for problem in problems])\n    sampled_indices = rng.sample(range(len(unique_ids)), min(size, len(unique_ids)))\n    return [(i, problems[i]) for i in sampled_indices]\n```",
+     "tokens": 97,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\nfrom typing import *\nfrom collections import *\n\nfrom .lcb import LcbProblem\n\n\ndef subset(\n    problems: list[LcbProblem], size: int, seed: int\n) -> list[tuple[int, LcbProblem]]:\n    \"\"\"Return (original index, problem object) pairs in input order.\"\"\"\n    if len(problems) < size:\n        return [(i, p) for i, p in enumerate(problems)]\n\n    rng = random.Random(seed)\n    original_indices = list(range(len(problems)))\n    rng.shuffle(original_indices)\n\n    # Take the first 'size' shuffled indices\n    chosen_indices = original_indices[:size]\n    return [(original_indices[i], problems[i]) for i in chosen_indices]\n```",
+     "tokens": 168,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef subset(problems: list[lcb.LcbProblem], size: int, seed: int) -> list[tuple[int, lcb.LcbProblem]]:\n    # Sample unique problem_id strings from the sorted IDs\n    sampled_problem_ids = random.sample(sorted([p.id for p in problems]), min(size, len(problems)))\n    \n    # Create a dictionary to map problem_id to its original index\n    id_to_index = {p.id: i for i, p in enumerate(problems)}\n    \n    # Collect the (original index, problem object) pairs\n    result = [(id_to_index[p_id], p) for p_id in sampled_problem_ids]\n    \n    return result\n```",
+     "tokens": 145,
+     "at_limit": false
+    }
+   ]
+  ]
+ },
+ {
+  "model": "Qwen2.5-Coder-3B-Instruct",
+  "variant": "trained",
+  "context": "rag",
+  "seconds": 16.437905519036576,
+  "peak_mib": 7123.16552734375,
+  "answers": [
+   [
+    {
+     "text": "```python\ndef keeps(distilled_rate: float, base_rate: float) -> bool:\n    return abs(distilled_rate - base_rate) <= KEEP_MARGIN\n```",
+     "tokens": 35,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef keeps(distilled_rate: float, base_rate: float) -> bool:\n    return abs(distilled_rate - base_rate) <= KEEP_MARGIN\n```",
+     "tokens": 35,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef keeps(distilled_rate: float, base_rate: float) -> bool:\n    return distilled_rate >= base_rate - KEEP_MARGIN\n```",
+     "tokens": 32,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef choose_temperature(base: dict[float, float], distilled: dict[float, float]) -> float:\n    # Calculate the mean of each temperature's scores\n    base_means = {temp: sum(scores) / len(scores) for temp, scores in base.items()}\n    distilled_means = {temp: sum(scores) / len(scores) for temp, scores in distilled.items()}\n    \n    # Find the temperature with the highest mean score\n    best_temp = max(base_means, key=base_means.get)\n    \n    # If there's a tie, choose the temperature with the smaller value\n    if best_temp in distilled_means and distilled_means[best_temp] < base_means[best_temp]:\n        best_temp = min(best_temp, distilled_means.keys())\n    \n    return best_temp\n```",
+     "tokens": 162,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef choose_temperature(base: dict[float, float], distilled: dict[float, float]) -> float:\n    # Find the temperature with the highest mean score\n    best_temp = max(base.keys(), key=lambda t: (sum(scores) / len(scores), t))\n    return best_temp\n```",
+     "tokens": 63,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef choose_temperature(base: dict[float, float], distilled: dict[float, float]) -> float:\n    max_mean = -math.inf\n    best_temp = None\n    for temp in base.keys():\n        mean = (base[temp] + distilled[temp]) / 2\n        if mean > max_mean:\n            max_mean = mean\n            best_temp = temp\n    return best_temp\n```",
+     "tokens": 85,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef verdict(low: float, high: float, supported_above_zero: bool) -> str:\n    if low > 0 and high > 0:\n        return 'supported' if supported_above_zero else 'refuted'\n    elif low < 0 and high < 0:\n        return 'supported' if not supported_above_zero else 'refuted'\n    else:\n        return 'cannot tell'\n```",
+     "tokens": 86,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef verdict(low: float, high: float, supported_above_zero: bool) -> str:\n    \"\"\"Returns 'supported' if supported_above_zero is True and the interval is strictly above zero,\n       'refuted' if supported_above_zero is False and the interval is strictly negative,\n       and 'cannot tell' otherwise.\"\"\"\n    if supported_above_zero and low > 0 and high > 0:\n        return \"supported\"\n    elif not supported_above_zero and low < 0 and high < 0:\n        return \"refuted\"\n    else:\n        return \"cannot tell\"\n```",
+     "tokens": 123,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef verdict(low: float, high: float, supported_above_zero: bool) -> str:\n    if low > 0 and high > 0 and supported_above_zero:\n        return \"supported\"\n    elif low < 0 and high < 0 and not supported_above_zero:\n        return \"supported\"\n    else:\n        return \"cannot tell\"\n```",
+     "tokens": 76,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef equivalence(low: float, high: float) -> str:\n    if low > high:\n        return \"the first is higher\"\n    elif low < high:\n        return \"the first is lower\"\n    elif abs(low) <= EQUIVALENCE_MARGIN and abs(high) <= EQUIVALENCE_MARGIN:\n        return \"no difference\"\n    else:\n        return \"cannot tell\"\n```",
+     "tokens": 83,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef equivalence(low: float, high: float) -> str:\n    if low < high:\n        return \"the first is higher\"\n    elif high < low:\n        return \"the first is lower\"\n    else:\n        return \"no difference\" if abs(low) <= EQUIVALENCE_MARGIN else \"cannot tell\"\n```",
+     "tokens": 70,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef equivalence(low: float, high: float) -> str:\n    \"\"\"Return a string indicating whether low is higher, lower, or equal to high.\"\"\"\n    if abs(low - high) < EQUIVALENCE_MARGIN:\n        return \"no difference\"\n    elif low < high:\n        return \"the first is lower\"\n    else:\n        return \"the first is higher\"\n```",
+     "tokens": 81,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef break_even(one_time: float, trained_rate, trained_cost: float, other_rate, other_cost: float) -> float | None:\n    \"\"\"Calculate the number of queries needed to break even between two scenarios.\"\"\"\n    if trained_rate == other_rate:\n        return None\n    if trained_rate < other_rate:\n        trained_rate, other_rate = other_rate, trained_rate\n        trained_cost, other_cost = other_cost, trained_cost\n    if trained_cost == 0:\n        return one_time\n    if other_cost == 0:\n        return float('inf')\n    return one_time / ((trained_rate - other_rate) / (other_cost - trained_cost))\n```",
+     "tokens": 142,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef break_even(one_time: float, trained_rate, trained_cost: float, other_rate, other_cost: float) -> float:\n    \"\"\"Return query count to recover a one-time training cost for equal cost per solve.\"\"\"\n    if trained_rate == other_rate:\n        return math.inf\n    if trained_rate < other_rate:\n        return (one_time * other_cost) / (trained_cost - other_cost)\n    return (one_time * trained_cost) / (other_cost - trained_cost)\n```",
+     "tokens": 105,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef break_even(one_time: float, trained_rate, trained_cost: float, other_rate, other_cost: float) -> float | None:\n    \"\"\"\n    Calculate the number of queries needed to break even between two scenarios:\n    - One-time training with a certain rate and cost.\n    - Continuous training at a different rate and cost.\n\n    Parameters:\n    - one_time (float): The cost of one-time training.\n    - trained_rate (float): The training rate (e.g., 0.5 for 50%).\n    - trained_cost (float): The cost per query during continuous training.\n    - other_rate (float): The training rate (e.g., 0.5 for 50%).\n    - other_cost (float): The cost per query during continuous training.\n\n    Returns:\n    - float: The minimum number of queries needed to break even, or None if it's impossible.\n    \"\"\"\n    if trained_rate < other_rate:\n        return None\n\n    # Calculate the number of queries needed for each scenario\n    queries_trained = one_time / trained_cost\n    queries_other = one_time / other_cost\n\n    # Calculate the difference in cost per query\n    cost_difference = other_cost - trained_cost\n\n    # Calculate the number of queries needed to break even\n    if cost_difference > 0:\n        return queries_trained / cost_difference\n    else:\n        return None\n```",
+     "tokens": 295,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef interval(resampled: numpy.ndarray) -> tuple[float, float]:\n    \"\"\"Two floats for a percentile 95% bootstrap interval.\"\"\"\n    if resampled.size > 1:\n        return numpy.percentile(resampled, [2.5, 97.5])\n    else:\n        return (-numpy.inf, numpy.inf)\n```",
+     "tokens": 73,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef interval(resampled: numpy.ndarray) -> tuple[float, float]:\n    \"\"\"Returns two floats for a percentile 95% bootstrap interval.\"\"\"\n    if resampled.size == 0:\n        return (float(\"-inf\"), float(\"inf\"))\n    return numpy.percentile(resampled, [2.5, 97.5])\n```",
+     "tokens": 73,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef interval(resampled: numpy.ndarray) -> tuple[float, float]:\n    \"\"\"Two floats for a percentile 95% bootstrap interval. Use numpy.percentile for finite samples.\n    Otherwise take floor and ceiling ranks on n-1 with NaN replaced by negative infinity for lower\n    and positive infinity for upper.\"\"\"\n    n = len(resampled)\n    if n < 2:\n        raise ValueError(\"Array must contain at least 2 elements.\")\n    elif n == 2:\n        return min(resampled), max(resampled)\n    else:\n        return numpy.nanpercentile(resampled, [2.5, 97.5])\n```",
+     "tokens": 135,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef scoring_in_progress(registry_path: pathlib.Path) -> bool:\n    \"\"\"Check if there is an evaluation test in progress.\"\"\"\n    if not registry_path.exists():\n        return False\n    with registry_path.open() as f:\n        records = json.load(f)\n    return any(record['state'] == eval_test.IN_PROGRESS for record in records)\n```",
+     "tokens": 75,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nfrom typing import Optional\n\ndef scoring_in_progress(registry_path: pathlib.Path) -> bool:\n    \"\"\"Check if there is an ongoing evaluation in progress.\"\"\"\n    if not registry_path.exists():\n        return False\n    with open(registry_path, 'r') as f:\n        records = json.load(f)\n    return any(record.get('state') == eval_test.IN_PROGRESS for record in records)\n```",
+     "tokens": 85,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef scoring_in_progress(registry_path: pathlib.Path) -> bool:\n    \"\"\"Reads the job registry file to check if there is any state equal to eval_test.IN_PROGRESS.\"\"\"\n    if not registry_path.exists():\n        return False\n    with open(registry_path, 'r') as f:\n        registry = json.load(f)\n    for record in registry:\n        if record['state'] == eval_test.IN_PROGRESS:\n            return True\n    return False\n```",
+     "tokens": 98,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef subset(problems: list[lcb.LcbProblem], size: int, seed: int) -> list[tuple[int, lcb.LcbProblem]]:\n    if not problems:\n        return []\n    \n    # Create a list of tuples with original indices and problem objects\n    indexed_problems = [(i, p) for i, p in enumerate(problems)]\n    \n    # Use random.Random(seed) to create a random number generator\n    rng = random.Random(seed)\n    \n    # Sample up to size unique problem_id strings from the sorted IDs\n    sampled_indices = rng.sample(range(len(indexed_problems)), size)\n    \n    # Return the (original index, problem object) pairs in input order\n    return [(index, problem) for index, problem in indexed_problems if index in sampled_indices]\n```",
+     "tokens": 170,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\nfrom ..utils import load_json_file\nfrom .lcb_problem import LcbProblem\nfrom .lcb_problem_set import LcbProblemSet\n\nSEED_STRIDE = 1000000\n\ndef request_seed(run_seed: int, problem_index: int) -> int:\n    return run_seed * SEED_STRIDE + problem_index\n\ndef subset(\n    problems: list[LcbProblem], size: int, seed: int\n) -> list[tuple[int, LcbProblem]]:\n    if not problems or size <= 0:\n        return []\n\n    rng = random.Random(seed)\n    unique_ids = set()\n    selected_indices = []\n\n    while len(unique_ids) < size:\n        index = rng.randint(0, len(problems) - 1)\n        if index not in selected_indices:\n            unique_ids.add(index)\n            selected_indices.append(index)\n\n    return [(index, problems[index]) for index in selected_indices]\n```",
+     "tokens": 215,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef subset(problems: list[lcb.LcbProblem], size: int, seed: int) -> list[tuple[int, lcb.LcbProblem]]:\n    # Sample unique problem_id strings from the sorted IDs\n    sampled_problem_ids = random.sample(sorted([p.id for p in problems]), min(size, len(problems)))\n    \n    # Map sampled problem_id strings back to original index and problem objects\n    return [(problems.index(p), p) for p in problems if p.id in sampled_problem_ids]\n```",
+     "tokens": 109,
+     "at_limit": false
+    }
+   ]
+  ]
+ }
+]

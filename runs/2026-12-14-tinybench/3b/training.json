@@ -1,0 +1,47 @@
+{
+  "train_seconds": 4.2,
+  "examples": 8,
+  "epochs": 2,
+  "optimizer_steps": 8,
+  "tokens": 1841,
+  "reply_tokens": 965,
+  "learning_rate": 0.0001,
+  "loss_first_tenth": 1.2450403571128845,
+  "loss_last_tenth": 0.37858691811561584,
+  "peak_memory_mebibytes": 4316,
+  "adapter_sha256": "c9e4aa87274bd3201444d9423fa89c99db61061dd22e32d27dfcb098745b877d",
+  "config": {
+    "quantization": {
+      "quant_type": "nf4",
+      "double_quant": true,
+      "compute_dtype": "bfloat16"
+    },
+    "lora": {
+      "rank": 16,
+      "alpha": 32,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "learning_rate": 0.0001,
+    "scheduler": "cosine",
+    "warmup_ratio": 0.03,
+    "batch_size": 1,
+    "gradient_accumulation": 2,
+    "gradient_checkpointing": true,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "epochs": 2,
+    "max_length": 2048,
+    "seed": 42
+  },
+  "model": "Qwen2.5-Coder-3B-Instruct",
+  "revision": "488639f1ff808d1d3d0ba301aef8c11461451ec5"
+}

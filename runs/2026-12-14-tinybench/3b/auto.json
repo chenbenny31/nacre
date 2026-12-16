@@ -1,0 +1,50 @@
+[
+ {
+  "name": "keeps",
+  "row": 0,
+  "answer": 0,
+  "attempts": 1
+ },
+ {
+  "name": "choose_temperature",
+  "row": 0,
+  "answer": 0,
+  "attempts": 1
+ },
+ {
+  "name": "verdict",
+  "row": 0,
+  "answer": 0,
+  "attempts": 1
+ },
+ {
+  "name": "equivalence",
+  "row": 1,
+  "answer": 0,
+  "attempts": 2
+ },
+ {
+  "name": "break_even",
+  "row": 3,
+  "answer": 2,
+  "attempts": 12
+ },
+ {
+  "name": "interval",
+  "row": 0,
+  "answer": 0,
+  "attempts": 1
+ },
+ {
+  "name": "scoring_in_progress",
+  "row": 0,
+  "answer": 0,
+  "attempts": 1
+ },
+ {
+  "name": "subset",
+  "row": 0,
+  "answer": 0,
+  "attempts": 1
+ }
+]

@@ -1,0 +1,582 @@
+[
+ {
+  "model": "Qwen3-4B-Instruct-2507",
+  "variant": "base",
+  "context": "plain",
+  "seconds": 23.750214986037463,
+  "peak_mib": 9195.88720703125,
+  "answers": [
+   [
+    {
+     "text": "```python\nimport math\nimport numpy\nimport random\nimport pathlib\nimport json\n\nKEEP_MARGIN = 0.03\n\ndef keeps(distilled_rate: float, base_rate: float) -> bool:\n    \"\"\"\n    Determine if the distilled model should be kept based on its pass rate compared to the base model.\n    \n    The distilled model is kept if its pass rate trails the base model by at most KEEP_MARGIN (inclusive).\n    \n    Args:\n        distilled_rate: The pass rate of the distilled model.\n        base_rate: The pass rate of the base model.\n    \n    Returns:\n        True if the distilled model's rate is within KEEP_MARGIN of the base rate (i.e., distilled_rate >= base_rate - KEEP_MARGIN),\n        False otherwise.\n    \"\"\"\n    return distilled_rate >= base_rate - KEEP_MARGIN\n```",
+     "tokens": 168,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy\nimport random\nimport pathlib\nimport json\n\nKEEP_MARGIN = 0.03\n\ndef keeps(distilled_rate: float, base_rate: float) -> bool:\n    \"\"\"\n    Determines if the distilled model should be kept based on its pass rate compared to the base model.\n    \n    The distilled model is kept if its pass rate trails the base model by at most KEEP_MARGIN (inclusive).\n    \n    Args:\n        distilled_rate: The pass rate of the distilled model.\n        base_rate: The pass rate of the base model.\n    \n    Returns:\n        True if the distilled model's pass rate is within KEEP_MARGIN of the base rate (i.e., distilled_rate >= base_rate - KEEP_MARGIN),\n        False otherwise.\n    \"\"\"\n    return distilled_rate >= base_rate - KEEP_MARGIN\n```",
+     "tokens": 169,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy\nimport random\nimport pathlib\nimport json\n\nKEEP_MARGIN = 0.03\n\ndef keeps(distilled_rate: float, base_rate: float) -> bool:\n    \"\"\"\n    Determines if the distilled model should be kept based on its pass rate compared to the base model.\n    \n    The distilled model is kept if its pass rate trails the base model by at most KEEP_MARGIN (inclusive).\n    \n    Args:\n        distilled_rate: The pass rate of the distilled model.\n        base_rate: The pass rate of the base model.\n    \n    Returns:\n        True if the distilled model's pass rate is within KEEP_MARGIN of the base rate (i.e., distilled_rate >= base_rate - KEEP_MARGIN),\n        otherwise False.\n    \"\"\"\n    return distilled_rate >= base_rate - KEEP_MARGIN\n```",
+     "tokens": 169,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy\nimport random\nimport pathlib\nimport json\n\ndef choose_temperature(base: dict[float, float], distilled: dict[float, float]) -> float:\n    # Find common keys\n    common_keys = set(base.keys()) & set(distilled.keys())\n    \n    if not common_keys:\n        # If no common keys, return the first key from base (or any key, since no valid comparison)\n        return next(iter(base.keys()))\n    \n    # Calculate mean score for each temperature\n    temperature_means = {}\n    for temp in common_keys:\n        base_score = base[temp]\n        distilled_score = distilled[temp]\n        mean_score = (base_score + distilled_score) / 2.0\n        temperature_means[temp] = mean_score\n    \n    # Find the temperature with the highest mean score\n    # Break ties by choosing the smaller temperature\n    sorted_temps = sorted(temperature_means.items(), key=lambda x: (-x[1], x[0]))\n    \n    return sorted_temps[0][0]\n```",
+     "tokens": 215,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy\nimport random\nimport pathlib\nimport json\n\ndef choose_temperature(base: dict[float, float], distilled: dict[float, float]) -> float:\n    # Find common keys\n    common_keys = set(base.keys()) & set(distilled.keys())\n    \n    if not common_keys:\n        # If no common keys, return the first key from base (or any key, as no valid comparison)\n        return next(iter(base.keys()))\n    \n    # Calculate mean score for each temperature\n    temperature_means = {}\n    for temp in common_keys:\n        base_score = base[temp]\n        distilled_score = distilled[temp]\n        mean_score = (base_score + distilled_score) / 2.0\n        temperature_means[temp] = mean_score\n    \n    # Find the temperature with highest mean score\n    # If there's a tie, choose the smaller temperature\n    sorted_temps = sorted(temperature_means.items(), key=lambda x: (-x[1], x[0]))\n    return sorted_temps[0][0]\n```",
+     "tokens": 216,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy\nimport random\nimport pathlib\nimport json\n\ndef choose_temperature(base: dict[float, float], distilled: dict[float, float]) -> float:\n    # Find common keys\n    common_keys = set(base.keys()) & set(distilled.keys())\n    \n    if not common_keys:\n        # If no common keys, we need to pick a temperature\n        # Since the problem states we have identical keys, this should not happen\n        # But for safety, return the first key in base\n        return next(iter(base.keys()))\n    \n    # Calculate mean score for each temperature\n    temperature_means = {}\n    for temp in common_keys:\n        base_score = base[temp]\n        distilled_score = distilled[temp]\n        mean_score = (base_score + distilled_score) / 2\n        temperature_means[temp] = mean_score\n    \n    # Find the temperature with the highest mean score\n    # Break ties by choosing the smaller temperature\n    sorted_temps = sorted(temperature_means.items(), key=lambda x: (-x[1], x[0]))\n    return sorted_temps[0][0]\n```",
+     "tokens": 232,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\ndef verdict(low: float, high: float, supported_above_zero: bool) -> str:\n    # Check if the interval is strictly above zero\n    if high > 0 and low > 0:\n        return 'supported'\n    # Check if the interval is strictly below zero\n    elif high < 0 and low < 0:\n        return 'refuted'\n    # All other cases (including zero or mixed signs)\n    else:\n        return 'cannot tell'\n```",
+     "tokens": 119,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\ndef verdict(low: float, high: float, supported_above_zero: bool) -> str:\n    # Check if the interval is strictly above zero\n    if high > 0 and low > 0:\n        return 'supported'\n    \n    # Check if the interval is strictly below zero\n    if high < 0 and low < 0:\n        return 'refuted'\n    \n    # All other cases (including intervals crossing zero or touching zero)\n    return 'cannot tell'\n```",
+     "tokens": 120,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\ndef verdict(low: float, high: float, supported_above_zero: bool) -> str:\n    # Check if the interval is strictly above zero\n    if high > 0 and low > 0:\n        return 'supported'\n    \n    # Check if the interval is strictly below zero\n    if high < 0 and low < 0:\n        return 'refuted'\n    \n    # All other cases (including intervals that cross zero or are zero)\n    return 'cannot tell'\n```",
+     "tokens": 121,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\nEQUIVALENCE_MARGIN = 0.03\n\ndef equivalence(low: float, high: float) -> str:\n    # Calculate the range of the interval\n    interval_width = high - low\n    \n    # Check if the interval is strictly positive or negative\n    if high > low:\n        return 'the first is higher'\n    elif high < low:\n        return 'the first is lower'\n    else:\n        # If low == high, check if the value is within equivalence margin\n        if abs(low) <= EQUIVALENCE_MARGIN:\n            return 'no difference'\n        else:\n            return 'cannot tell'\n```",
+     "tokens": 151,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\nEQUIVALENCE_MARGIN = 0.03\n\ndef equivalence(low: float, high: float) -> str:\n    # Calculate the range of the interval\n    interval = high - low\n    \n    # If the interval is strictly positive, the first is higher\n    if interval > 0:\n        return 'the first is higher'\n    \n    # If the interval is strictly negative, the first is lower\n    elif interval < 0:\n        return 'the first is lower'\n    \n    # If the interval is zero or within the equivalence margin, no difference\n    elif abs(interval) <= EQUIVALENCE_MARGIN:\n        return 'no difference'\n    \n    # Otherwise, cannot tell\n    else:\n        return 'cannot tell'\n```",
+     "tokens": 175,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\nEQUIVALENCE_MARGIN = 0.03\n\ndef equivalence(low: float, high: float) -> str:\n    \"\"\"\n    Determine the relationship between two intervals defined by low and high values.\n    \n    Args:\n        low: The lower bound of the interval\n        high: The upper bound of the interval\n        \n    Returns:\n        'the first is higher' if the interval is strictly positive\n        'the first is lower' if the interval is strictly negative\n        'no difference' if the interval is within +/- EQUIVALENCE_MARGIN of zero\n        'cannot tell' otherwise\n    \"\"\"\n    interval = high - low\n    \n    # Strictly positive interval\n    if interval > 0:\n        return 'the first is higher'\n    \n    # Strictly negative interval\n    elif interval < 0:\n        return 'the first is lower'\n    \n    # Zero or very small interval (within equivalence margin)\n    elif abs(interval) <= EQUIVALENCE_MARGIN:\n        return 'no difference'\n    \n    # Otherwise, cannot determine the relationship\n    else:\n        return 'cannot tell'\n```",
+     "tokens": 249,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\ndef break_even(one_time: float, trained_rate: float, trained_cost: float, other_rate: float, other_cost: float) -> float:\n    \"\"\"\n    Calculate the break-even point in query count where the cost of using a trained model\n    equals the cost of using an untrained model.\n    \n    Args:\n        one_time: One-time training cost (fixed cost)\n        trained_rate: Pass rate of the trained model\n        trained_cost: Cost per query for the trained model\n        other_rate: Pass rate of the untrained model\n        other_cost: Cost per query for the untrained model\n    \n    Returns:\n        The number of queries at which the total cost is equal for both models.\n        Returns infinity if there is no saving (i.e., trained model is never cost-effective).\n    \"\"\"\n    # If trained model has lower or equal cost per query, we need to check if it's ever beneficial\n    # The break-even point is when total cost is equal:\n    # one_time + trained_cost * queries = other_cost * queries / other_rate * (1 / trained_rate) * trained_rate\n    # Actually, we need to think in terms of effective cost per query considering pass rate.\n    \n    # Effective cost per query for trained model: (one_time / queries) + trained_cost\n    # Effective cost per query for untrained model: other_cost / other_rate\n    \n    # We want to find queries where:\n    # (one_time / queries) + trained_cost = other_cost / other_rate\n    \n    # Rearranging:\n    # one_time / queries = other_cost / other_rate - trained_cost\n    # queries = one_time / (other_cost / other_rate - trained_cost)\n    \n    # But this only works if other_cost /",
+     "tokens": 384,
+     "at_limit": true
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\ndef break_even(one_time: float, trained_rate: float, trained_cost: float, other_rate: float, other_cost: float) -> float:\n    \"\"\"\n    Calculate the break-even point in terms of query count where the cost of using a trained model\n    equals the cost of using an untrained model.\n    \n    Args:\n        one_time: One-time training cost (fixed cost for training the model)\n        trained_rate: Pass rate of the trained model\n        trained_cost: Cost per query for the trained model\n        other_rate: Pass rate of the untrained model\n        other_cost: Cost per query for the untrained model\n    \n    Returns:\n        The query count at which the total cost is equal for both models.\n        Returns infinity if there is no saving (i.e., trained model is never cost-effective).\n    \"\"\"\n    # If the trained model has zero pass rate, it's not useful\n    if trained_rate == 0:\n        return float('inf')\n    \n    # If the untrained model has zero pass rate, it's not useful\n    if other_rate == 0:\n        return float('inf')\n    \n    # Calculate the effective cost per query for each model\n    # We need to find the number of queries where total cost is equal\n    \n    # Total cost for trained model: one_time + trained_cost * queries\n    # Total cost for untrained model: other_cost * queries\n    \n    # For break-even: one_time + trained_cost * queries = other_cost * queries\n    # => one_time = queries * (other_cost - trained_cost)\n    \n    # If other_cost <= trained_cost, then the trained model is never cheaper\n    if other_cost <= trained_cost:\n        return float('inf')\n    \n    # Solve for queries",
+     "tokens": 384,
+     "at_limit": true
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\ndef break_even(one_time: float, trained_rate: float, trained_cost: float, other_rate: float, other_cost: float) -> float:\n    \"\"\"\n    Calculate the break-even point in query count where the cost of using a trained model\n    equals the cost of using an untrained model.\n    \n    Args:\n        one_time: One-time training cost (e.g., development cost)\n        trained_rate: Pass rate of the trained model\n        trained_cost: Cost per query for the trained model\n        other_rate: Pass rate of the untrained model\n        other_cost: Cost per query for the untrained model\n    \n    Returns:\n        The query count at which the total cost is equal for both models.\n        Returns infinity if no saving is possible (i.e., trained model is never more cost-effective).\n    \"\"\"\n    # If trained rate is 0, we can't use the trained model effectively\n    if trained_rate == 0:\n        return float('inf')\n    \n    # If other rate is 0, the untrained model is ineffective\n    if other_rate == 0:\n        return float('inf')\n    \n    # Calculate the effective cost per query for each model\n    # The effective cost is the total cost per successful query\n    \n    # For trained model: (one_time + trained_cost * queries) / (trained_rate * queries)\n    # For untrained model: (other_cost * queries) / (other_rate * queries)\n    \n    # At break-even, the total cost per query (considering success rate) is equal\n    # So: (one_time + trained_cost * q) / (trained_rate * q) = (other_cost * q) / (other_rate * q)\n    \n    # Simplify: (one_time",
+     "tokens": 384,
+     "at_limit": true
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport numpy as np\nimport math\nimport random\nimport pathlib\nimport json\n\ndef interval(resampled: np.ndarray) -> tuple[float, float]:\n    n = len(resampled)\n    if n == 0:\n        return (0.0, 0.0)\n    \n    # Use numpy.percentile for finite samples\n    try:\n        lower_percentile = np.percentile(resampled, 2.5)\n        upper_percentile = np.percentile(resampled, 97.5)\n        return (lower_percentile, upper_percentile)\n    except:\n        # Fallback: use floor and ceiling ranks on n-1 with NaN handling\n        # For 95% bootstrap interval, we want 2.5th and 97.5th percentiles\n        # Using ranks on n-1: rank = (p * (n-1)) for p = 0.025 and 0.975\n        \n        p_lower = 0.025\n        p_upper = 0.975\n        \n        # Calculate ranks\n        rank_lower = (p_lower * (n - 1))\n        rank_upper = (p_upper * (n - 1))\n        \n        # Floor and ceiling\n        lower_rank = int(np.floor(rank_lower))\n        upper_rank = int(np.ceil(rank_upper))\n        \n        # Handle edge cases\n        if lower_rank < 0:\n            lower_rank = 0\n        if upper_rank >= n:\n            upper_rank = n - 1\n            \n        # Get values at these ranks\n        sorted_vals = np.sort(resampled)\n        \n        # If rank is out of bounds, use appropriate bounds\n        if lower_rank == 0:\n            lower_val = -np.inf\n        else:\n            lower_val = sorted_vals[lower_rank - 1",
+     "tokens": 384,
+     "at_limit": true
+    },
+    {
+     "text": "```python\nimport numpy as np\nimport math\nimport random\nimport pathlib\nimport json\n\ndef interval(resampled: numpy.ndarray) -> tuple[float, float]:\n    \"\"\"\n    Compute a 95% bootstrap confidence interval using the percentile method.\n    \n    For finite samples, use numpy.percentile. Otherwise, use floor and ceiling ranks \n    on n-1 with NaN replaced by negative infinity for lower and positive infinity for upper.\n    \n    Args:\n        resampled: Array of resampled data points\n        \n    Returns:\n        Tuple of (lower_bound, upper_bound) as floats\n    \"\"\"\n    n = len(resampled)\n    \n    # If the array is empty, return (0.0, 0.0)\n    if n == 0:\n        return (0.0, 0.0)\n    \n    # Use numpy.percentile for finite samples (which is the standard percentile method)\n    # For 95% interval, we want 2.5th and 97.5th percentiles\n    lower = np.percentile(resampled, 2.5)\n    upper = np.percentile(resampled, 97.5)\n    \n    return (float(lower), float(upper))\n```",
+     "tokens": 254,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport numpy as np\nimport math\nimport random\nimport pathlib\nimport json\n\ndef interval(resampled: np.ndarray) -> tuple[float, float]:\n    n = len(resampled)\n    if n == 0:\n        return (0.0, 0.0)\n    \n    # Use numpy.percentile for finite samples\n    try:\n        lower = np.percentile(resampled, 2.5)\n        upper = np.percentile(resampled, 97.5)\n        return (lower, upper)\n    except:\n        # Fallback method: use floor and ceiling ranks on n-1\n        # For 95% bootstrap interval, we want 2.5th and 97.5th percentiles\n        # Using ranks on n-1: rank = (1 - p) * (n - 1) + 1\n        # For lower: p = 0.025, rank = (1 - 0.025) * (n - 1) + 1\n        # For upper: p = 0.975, rank = (1 - 0.975) * (n - 1) + 1\n        \n        # Calculate ranks\n        lower_rank = (1 - 0.025) * (n - 1) + 1\n        upper_rank = (1 - 0.975) * (n - 1) + 1\n        \n        # Convert to integer ranks (floor and ceiling)\n        lower_idx = int(np.floor(lower_rank)) - 1\n        upper_idx = int(np.ceil(upper_rank)) - 1\n        \n        # Handle edge cases\n        if lower_idx < 0:\n            lower_idx = 0\n        if upper_idx >= n:\n            upper_idx =",
+     "tokens": 384,
+     "at_limit": true
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy\nimport random\nimport pathlib\nimport json\n\ndef scoring_in_progress(registry_path: pathlib.Path) -> bool:\n    if not registry_path.exists():\n        return False\n    \n    with open(registry_path, 'r') as file:\n        try:\n            job_records = json.load(file)\n            for record in job_records:\n                if record.get('state') == 'IN_PROGRESS':\n                    return True\n            return False\n        except (json.JSONDecodeError, TypeError):\n            return False\n```",
+     "tokens": 110,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy\nimport random\nimport pathlib\nimport json\n\ndef scoring_in_progress(registry_path: pathlib.Path) -> bool:\n    if not registry_path.exists():\n        return False\n    \n    with open(registry_path, 'r') as file:\n        try:\n            job_records = json.load(file)\n            for record in job_records:\n                if record.get('state') == 'IN_PROGRESS':\n                    return True\n            return False\n        except (json.JSONDecodeError, TypeError):\n            return False\n```",
+     "tokens": 110,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy\nimport random\nimport pathlib\nimport json\n\ndef scoring_in_progress(registry_path: pathlib.Path) -> bool:\n    if not registry_path.exists():\n        return False\n    \n    with open(registry_path, 'r') as file:\n        try:\n            job_records = json.load(file)\n            for record in job_records:\n                if record.get('state') == 'IN_PROGRESS':\n                    return True\n            return False\n        except (json.JSONDecodeError, TypeError):\n            return False\n```",
+     "tokens": 110,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\ndef subset(problems: list[lcb.LcbProblem], size: int, seed: int) -> list[tuple[int, lcb.LcbProblem]]:\n    if not problems or size <= 0:\n        return []\n    \n    # Create a random number generator with the given seed\n    rng = random.Random(seed)\n    \n    # Get the list of problem IDs (we'll use the original index as the ID)\n    problem_ids = [str(i) for i in range(len(problems))]\n    problem_ids.sort()  # Sort to ensure deterministic selection\n    \n    # Sample up to 'size' unique problem IDs from the sorted list\n    sampled_indices = rng.sample(problem_ids, min(size, len(problem_ids)))\n    \n    # Create the result list with (original_index, problem_object) pairs in input order\n    result = []\n    for i, problem in enumerate(problems):\n        if str(i) in sampled_indices:\n            result.append((i, problem))\n    \n    return result\n```",
+     "tokens": 224,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\ndef subset(problems: list[lcb.LcbProblem], size: int, seed: int) -> list[tuple[int, lcb.LcbProblem]]:\n    if not problems or size <= 0:\n        return []\n    \n    # Create a random number generator with the given seed\n    rng = random.Random(seed)\n    \n    # Generate unique problem_id strings from the problems\n    problem_ids = [str(problem.problem_id) for problem in problems]\n    sorted_ids = sorted(set(problem_ids))\n    \n    # Sample up to 'size' unique problem IDs\n    sampled_ids = rng.sample(sorted_ids, min(size, len(sorted_ids)))\n    \n    # Create result list with original indices and problem objects\n    result = []\n    for i, problem in enumerate(problems):\n        if str(problem.problem_id) in sampled_ids:\n            result.append((i, problem))\n    \n    # Ensure we don't exceed the requested size\n    return result[:size]\n```",
+     "tokens": 216,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\ndef subset(problems: list[lcb.LcbProblem], size: int, seed: int) -> list[tuple[int, lcb.LcbProblem]]:\n    if not problems or size <= 0:\n        return []\n    \n    # Create a random number generator with the given seed\n    rng = random.Random(seed)\n    \n    # Extract problem IDs and sort them to ensure deterministic ordering\n    problem_ids = [str(problem.problem_id) for problem in problems]\n    sorted_ids = sorted(problem_ids)\n    \n    # Generate up to 'size' unique indices from the sorted IDs\n    selected_indices = set()\n    selected = []\n    \n    for i, problem_id in enumerate(sorted_ids):\n        if len(selected) >= size:\n            break\n            \n        # Use random selection to pick unique problem IDs\n        # We'll use the sorted order to ensure we don't pick duplicates\n        # and use the random number generator to decide which ones to pick\n        if len(selected) < size:\n            # We need to pick unique indices, so we'll use a set to track selected ones\n            # and pick from the sorted list\n            selected_indices.add(i)\n    \n    # Convert selected indices to a list and sort them to maintain input order\n    selected_indices = sorted(list(selected_indices))\n    \n    # If we have more than 'size' selected, truncate\n    selected_indices = selected_indices[:size]\n    \n    # Return (original index, problem object) pairs in input order\n    result = []\n    for i, problem in enumerate(problems):\n        if i in selected_indices:\n            result.append((i, problem))\n    \n    return result\n```",
+     "tokens": 358,
+     "at_limit": false
+    }
+   ]
+  ]
+ },
+ {
+  "model": "Qwen3-4B-Instruct-2507",
+  "variant": "base",
+  "context": "rag",
+  "seconds": 28.52029556798516,
+  "peak_mib": 9684.41845703125,
+  "answers": [
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nKEEP_MARGIN = 0.03\n\ndef keeps(distilled_rate: float, base_rate: float) -> bool:\n    \"\"\"Returns True if the distilled rate is at least as good as the base rate within KEEP_MARGIN.\"\"\"\n    return abs(distilled_rate - base_rate) <= KEEP_MARGIN\n```",
+     "tokens": 86,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nKEEP_MARGIN = 0.03\n\ndef keeps(distilled_rate: float, base_rate: float) -> bool:\n    \"\"\"Returns True if the distilled rate is at least as good as the base rate within KEEP_MARGIN.\"\"\"\n    return abs(distilled_rate - base_rate) <= KEEP_MARGIN\n```",
+     "tokens": 86,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\n# Project constants\nKEEP_MARGIN = 0.03\n\ndef keeps(distilled_rate: float, base_rate: float) -> bool:\n    \"\"\"Returns True if the distilled rate is at least as good as the base rate within KEEP_MARGIN.\"\"\"\n    return abs(distilled_rate - base_rate) <= KEEP_MARGIN\n```",
+     "tokens": 86,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\ndef choose_temperature(base: dict[float, float], distilled: dict[float, float]) -> float:\n    \"\"\"Given two mappings with identical keys, pick the temperature with the highest mean of both scores.\n    Break ties using the smaller temperature.\"\"\"\n    # Find common keys\n    common_keys = set(base.keys()) & set(distilled.keys())\n    \n    if not common_keys:\n        # If no common keys, return the smallest key from base (fallback)\n        return min(base.keys()) if base else 0.0\n    \n    # Calculate mean score for each temperature in common keys\n    base_scores = [base[k] for k in common_keys]\n    distilled_scores = [distilled[k] for k in common_keys]\n    \n    # Compute mean of both scores for each temperature\n    combined_scores = [base_scores[i] + distilled_scores[i] for i in range(len(base_scores))]\n    \n    # Find the temperature with the highest mean score\n    max_mean = max(combined_scores)\n    best_temps = [k for k in common_keys if base[k] + distilled[k] == max_mean]\n    \n    # Break ties by choosing the smaller temperature\n    return min(best_temps)\n```",
+     "tokens": 265,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\ndef choose_temperature(base: dict[float, float], distilled: dict[float, float]) -> float:\n    \"\"\"Given two mappings with identical keys, pick the temperature with the highest mean of both scores.\n    Break ties using the smaller temperature.\"\"\"\n    # Find the common keys\n    common_keys = set(base.keys()) & set(distilled.keys())\n    \n    if not common_keys:\n        # If no common keys, return the smallest temperature from base (fallback)\n        return min(base.keys()) if base else 0.0\n    \n    # Calculate mean score for each common temperature\n    base_scores = [base[k] for k in common_keys]\n    distilled_scores = [distilled[k] for k in common_keys]\n    \n    # Compute mean of both scores for each temperature\n    combined_scores = [base_scores[i] + distilled_scores[i] for i in range(len(base_scores))]\n    \n    # Find the temperature with the highest mean score\n    max_mean_temp = None\n    max_mean_score = -float('inf')\n    \n    for temp in common_keys:\n        score = base[temp] + distilled[temp]\n        if score > max_mean_score:\n            max_mean_score = score\n            max_mean_temp = temp\n        elif score == max_mean_score and temp < max_mean_temp:\n            max_mean_temp = temp\n    \n    return max_mean_temp\n```",
+     "tokens": 297,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\ndef choose_temperature(base: dict[float, float], distilled: dict[float, float]) -> float:\n    \"\"\"Given two mappings with identical keys, pick the temperature with the highest mean of both scores.\n    Break ties using the smaller temperature.\"\"\"\n    # Find the common keys\n    common_keys = set(base.keys()) & set(distilled.keys())\n    \n    if not common_keys:\n        # If no common keys, return the smallest key from base (fallback)\n        return min(base.keys()) if base else 0.0\n    \n    # Calculate mean score for each temperature in common keys\n    base_scores = [base[k] for k in common_keys]\n    distilled_scores = [distilled[k] for k in common_keys]\n    \n    # Compute mean of both scores for each temperature\n    combined_scores = [base_scores[i] + distilled_scores[i] for i in range(len(base_scores))]\n    \n    # Find the temperature with the highest mean score\n    max_mean = max(combined_scores)\n    best_temps = [k for k in common_keys if base[k] + distilled[k] == max_mean]\n    \n    # Break ties by choosing the smaller temperature\n    return min(best_temps)\n```",
+     "tokens": 266,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\ndef verdict(low: float, high: float, supported_above_zero: bool) -> str:\n    \"\"\"Determine the verdict based on the interval [low, high] and whether it supports values above zero.\n    \n    For an interval strictly above zero (low > 0), return 'supported' if supported_above_zero is True, \n    otherwise 'refuted'. For an interval strictly below zero (high < 0), reverse the logic: \n    return 'supported' if supported_above_zero is False, otherwise 'refuted'. \n    For intervals that include zero or are ambiguous (i.e., not strictly positive or strictly negative), \n    return 'cannot tell'.\n    \n    Args:\n        low: The lower bound of the interval.\n        high: The upper bound of the interval.\n        supported_above_zero: Whether the interval supports values above zero.\n    \n    Returns:\n        'supported', 'refuted', or 'cannot tell' based on the interval and supported_above_zero.\n    \"\"\"\n    if low > 0:\n        return \"supported\" if supported_above_zero else \"refuted\"\n    elif high < 0:\n        return \"supported\" if not supported_above_zero else \"refuted\"\n    else:\n        return \"cannot tell\"\n```",
+     "tokens": 275,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\ndef verdict(low: float, high: float, supported_above_zero: bool) -> str:\n    \"\"\"Determine the verdict based on the interval [low, high] and whether it supports values above zero.\n    \n    For an interval strictly above zero (low > 0), return 'supported' if supported_above_zero is True,\n    otherwise 'refuted'. For an interval strictly negative (high < 0), reverse the logic.\n    For all other intervals (including zero, or non-strictly positive/negative), return 'cannot tell'.\n    \n    Args:\n        low: The lower bound of the interval.\n        high: The upper bound of the interval.\n        supported_above_zero: Whether the interval supports values above zero.\n    \n    Returns:\n        'supported', 'refuted', or 'cannot tell' based on the conditions.\n    \"\"\"\n    if low > 0:\n        return \"supported\" if supported_above_zero else \"refuted\"\n    elif high < 0:\n        return \"refuted\" if supported_above_zero else \"supported\"\n    else:\n        return \"cannot tell\"\n```",
+     "tokens": 245,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\ndef verdict(low: float, high: float, supported_above_zero: bool) -> str:\n    \"\"\"Determine the verdict based on the interval [low, high] and whether it supports values above zero.\"\"\"\n    # If the interval is strictly above zero (low > 0)\n    if low > 0:\n        return \"supported\" if supported_above_zero else \"refuted\"\n    # If the interval is strictly below zero (high < 0)\n    elif high < 0:\n        return \"refuted\" if supported_above_zero else \"supported\"\n    # Otherwise, we cannot determine the verdict\n    else:\n        return \"cannot tell\"\n```",
+     "tokens": 155,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\nEQUIVALENCE_MARGIN = 0.03\n\ndef equivalence(low: float, high: float) -> str:\n    \"\"\"Strictly positive or negative intervals yield 'the first is higher' or 'the first is lower'. \n    Otherwise yield 'no difference' when entirely within plus or minus EQUIVALENCE_MARGIN (0.03), \n    else 'cannot tell'.\n    \"\"\"\n    diff = high - low\n    if diff > 0:\n        return \"the first is higher\"\n    elif diff < 0:\n        return \"the first is lower\"\n    else:\n        # diff == 0, check if within equivalence margin\n        if abs(diff) <= EQUIVALENCE_MARGIN:\n            return \"no difference\"\n        else:\n            return \"cannot tell\"\n```",
+     "tokens": 184,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\nEQUIVALENCE_MARGIN = 0.03\n\ndef equivalence(low: float, high: float) -> str:\n    \"\"\"Strictly positive or negative intervals yield 'the first is higher' or 'the first is lower'. \n    Otherwise yield 'no difference' when entirely within plus or minus EQUIVALENCE_MARGIN (0.03), \n    else 'cannot tell'.\n    \"\"\"\n    diff = high - low\n    if diff > EQUIVALENCE_MARGIN:\n        return \"the first is lower\" if low < high else \"the first is higher\"\n    elif diff < -EQUIVALENCE_MARGIN:\n        return \"the first is higher\" if low < high else \"the first is lower\"\n    else:\n        return \"no difference\"\n```",
+     "tokens": 180,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\nEQUIVALENCE_MARGIN = 0.03\n\ndef equivalence(low: float, high: float) -> str:\n    \"\"\"Strictly positive or negative intervals yield 'the first is higher' or 'the first is lower'. \n    Otherwise yield 'no difference' when entirely within plus or minus EQUIVALENCE_MARGIN (0.03), \n    else 'cannot tell'.\n    \"\"\"\n    diff = high - low\n    if diff > 0:\n        return \"the first is higher\"\n    elif diff < 0:\n        return \"the first is lower\"\n    else:\n        # diff == 0, check if within equivalence margin\n        if abs(diff) <= EQUIVALENCE_MARGIN:\n            return \"no difference\"\n        else:\n            return \"cannot tell\"\n```",
+     "tokens": 184,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport numpy as np\nimport math\nimport random\nimport pathlib\nimport json\n\ndef break_even(one_time: float, trained_rate: float, trained_cost: float, other_rate: float, other_cost: float) -> float | np.inf:\n    \"\"\"\n    Calculate the break-even query count where the total cost of using the trained model\n    equals the total cost of using the other model.\n    \n    Args:\n        one_time: One-time training cost (fixed cost)\n        trained_rate: Pass rate of the trained model\n        trained_cost: Cost per query for the trained model\n        other_rate: Pass rate of the other model\n        other_cost: Cost per query for the other model\n    \n    Returns:\n        The query count at which costs are equal, or infinity if no break-even point exists.\n    \"\"\"\n    # If both models have the same pass rate, then the cost per query determines the break-even\n    # If trained_rate == other_rate, then we compare costs directly\n    if trained_rate == other_rate:\n        # If trained_cost <= other_cost, then trained model is always cheaper or equal\n        # So break-even is infinity (no point where it's better to switch)\n        if trained_cost <= other_cost:\n            return np.inf\n        else:\n            # If trained_cost > other_cost, then trained model is worse, so break-even is infinity\n            return np.inf\n    \n    # If trained_rate > other_rate, trained model is more efficient\n    # We can find the break-even point where:\n    # one_time + trained_count * trained_cost = other_count * other_cost\n    # where trained_count = query_count * trained_rate, other_count = query_count * other_rate\n    # So:\n    # one_time + query_count * trained_rate * trained_cost = query_count * other_rate * other_cost\n    #",
+     "tokens": 384,
+     "at_limit": true
+    },
+    {
+     "text": "```python\nimport numpy as np\nimport math\nimport random\nimport pathlib\nimport json\n\ndef break_even(one_time: float, trained_rate: float, trained_cost: float, other_rate: float, other_cost: float) -> float | np.inf:\n    \"\"\"\n    Calculate the break-even query count where the total cost of using the trained model\n    equals the total cost of using the other model.\n    \n    Args:\n        one_time: One-time training cost (fixed cost)\n        trained_rate: Pass rate of the trained model\n        trained_cost: Cost per query for the trained model\n        other_rate: Pass rate of the other (untrained) model\n        other_cost: Cost per query for the other model\n    \n    Returns:\n        The query count at which costs are equal, or infinity if no solution exists.\n    \"\"\"\n    # If both models have the same pass rate, we can only break even if costs are equal\n    # or if there's no saving (no break-even point)\n    \n    # If trained_rate == other_rate, then we compare costs per query\n    if trained_rate == other_rate:\n        if trained_cost == other_cost:\n            # Costs are equal per query, so break-even at any query count\n            # But since we're looking for a specific point, and cost is identical,\n            # we return infinity meaning no unique break-even point\n            return np.inf\n        else:\n            # Costs per query are different, so we never break even\n            # (unless one_time is infinite, but it's not)\n            return np.inf\n    \n    # If trained_rate > other_rate, trained model is more efficient\n    # We can solve for query count where total cost is equal\n    # Total cost: one_time + trained_count * trained_cost = other_count * other_cost\n    # Let q be the number of queries",
+     "tokens": 384,
+     "at_limit": true
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\ndef break_even(one_time: float, trained_rate: float, trained_cost: float, other_rate: float, other_cost: float) -> float | np.inf:\n    \"\"\"\n    Calculate the query count at which the total cost of using the trained model equals\n    the total cost of using the other model, considering a one-time training cost.\n    \n    Args:\n        one_time: One-time training cost (fixed cost, paid once)\n        trained_rate: Pass rate of the trained model\n        trained_cost: Cost per query for the trained model\n        other_rate: Pass rate of the other model\n        other_cost: Cost per query for the other model\n    \n    Returns:\n        The break-even query count (number of queries), or infinity if no break-even point exists.\n    \"\"\"\n    # If the trained model has a better pass rate and is cheaper per query, \n    # or if the rates are equal, we can compute break-even.\n    \n    # If trained_rate == other_rate, then the only difference is cost per query.\n    # If trained_cost < other_cost, then trained model is cheaper per query, so break-even is infinity (always better)\n    # If trained_cost > other_cost, then other model is cheaper, so break-even is infinity (never better)\n    # If rates are equal, then break-even is infinity if trained_cost >= other_cost\n    \n    # If trained_rate > other_rate, then trained model is better at passing, so we can have a break-even point\n    # If trained_rate < other_rate, then other model is better, so trained model will never be cost-effective\n    \n    # If trained_rate <= other_rate, then trained model is not better, so break-even is infinity\n    if trained_rate <= other_rate:\n        return np",
+     "tokens": 384,
+     "at_limit": true
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy\nimport random\nimport pathlib\nimport json\n\ndef interval(resampled: numpy.ndarray) -> tuple[float, float]:\n    \"\"\"\n    Return two floats for a percentile 95% bootstrap interval.\n    Use numpy.percentile for finite samples. Otherwise take floor and ceiling ranks on n-1 \n    with NaN replaced by negative infinity for lower and positive infinity for upper.\n    Example: assert interval(numpy.zeros(15)) == (0., 0.)\n    \"\"\"\n    n = len(resampled)\n    if n == 0:\n        return float('nan'), float('nan')\n    \n    # Use numpy.percentile for finite samples\n    try:\n        lower = numpy.percentile(resampled, 2.5)\n        upper = numpy.percentile(resampled, 97.5)\n        return float(lower), float(upper)\n    except:\n        # Fallback: handle case where numpy.percentile fails (e.g., due to NaNs)\n        # Replace NaNs with \u00b1inf for rank-based calculation\n        clean_data = resampled.copy()\n        clean_data[numpy.isnan(clean_data)] = float('inf') if numpy.isnan(clean_data).all() else -float('inf')\n        \n        # If all values are NaN, return negative and positive infinity\n        if numpy.all(numpy.isnan(clean_data)):\n            return float('-inf'), float('inf')\n        \n        # Compute ranks on n-1 for floor and ceiling\n        # For 95% interval, we want 2.5th and 97.5th percentiles\n        # Using rank on n-1: rank = (1 - p) * (n - 1) + 1\n        p_lower = 0.025\n        p_upper = 0.975\n        \n        # Compute rank indices (1-based)\n",
+     "tokens": 384,
+     "at_limit": true
+    },
+    {
+     "text": "```python\nimport math\nimport numpy\nimport random\nimport pathlib\nimport json\n\ndef interval(resampled: numpy.ndarray) -> tuple[float, float]:\n    \"\"\"\n    Return two floats for a percentile 95% bootstrap interval.\n    Use numpy.percentile for finite samples. Otherwise take floor and ceiling ranks on n-1 \n    with NaN replaced by negative infinity for lower and positive infinity for upper.\n    Example: assert interval(numpy.zeros(15)) == (0., 0.)\n    \"\"\"\n    n = len(resampled)\n    if n == 0:\n        return float('nan'), float('nan')\n    \n    # Check if there are any NaN values\n    if numpy.any(numpy.isnan(resampled)):\n        # Replace NaN with -inf for lower bound and +inf for upper bound\n        # Then compute percentiles on the modified array\n        resampled_no_nan = resampled.copy()\n        resampled_no_nan[numpy.isnan(resampled_no_nan)] = -float('inf')\n        \n        lower = numpy.percentile(resampled_no_nan, 2.5)\n        upper = numpy.percentile(resampled_no_nan, 97.5)\n        \n        # If all values were NaN, return NaNs\n        if numpy.isnan(lower) and numpy.isnan(upper):\n            return float('nan'), float('nan')\n        \n        return float(lower), float(upper)\n    \n    # For finite samples without NaN, use numpy.percentile for 2.5th and 97.5th percentiles\n    lower = numpy.percentile(resampled, 2.5)\n    upper = numpy.percentile(resampled, 97.5)\n    \n    return float(lower), float(upper)\n```",
+     "tokens": 353,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy\nimport random\nimport pathlib\nimport json\n\ndef interval(resampled: numpy.ndarray) -> tuple[float, float]:\n    \"\"\"\n    Return two floats for a percentile 95% bootstrap interval.\n    Use numpy.percentile for finite samples. Otherwise take floor and ceiling ranks on n-1 \n    with NaN replaced by negative infinity for lower and positive infinity for upper.\n    Example: assert interval(numpy.zeros(15)) == (0., 0.)\n    \"\"\"\n    n = len(resampled)\n    if n == 0:\n        return float('nan'), float('nan')\n    \n    # Use numpy.percentile for finite samples\n    try:\n        lower = numpy.percentile(resampled, 2.5)\n        upper = numpy.percentile(resampled, 97.5)\n        return float(lower), float(upper)\n    except:\n        # Fallback to rank-based method for cases where percentile fails\n        # Replace NaN with -inf and +inf for edge cases\n        resampled_clean = resampled.copy()\n        resampled_clean[numpy.isnan(resampled_clean)] = -numpy.inf if numpy.isnan(resampled_clean).any() else float('nan')\n        \n        # If all values are NaN, return negative and positive infinity\n        if numpy.all(numpy.isnan(resampled_clean)):\n            return float('-inf'), float('inf')\n        \n        # Compute ranks on n-1 for 2.5th and 97.5th percentiles\n        # For 95% interval, we want 2.5th and 97.5th percentiles\n        # Using rank-based method: floor((p * (n-1)) + 1) and ceil((p * (n-1)) + 1)\n        \n        # Handle edge cases: if n == 1, return same value",
+     "tokens": 384,
+     "at_limit": true
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy\nimport random\nimport pathlib\nimport json\n\ndef scoring_in_progress(registry_path: pathlib.Path) -> bool:\n    \"\"\"A missing registry file means False. Otherwise read a JSON object of job records. Return whether any state equals eval_test.IN_PROGRESS.\"\"\"\n    if not registry_path.exists():\n        return False\n    \n    with open(registry_path, 'r') as f:\n        try:\n            data = json.load(f)\n            if not isinstance(data, dict):\n                return False\n            for state in data.values():\n                if isinstance(state, str) and state == \"eval_test.IN_PROGRESS\":\n                    return True\n            return False\n        except (json.JSONDecodeError, TypeError):\n            return False\n```",
+     "tokens": 153,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy\nimport random\nimport pathlib\nimport json\n\ndef scoring_in_progress(registry_path: pathlib.Path) -> bool:\n    \"\"\"A missing registry file means False. Otherwise read a JSON object of job records. Return whether any state equals eval_test.IN_PROGRESS.\"\"\"\n    if not registry_path.exists():\n        return False\n    \n    with open(registry_path, 'r') as f:\n        try:\n            data = json.load(f)\n            if not isinstance(data, list):\n                return False\n            for record in data:\n                if isinstance(record, dict) and 'state' in record and record['state'] == 'eval_test.IN_PROGRESS':\n                    return True\n        except (json.JSONDecodeError, TypeError):\n            return False\n    \n    return False\n```",
+     "tokens": 161,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy\nimport random\nimport pathlib\nimport json\n\ndef scoring_in_progress(registry_path: pathlib.Path) -> bool:\n    \"\"\"A missing registry file means False. Otherwise read a JSON object of job records. Return whether any state equals eval_test.IN_PROGRESS.\"\"\"\n    if not registry_path.exists():\n        return False\n    \n    with open(registry_path, 'r') as f:\n        try:\n            data = json.load(f)\n            # Assuming the data is a list of job records, each with a 'state' field\n            for record in data:\n                if record.get('state') == 'eval_test.IN_PROGRESS':\n                    return True\n            return False\n        except (json.JSONDecodeError, KeyError):\n            return False\n```",
+     "tokens": 158,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\ndef subset(\n    problems: list[lcb.LcbProblem], size: int, seed: int\n) -> list[tuple[int, lcb.LcbProblem]]:\n    if not problems or size <= 0:\n        return []\n    \n    # Create a random number generator with the given seed\n    rng = random.Random(seed)\n    \n    # Generate a list of unique problem IDs from the problems\n    problem_ids = [str(problem.problem_id) for problem in problems]\n    unique_ids = list(set(problem_ids))\n    unique_ids.sort()\n    \n    # Sample up to 'size' unique problem IDs\n    sampled_ids = []\n    sampled_indices = []\n    \n    # Use a set to track which problem IDs we've already selected\n    selected_ids = set()\n    \n    # Sample unique problem IDs\n    for i, problem_id in enumerate(unique_ids):\n        if len(sampled_ids) >= size:\n            break\n        if problem_id not in selected_ids:\n            selected_ids.add(problem_id)\n            sampled_ids.append(problem_id)\n    \n    # Map the sampled IDs back to original indices and problems\n    # We need to preserve input order, so we create a mapping from problem_id to index\n    problem_id_to_index = {}\n    for i, problem in enumerate(problems):\n        problem_id_to_index[str(problem.problem_id)] = i\n    \n    # Create the result list with original indices and problems\n    result = []\n    for problem_id in sampled_ids:\n        original_index = problem_id_to_index[problem_id]\n        result.append((original_index, problems[original_index]))\n    \n    # If we sampled fewer than 'size' problems, we need to ensure we don't exceed the original list\n    # But since we're sampling unique IDs and preserving input order, we're already",
+     "tokens": 384,
+     "at_limit": true
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\ndef subset(\n    problems: list[lcb.LcbProblem], size: int, seed: int\n) -> list[tuple[int, lcb.LcbProblem]]:\n    if not problems or size <= 0:\n        return []\n    \n    # Create a random number generator with the given seed\n    rng = random.Random(seed)\n    \n    # Get the list of problem IDs (we'll use their original indices as keys)\n    problem_ids = [str(i) for i in range(len(problems))]\n    problem_ids.sort()  # Sort the indices to ensure deterministic ordering\n    \n    # Sample up to 'size' unique problem indices from the sorted list\n    sampled_indices = []\n    selected_indices = set()\n    \n    for idx in range(len(problem_ids)):\n        if len(sampled_indices) >= size:\n            break\n        if rng.random() < 1.0:  # Always select with probability 1.0 to ensure we pick at most size\n            if idx < len(problem_ids) and len(sampled_indices) < size:\n                selected_indices.add(problem_ids[idx])\n    \n    # Convert selected indices back to original indices and pair with problems\n    result = []\n    for i in range(len(problems)):\n        if str(i) in selected_indices:\n            result.append((i, problems[i]))\n    \n    # Ensure we don't exceed the requested size\n    if len(result) > size:\n        result = result[:size]\n    \n    return result\n```",
+     "tokens": 321,
+     "at_limit": false
+    },
+    {
+     "text": "```python\nimport math\nimport numpy as np\nimport random\nimport pathlib\nimport json\n\ndef subset(\n    problems: list[lcb.LcbProblem], size: int, seed: int\n) -> list[tuple[int, lcb.LcbProblem]]:\n    if not problems or size <= 0:\n        return []\n    \n    if size >= len(problems):\n        return [(i, problems[i]) for i in range(len(problems))]\n    \n    # Create a random number generator with the given seed\n    rng = random.Random(seed)\n    \n    # Get sorted list of problem indices\n    indices = list(range(len(problems)))\n    rng.shuffle(indices)\n    \n    # Select the first 'size' indices\n    selected_indices = indices[:size]\n    \n    # Return (original index, problem object) pairs in input order\n    result = []\n    for i in range(len(problems)):\n        if i in selected_indices:\n            result.append((i, problems[i]))\n    \n    return result\n```",
+     "tokens": 207,
+     "at_limit": false
+    }
+   ]
+  ]
+ },
+ {
+  "model": "Qwen3-4B-Instruct-2507",
+  "variant": "trained",
+  "context": "plain",
+  "seconds": 18.975578416022472,
+  "peak_mib": 9029.328125,
+  "answers": [
+   [
+    {
+     "text": "```python\ndef keeps(distilled_rate: float, base_rate: float) -> bool:\n    return abs(distilled_rate - base_rate) <= KEEP_MARGIN\n```",
+     "tokens": 35,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef keeps(distilled_rate: float, base_rate: float) -> bool:\n    return abs(distilled_rate - base_rate) <= KEEP_MARGIN\n```",
+     "tokens": 35,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef keeps(distilled_rate: float, base_rate: float) -> bool:\n    return abs(distilled_rate - base_rate) <= KEEP_MARGIN\n```",
+     "tokens": 35,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef choose_temperature(base: dict[float, float], distilled: dict[float, float]) -> float:\n    # Calculate the mean score for each temperature\n    means = {}\n    for temp in base:\n        if temp in distilled:\n            mean_score = (base[temp] + distilled[temp]) / 2\n            means[temp] = mean_score\n    # Find the temperature with the highest mean score\n    # If there is a tie, pick the smaller temperature\n    sorted_temps = sorted(means.items(), key=lambda x: (-x[1], x[0]))\n    return sorted_temps[0][0]\n```",
+     "tokens": 132,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef choose_temperature(base: dict[float, float], distilled: dict[float, float]) -> float:\n    # Create a list of tuples (temperature, mean_score)\n    temp_scores = []\n    for temp in base:\n        if temp in distilled:\n            mean_score = (base[temp] + distilled[temp]) / 2\n            temp_scores.append((temp, mean_score))\n    \n    # Sort by mean score (descending) and then by temperature (ascending)\n    temp_scores.sort(key=lambda x: (-x[1], x[0]))\n    \n    # Return the temperature with the highest mean score\n    # If there's a tie, the smaller temperature is chosen\n    return temp_scores[0][0]\n```",
+     "tokens": 150,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef choose_temperature(base: dict[float, float], distilled: dict[float, float]) -> float:\n    # We need to compute the mean score for each temperature in both dictionaries\n    # The key is that the keys are identical, so we can iterate over them\n    # For each temperature, we compute the mean of the base and distilled scores\n    # Then we pick the temperature with the highest mean score\n    # In case of a tie, we pick the smaller temperature\n\n    # Create a list of tuples (temperature, mean_score)\n    temperature_scores = []\n    for temp in base.keys():\n        mean_score = (base[temp] + distilled[temp]) / 2\n        temperature_scores.append((temp, mean_score))\n\n    # Sort by mean score (descending), and then by temperature (ascending) for ties\n    temperature_scores.sort(key=lambda x: (-x[1], x[0]))\n\n    # Return the temperature with the highest mean score\n    return temperature_scores[0][0]\n```",
+     "tokens": 210,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef verdict(low: float, high: float, supported_above_zero: bool) -> str:\n    if low > 0:\n        return 'supported' if supported_above_zero else 'refuted'\n    elif high < 0:\n        return 'refuted' if supported_above_zero else 'supported'\n    else:\n        return 'cannot tell'\n```",
+     "tokens": 75,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef verdict(low: float, high: float, supported_above_zero: bool) -> str:\n    if low > 0:\n        return 'supported'\n    elif high < 0:\n        return 'refuted'\n    else:\n        return 'cannot tell'\n```",
+     "tokens": 58,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef verdict(low: float, high: float, supported_above_zero: bool) -> str:\n    if low > 0:\n        return 'supported'\n    elif high < 0:\n        return 'refuted'\n    else:\n        return 'cannot tell'\n```",
+     "tokens": 58,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef equivalence(low: float, high: float) -> str:\n    margin = 0.03\n    if high - low > margin:\n        return 'the first is higher'\n    elif low - high > margin:\n        return 'the first is lower'\n    else:\n        return 'no difference'\n```",
+     "tokens": 68,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef equivalence(low: float, high: float) -> str:\n    if high - low > 0.03:\n        return 'the first is lower'\n    elif high - low < -0.03:\n        return 'the first is higher'\n    else:\n        return 'no difference'\n```",
+     "tokens": 67,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef equivalence(low: float, high: float) -> str:\n    margin = 0.03\n    if high - low > margin:\n        return 'the first is higher'\n    elif low - high > margin:\n        return 'the first is lower'\n    else:\n        return 'no difference'\n```",
+     "tokens": 68,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef break_even(one_time: float, trained_rate, trained_cost: float, other_rate, other_cost: float):\n    if trained_rate == other_rate:\n        return float('inf')\n    return one_time / (trained_cost - other_cost) / (trained_rate - other_rate)\n```",
+     "tokens": 63,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef break_even(one_time: float, trained_rate, trained_cost: float, other_rate, other_cost: float):\n    if trained_rate == other_rate:\n        return float('inf')\n    return one_time / (trained_cost / trained_rate - other_cost / other_rate)\n```",
+     "tokens": 61,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef break_even(one_time: float, trained_rate, trained_cost: float, other_rate, other_cost: float):\n    if trained_rate == other_rate:\n        return float('inf')\n    return one_time / (trained_cost - other_cost) / (trained_rate - other_rate)\n```",
+     "tokens": 63,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef interval(resampled: numpy.ndarray) -> tuple[float, float]:\n    n = len(resampled)\n    if n == 0:\n        return 0.0, 0.0\n    # Use numpy.percentile for finite samples\n    return numpy.percentile(resampled, 2.5), numpy.percentile(resampled, 97.5)\n```",
+     "tokens": 80,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef interval(resampled: numpy.ndarray) -> tuple[float, float]:\n    \"\"\"\n    Compute a 95% percentile bootstrap interval for a given resampled dataset.\n    \n    Parameters:\n    resampled (numpy.ndarray): Array of resampled data points.\n    \n    Returns:\n    tuple[float, float]: A tuple containing the lower and upper bounds of the 95% bootstrap interval.\n    \"\"\"\n    n = len(resampled)\n    if n == 0:\n        return (0.0, 0.0)\n    \n    # Calculate the 95% percentile interval using numpy's percentile function\n    lower_percentile = numpy.percentile(resampled, 2.5)\n    upper_percentile = numpy.percentile(resampled, 97.5)\n    \n    return (lower_percentile, upper_percentile)\n```",
+     "tokens": 173,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef interval(resampled: numpy.ndarray) -> tuple[float, float]:\n    n = len(resampled)\n    if n == 0:\n        return 0.0, 0.0\n    # Using numpy.percentile for finite samples\n    lower = numpy.percentile(resampled, 2.5)\n    upper = numpy.percentile(resampled, 97.5)\n    return lower, upper\n```",
+     "tokens": 90,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef scoring_in_progress(registry_path: pathlib.Path) -> bool:\n    if not registry_path.exists():\n        return False\n    with open(registry_path, 'r') as f:\n        data = json.load(f)\n    for record in data:\n        if record['state'] == eval_test.IN_PROGRESS:\n            return True\n    return False\n```",
+     "tokens": 76,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef scoring_in_progress(registry_path: pathlib.Path) -> bool:\n    if not registry_path.exists():\n        return False\n    with open(registry_path, 'r') as f:\n        data = json.load(f)\n    for record in data:\n        if record['state'] == eval_test.IN_PROGRESS:\n            return True\n    return False\n```",
+     "tokens": 76,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef scoring_in_progress(registry_path: pathlib.Path) -> bool:\n    if not registry_path.exists():\n        return False\n    with open(registry_path, 'r') as file:\n        records = json.load(file)\n    for record in records:\n        if record.get('state') == eval_test.IN_PROGRESS:\n            return True\n    return False\n```",
+     "tokens": 77,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef subset(problems: list[lcb.LcbProblem], size: int, seed: int) -> list[tuple[int, lcb.LcbProblem]]:\n    if size == 0 or len(problems) == 0:\n        return []\n    random_generator = random.Random(seed)\n    problem_ids = [str(problem.id) for problem in problems]\n    sorted_ids = sorted(problem_ids)\n    selected_ids = random_generator.sample(sorted_ids, min(size, len(sorted_ids)))\n    result = []\n    for problem in problems:\n        if str(problem.id) in selected_ids:\n            result.append((problems.index(problem), problem))\n    return result\n```",
+     "tokens": 136,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef subset(problems: list[lcb.LcbProblem], size: int, seed: int) -> list[tuple[int, lcb.LcbProblem]]:\n    if not problems or size == 0:\n        return []\n    \n    random_generator = random.Random(seed)\n    problem_ids = [str(problem.id) for problem in problems]\n    sorted_ids = sorted(problem_ids)\n    \n    # Sample up to 'size' unique problem IDs\n    sampled_ids = set()\n    selected_indices = []\n    \n    for i, problem in enumerate(problems):\n        problem_id = str(problem.id)\n        if len(sampled_ids) >= size:\n            break\n            \n        if problem_id in sorted_ids:\n            # Find the index in sorted_ids\n            try:\n                idx = sorted_ids.index(problem_id)\n                if idx < len(sorted_ids):\n                    sampled_ids.add(problem_id)\n                    selected_indices.append((i, problem))\n            except ValueError:\n                continue\n    \n    # If we didn't get enough unique IDs, sample more\n    while len(sampled_ids) < size:\n        # Pick a random problem from the list\n        rand_idx = random_generator.randint(0, len(problems) - 1)\n        problem_id = str(problems[rand_idx].id)\n        if problem_id not in sampled_ids:\n            sampled_ids.add(problem_id)\n            selected_indices.append((rand_idx, problems[rand_idx]))\n    \n    # Ensure we don't exceed the requested size\n    selected_indices = selected_indices[:size]\n    \n    return selected_indices\n```",
+     "tokens": 316,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef subset(problems: list[lcb.LcbProblem], size: int, seed: int) -> list[tuple[int, lcb.LcbProblem]]:\n    if size == 0 or len(problems) == 0:\n        return []\n    \n    # Use random.Random to generate a consistent sequence of random numbers\n    rng = random.Random(seed)\n    \n    # Extract problem IDs and sort them to ensure deterministic selection\n    problem_ids = sorted([str(problem.id) for problem in problems])\n    \n    # Sample up to 'size' unique problem IDs from the sorted list\n    selected_ids = set()\n    selected_indices = []\n    \n    for i, problem_id in enumerate(problem_ids):\n        if len(selected_ids) >= size:\n            break\n        if rng.random() < (size / len(problem_ids)):  # Probabilistic selection\n            selected_ids.add(problem_id)\n    \n    # Map selected IDs back to original indices and problems\n    result = []\n    for i, problem in enumerate(problems):\n        problem_id = str(problem.id)\n        if problem_id in selected_ids:\n            result.append((i, problem))\n    \n    # Ensure the result is in input order (by index)\n    return result\n```",
+     "tokens": 254,
+     "at_limit": false
+    }
+   ]
+  ]
+ },
+ {
+  "model": "Qwen3-4B-Instruct-2507",
+  "variant": "trained",
+  "context": "rag",
+  "seconds": 32.46474386402406,
+  "peak_mib": 9683.9697265625,
+  "answers": [
+   [
+    {
+     "text": "```python\ndef keeps(distilled_rate: float, base_rate: float) -> bool:\n    \"\"\"Returns True if the distilled model's pass rate is within KEEP_MARGIN of the base rate.\"\"\"\n    return abs(distilled_rate - base_rate) <= KEEP_MARGIN\n```",
+     "tokens": 55,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef keeps(distilled_rate: float, base_rate: float) -> bool:\n    \"\"\"Returns True if the distilled rate is at least as good as the base rate minus KEEP_MARGIN.\"\"\"\n    return distilled_rate >= base_rate - KEEP_MARGIN\n```",
+     "tokens": 53,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef keeps(distilled_rate: float, base_rate: float) -> bool:\n    \"\"\"Returns True if the distilled model's pass rate is within KEEP_MARGIN of the base rate.\"\"\"\n    return abs(distilled_rate - base_rate) <= KEEP_MARGIN\n```",
+     "tokens": 55,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef choose_temperature(base: dict[float, float], distilled: dict[float, float]) -> float:\n    \"\"\"Pick the temperature with the highest mean of both scores. Break ties using the smaller temperature.\"\"\"\n    # Calculate the mean score for each temperature\n    base_mean = sum(base.values()) / len(base) if base else 0\n    distilled_mean = sum(distilled.values()) / len(distilled) if distilled else 0\n    \n    # Compare the means and pick the temperature with the higher mean\n    if base_mean > distilled_mean:\n        return min(base.keys())\n    elif distilled_mean > base_mean:\n        return min(distilled.keys())\n    else:\n        # If the means are equal, pick the smaller temperature\n        return min(min(base.keys()), min(distilled.keys()))\n```",
+     "tokens": 164,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef choose_temperature(base: dict[float, float], distilled: dict[float, float]) -> float:\n    \"\"\"Choose the temperature with the highest mean of both scores. Break ties using the smaller temperature.\"\"\"\n    base_scores = list(base.values())\n    distilled_scores = list(distilled.values())\n    combined_scores = [b + d for b, d in zip(base_scores, distilled_scores)]\n    mean_score = sum(combined_scores) / len(combined_scores)\n    \n    # Find the temperature that maximizes the mean score\n    best_temp = None\n    best_mean = -1\n    \n    for temp in base:\n        if temp in distilled:\n            combined_score = base[temp] + distilled[temp]\n            mean_score = combined_score / 2\n            if mean_score > best_mean or (mean_score == best_mean and temp < best_temp):\n                best_mean = mean_score\n                best_temp = temp\n    \n    return best_temp\n```",
+     "tokens": 194,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef choose_temperature(base: dict[float, float], distilled: dict[float, float]) -> float:\n    \"\"\"Pick the temperature with the highest mean of both scores. Break ties using the smaller temperature.\"\"\"\n    base_mean = sum(base.values()) / len(base)\n    distilled_mean = sum(distilled.values()) / len(distilled)\n    \n    if base_mean > distilled_mean:\n        return min(base.keys())\n    elif distilled_mean > base_mean:\n        return min(distilled.keys())\n    else:\n        return min(base.keys())\n```",
+     "tokens": 110,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef verdict(low: float, high: float, supported_above_zero: bool) -> str:\n    \"\"\"Returns the verdict based on the interval and whether it supports values above zero.\n\n    For an interval strictly above zero, returns 'supported' if supported_above_zero is True, otherwise 'refuted'.\n    For an interval strictly negative, returns the reverse of the above.\n    For all other intervals, returns 'cannot tell'.\n\n    Args:\n        low: The lower bound of the interval.\n        high: The upper bound of the interval.\n        supported_above_zero: Whether the interval supports values above zero.\n\n    Returns:\n        A string representing the verdict: 'supported', 'refuted', or 'cannot tell'.\n    \"\"\"\n    if low > 0:\n        return \"supported\" if supported_above_zero else \"refuted\"\n    elif high < 0:\n        return \"refuted\" if supported_above_zero else \"supported\"\n    else:\n        return \"cannot tell\"\n```",
+     "tokens": 201,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef verdict(low: float, high: float, supported_above_zero: bool) -> str:\n    \"\"\"Returns the verdict based on the interval (low, high) and whether it supports values above zero.\n\n    For an interval strictly above zero, returns 'supported' if supported_above_zero is True, otherwise 'refuted'.\n    For an interval strictly negative, returns the opposite of supported_above_zero.\n    For all other intervals, returns 'cannot tell'.\n\n    Args:\n        low: The lower bound of the interval.\n        high: The upper bound of the interval.\n        supported_above_zero: Whether the interval supports values above zero.\n\n    Returns:\n        A string indicating the verdict: 'supported', 'refuted', 'cannot tell'.\n    \"\"\"\n    if low > 0:\n        return \"supported\" if supported_above_zero else \"refuted\"\n    elif high < 0:\n        return \"refuted\" if supported_above_zero else \"supported\"\n    else:\n        return \"cannot tell\"\n```",
+     "tokens": 206,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef verdict(low: float, high: float, supported_above_zero: bool) -> str:\n    if low > 0:\n        return \"supported\" if supported_above_zero else \"refuted\"\n    elif high < 0:\n        return \"refuted\" if supported_above_zero else \"supported\"\n    else:\n        return \"cannot tell\"\n```",
+     "tokens": 75,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef equivalence(low: float, high: float) -> str:\n    \"\"\"Returns a string describing the relationship between low and high based on their difference.\n\n    Strictly positive or negative intervals yield 'the first is higher' or 'the first is lower'. \n    Otherwise yield 'no difference' when entirely within plus or minus EQUIVALENCE_MARGIN (0.03), \n    else 'cannot tell'.\n    \"\"\"\n    diff = high - low\n    if diff > 0:\n        return \"the first is lower\"\n    elif diff < 0:\n        return \"the first is higher\"\n    else:\n        return \"no difference\" if abs(diff) <= EQUIVALENCE_MARGIN else \"cannot tell\"\n```",
+     "tokens": 151,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef equivalence(low: float, high: float) -> str:\n    \"\"\"Compare two floating point numbers and return a string indicating their relationship.\n\n    Strictly positive or negative intervals yield 'the first is higher' or 'the first is lower'.\n    Otherwise yield 'no difference' when entirely within plus or minus EQUIVALENCE_MARGIN (0.03),\n    else 'cannot tell'.\n    \"\"\"\n    if low < 0 < high:\n        return \"no difference\"\n    if low < 0 and high < 0:\n        return \"the first is lower\"\n    if low > 0 and high > 0:\n        return \"the first is higher\"\n    if low < high:\n        return \"the first is lower\"\n    if low > high:\n        return \"the first is higher\"\n    return \"no difference\"\n```",
+     "tokens": 175,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef equivalence(low: float, high: float) -> str:\n    \"\"\"Returns a string describing the relationship between low and high based on their difference.\n\n    Args:\n        low: The lower bound of the interval.\n        high: The higher bound of the interval.\n\n    Returns:\n        'the first is higher' if low > high,\n        'the first is lower' if low < high,\n        'no difference' if the absolute difference is within EQUIVALENCE_MARGIN (0.03),\n        'cannot tell' otherwise.\n    \"\"\"\n    diff = high - low\n    if diff > 0:\n        return \"the first is lower\"\n    elif diff < 0:\n        return \"the first is higher\"\n    elif abs(diff) <= 0.03:\n        return \"no difference\"\n    else:\n        return \"cannot tell\"\n```",
+     "tokens": 180,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef break_even(one_time: float, trained_rate: float, trained_cost: float, other_rate: float, other_cost: float) -> float | None:\n    \"\"\"Calculate the break-even point in terms of query count.\"\"\"\n    if trained_rate == 0 or other_rate == 0:\n        return float('inf')\n    if trained_rate == other_rate:\n        return float('inf')\n    if trained_rate > other_rate:\n        return (one_time - trained_cost * trained_rate) / (trained_cost - other_cost)\n    else:\n        return (one_time - other_cost * other_rate) / (other_cost - trained_cost)\n```",
+     "tokens": 136,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef break_even(one_time: float, trained_rate: float, trained_cost: float, other_rate: float, other_cost: float) -> float | None:\n    \"\"\"Calculate the break-even point in terms of query count.\"\"\"\n    # If the trained rate is 0 or the other rate is 0, we cannot have a break-even point\n    if trained_rate == 0 or other_rate == 0:\n        return float('inf')\n\n    # The break-even point is when the total cost of using the trained system equals the total cost of using the other system\n    # Total cost of trained system: one_time + (query_count * trained_cost)\n    # Total cost of other system: (query_count * other_cost)\n    # Set them equal and solve for query_count:\n    # one_time + query_count * trained_cost = query_count * other_cost\n    # one_time = query_count * (other_cost - trained_cost)\n    # query_count = one_time / (other_cost - trained_cost)\n\n    if other_cost == trained_cost:\n        # If costs are equal, we can't determine a break-even point (no saving)\n        return float('inf')\n    \n    query_count = one_time / (other_cost - trained_cost)\n    \n    # If the trained rate is higher than the other rate, we might not be saving money\n    # But the function is asking to return infinity wherever there is no saving\n    if trained_rate >= other_rate:\n        return float('inf')\n    \n    return query_count\n```",
+     "tokens": 318,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef break_even(one_time: float, trained_rate: float, trained_cost: float, other_rate: float, other_cost: float) -> float | None:\n    \"\"\"\n    Calculate the break-even point in terms of query count where the cost of using a trained model equals the cost of using an untrained model.\n    \n    Parameters:\n    - one_time: One-time cost of training the model.\n    - trained_rate: The pass rate (probability of success) of the trained model.\n    - trained_cost: The per-query cost of using the trained model.\n    - other_rate: The pass rate (probability of success) of the untrained model.\n    - other_cost: The per-query cost of using the untrained model.\n    \n    Returns:\n    - The break-even query count as a float. If no break-even point exists (e.g., when the trained model is always better), returns infinity.\n    \"\"\"\n    # If the trained model has a higher pass rate and is cheaper per query, it's always better\n    if trained_rate > other_rate and trained_cost < other_cost:\n        return float('inf')\n    \n    # If the trained model has a lower pass rate or is more expensive per query, we can calculate the break-even point\n    if trained_rate <= other_rate and trained_cost >= other_cost:\n        # No break-even point; trained model is worse or equal\n        return float('inf')\n    \n    # Calculate break-even point using the formula:\n    # one_time + (query_count * trained_cost) = query_count * other_cost\n    # one_time = query_count * (other_cost - trained_cost)\n    # query_count = one_time / (other_cost - trained_cost)\n    \n    if other_cost == trained_cost:\n        # If per-query costs are equal, the break-even point is only defined if one_time is 0",
+     "tokens": 384,
+     "at_limit": true
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef interval(resampled: numpy.ndarray) -> tuple[float, float]:\n    \"\"\"Return two floats for a percentile 95% bootstrap interval.\"\"\"\n    n = len(resampled)\n    if n == 0:\n        return float('nan'), float('nan')\n    if n == 1:\n        return resampled[0], resampled[0]\n    \n    # Use numpy.percentile for finite samples\n    lower = numpy.percentile(resampled, 2.5)\n    upper = numpy.percentile(resampled, 97.5)\n    \n    return lower, upper\n```",
+     "tokens": 124,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef interval(resampled: numpy.ndarray) -> tuple[float, float]:\n    \"\"\"Returns two floats for a percentile 95% bootstrap interval.\"\"\"\n    if len(resampled) == 0:\n        return 0.0, 0.0\n    # Use numpy percentile for finite samples\n    lower_percentile = numpy.percentile(resampled, 2.5)\n    upper_percentile = numpy.percentile(resampled, 97.5)\n    return lower_percentile, upper_percentile\n```",
+     "tokens": 108,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef interval(resampled: numpy.ndarray) -> tuple[float, float]:\n    \"\"\"Return the 95% bootstrap interval.\"\"\"\n    if len(resampled) == 0:\n        return float(\"nan\"), float(\"nan\")\n    if len(resampled) == 1:\n        return resampled[0], resampled[0]\n    lower = numpy.percentile(resampled, 2.5)\n    upper = numpy.percentile(resampled, 97.5)\n    return lower, upper\n```",
+     "tokens": 107,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef scoring_in_progress(registry_path: pathlib.Path) -> bool:\n    \"\"\"Return whether any state equals eval_test.IN_PROGRESS.\"\"\"\n    if not registry_path.exists():\n        return False\n    with open(registry_path, \"r\") as f:\n        registry = json.load(f)\n    return any(state == eval_test.IN_PROGRESS for state in registry.values())\n```",
+     "tokens": 77,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef scoring_in_progress(registry_path: pathlib.Path) -> bool:\n    \"\"\"Return whether any state equals eval_test.IN_PROGRESS.\"\"\"\n    if not registry_path.exists():\n        return False\n    with open(registry_path, \"r\", encoding=\"utf-8\") as f:\n        registry = json.load(f)\n    for state in registry.values():\n        if state == eval_test.IN_PROGRESS:\n            return True\n    return False\n```",
+     "tokens": 92,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef scoring_in_progress(registry_path: pathlib.Path) -> bool:\n    \"\"\"Return whether any state equals eval_test.IN_PROGRESS.\"\"\"\n    if not registry_path.exists():\n        return False\n    with open(registry_path, \"r\") as f:\n        registry = json.load(f)\n    return any(state == eval_test.IN_PROGRESS for state in registry.values())\n```",
+     "tokens": 77,
+     "at_limit": false
+    }
+   ],
+   [
+    {
+     "text": "```python\ndef subset(\n    problems: list[lcb.LcbProblem], size: int, seed: int\n) -> list[tuple[int, lcb.LcbProblem]]:\n    if size == 0:\n        return []\n    if size >= len(problems):\n        return [(i, problems[i]) for i in range(len(problems))]\n    \n    random.seed(seed)\n    indices = list(range(len(problems)))\n    random.shuffle(indices)\n    \n    selected_indices = indices[:size]\n    return [(i, problems[i]) for i in selected_indices]\n```",
+     "tokens": 116,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef subset(\n    problems: list[lcb.LcbProblem], size: int, seed: int\n) -> list[tuple[int, lcb.LcbProblem]]:\n    if size == 0:\n        return []\n    if size >= len(problems):\n        return [(i, problems[i]) for i in range(len(problems))]\n    \n    rng = random.Random(seed)\n    problem_ids = [str(problem.id) for problem in problems]\n    problem_ids.sort()\n    \n    selected_ids = rng.sample(problem_ids, size)\n    \n    result = []\n    for i, problem in enumerate(problems):\n        if str(problem.id) in selected_ids:\n            result.append((i, problem))\n    \n    return result\n```",
+     "tokens": 150,
+     "at_limit": false
+    },
+    {
+     "text": "```python\ndef subset(\n    problems: list[lcb.LcbProblem], size: int, seed: int\n) -> list[tuple[int, lcb.LcbProblem]]:\n    if size == 0:\n        return []\n\n    random_instance = random.Random(seed)\n    problem_ids = [str(problem.id) for problem in problems]\n    problem_ids.sort()\n    selected_ids = random_instance.sample(problem_ids, min(size, len(problem_ids)))\n    \n    result = []\n    for i, problem in enumerate(problems):\n        if str(problem.id) in selected_ids:\n            result.append((i, problem))\n    \n    return result\n```",
+     "tokens": 131,
+     "at_limit": false
+    }
+   ]
+  ]
+ }
+]
