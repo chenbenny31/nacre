@@ -59,21 +59,26 @@ def pick(tasks: list[dict], seed: int) -> list[dict]:
     return picked
 
 
-def prompts(repos: dict, tasks: list[dict]) -> list[dict]:
-    """One request per task and arm. The index is the task's parent commit, what its author saw;
-    the target itself, in any version, is never retrieved."""
+def parent(repo: check.Repo, task: dict) -> str:
+    """The task's parent commit, what its author saw."""
+    return history.git(repo.path, "rev-parse", f"{task['commit']}^1").strip()
+
+
+def prompts(repos: dict, tasks: list[dict], index_at=parent) -> list[dict]:
+    """One request per task and arm, with the index at index_at(repo, task). The target itself,
+    in any version, is never retrieved."""
     indexes, requests = {}, []
     for task in tasks:
         repo = repos[task["repo"]]
-        parent = history.git(repo.path, "rev-parse", f"{task['commit']}^1").strip()
-        if (repo.name, parent) not in indexes:
-            texts = retrieve.read_tree(repo.path, parent, repo.package)
-            indexes[repo.name, parent] = retrieve.Index(retrieve.chunks(texts, check.is_test))
+        snapshot = index_at(repo, task)
+        if (repo.name, snapshot) not in indexes:
+            texts = retrieve.read_tree(repo.path, snapshot, repo.package)
+            indexes[repo.name, snapshot] = retrieve.Index(retrieve.chunks(texts, check.is_test))
         text = history.show(repo.path, task["commit"], task["path"])
         file_window = prompt.window(text, task["qualname"], FILE_CHARS)
         query = task["qualname"] + "\n" + source.definition(
             source.stub(text, task["qualname"], prompt.REMOVED), task["qualname"])
-        retrieved = indexes[repo.name, parent].search(
+        retrieved = indexes[repo.name, snapshot].search(
             query, RETRIEVAL_CHARS, {(task["path"], task["qualname"])})
         for arm in ARMS:
             chosen = retrieved if arm == "retrieval" else []
@@ -211,6 +216,20 @@ def summarize(rows: list[dict], session: Path, audit: Path, meters) -> None:
     (session / "summary.md").write_text("\n".join(lines) + "\n")
 
 
+def start_backend(session: Path, profile: str, workload: Workload):
+    """Qwen4 on the chosen placement of a phase 1 profile; returns the running backend."""
+    pinned = manifest.load(REPO_ROOT / "catalog/qwen4-35b-a3b-q4_k_m.json")
+    host_layers, cap = chosen_placement(REPO_ROOT / "runs/2026-12-15-qwen4-profiles", profile)
+    [gpu] = machine.gpus()
+    plan = Plan(manifest.digest(pinned), "llama.cpp", pinned.engine.tag, gpu.uuid, cap, workload,
+                (Placement("dense", "gpu", "gpu"),
+                 Placement("experts", "split", "cpu", host_layers=host_layers),
+                 Placement("ngram-embedding", "file", "cpu")), mtp=False)
+    backend = llama_cpp.LlamaCpp(pinned, shard_paths(pinned), PORT, session / "serve.log")
+    backend.start(plan)
+    return backend, host_layers, cap
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("session", type=Path)
@@ -231,16 +250,7 @@ def main() -> None:
     if arguments.max_tokens:
         workload = Workload(CONTEXT_TOKENS, 1, "low", Sampling(1, 1.0, 0.95, arguments.max_tokens),
                             top_k=20)
-    pinned = manifest.load(REPO_ROOT / "catalog/qwen4-35b-a3b-q4_k_m.json")
-    host_layers, cap = chosen_placement(REPO_ROOT / "runs/2026-12-15-qwen4-profiles",
-                                        arguments.profile)
-    [gpu] = machine.gpus()
-    plan = Plan(manifest.digest(pinned), "llama.cpp", pinned.engine.tag, gpu.uuid, cap, workload,
-                (Placement("dense", "gpu", "gpu"),
-                 Placement("experts", "split", "cpu", host_layers=host_layers),
-                 Placement("ngram-embedding", "file", "cpu")), mtp=False)
-    backend = llama_cpp.LlamaCpp(pinned, shard_paths(pinned), PORT, session / "serve.log")
-    backend.start(plan)
+    backend, host_layers, cap = start_backend(session, arguments.profile, workload)
     try:
         (session / "settings.json").write_text(json.dumps(
             {"tasks": [task_id(task) for task in tasks], "plan_host_layers": host_layers,
