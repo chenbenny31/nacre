@@ -1,0 +1,19 @@
+{
+ "aider_exit": 0,
+ "seconds": 25.6,
+ "diff_stat": "nacre/gguf_layout.py      | 4 ++++\n tests/test_gguf_layout.py | 6 ++++++\n 2 files changed, 10 insertions(+)",
+ "test_exit": 0,
+ "test_tail": [
+  "...                                                                      [100%]",
+  "3 passed in 0.01s"
+ ],
+ "meters": {
+  "gpu_sampled_peak_bytes": 12425625600,
+  "host_peak_bytes": 1058947072,
+  "mapped_file_peak_bytes": 11526990848,
+  "device_read_bytes": 11580628992,
+  "cache_state": "partial",
+  "host_combined_peak_bytes": 12436690944,
+  "incomplete_samples": 0
+ }
+}

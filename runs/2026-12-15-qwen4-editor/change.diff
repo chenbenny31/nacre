@@ -1,0 +1,32 @@
+diff --git a/nacre/gguf_layout.py b/nacre/gguf_layout.py
+index 8de785c..fe87d10 100644
+--- a/nacre/gguf_layout.py
++++ b/nacre/gguf_layout.py
+@@ -90,6 +90,10 @@ class Layout:
+         """llama.cpp's --n-cpu-moe keeps the experts of the first layers on the host."""
+         return sum(self.expert_bytes_by_layer[layer] for layer in range(host_layers))
+ 
++    def gpu_expert_bytes(self, host_layers: int) -> int:
++        """The expert bytes left on the GPU once the first host_layers layers are on the host."""
++        return sum(self.expert_bytes_by_layer.values()) - self.host_expert_bytes(host_layers)
++
+ 
+ def layout(shards: Sequence[Path]) -> Layout:
+     metadata, sizes = {}, {}
+diff --git a/tests/test_gguf_layout.py b/tests/test_gguf_layout.py
+index 889d6f6..5419c9c 100644
+--- a/tests/test_gguf_layout.py
++++ b/tests/test_gguf_layout.py
+@@ -43,6 +43,12 @@ def test_sizes_come_from_offsets_and_vocabularies_are_skipped(tmp_path):
+     assert placed.host_expert_bytes(1) == 64 and placed.host_expert_bytes(2) == 96
+ 
+ 
++def test_gpu_expert_bytes_is_the_complement():
++    placed = gguf_layout.Layout(None, 0, 0, {0: 40, 1: 60, 2: 80})
++    assert placed.host_expert_bytes(1) == 40 and placed.gpu_expert_bytes(1) == 140
++    assert placed.gpu_expert_bytes(0) == 180 and placed.gpu_expert_bytes(3) == 0
++
++
+ def test_shards_combine_and_other_files_are_refused(tmp_path):
+     write_gguf(tmp_path / "a.gguf", [("tokenizer.chat_template", 8, text("t"))], [], 0)
+     write_gguf(tmp_path / "b.gguf", [], [("blk.0.ffn_down_exps.weight", 0)], 40)
