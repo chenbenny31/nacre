@@ -83,8 +83,18 @@ def earliest_author_date(repo: Path, commit: Commit, since: str) -> str:
         tip = f"{commit.sha}^2"
     elif (number := pull_request(commit.subject)) is not None:
         tip = f"refs/nacre/pull/{number}"
-        git(repo, "fetch", "--quiet", f"--shallow-since={since}", "origin",
-            f"+refs/pull/{number}/head:{tip}")
+        reference = f"+refs/pull/{number}/head:{tip}"
+        fetched = subprocess.run(["git", "-C", str(repo), "fetch", "--quiet",
+                                  f"--shallow-since={since}", "origin", reference],
+                                 capture_output=True, text=True)
+        if fetched.returncode != 0:
+            # git refuses a shallow-since fetch when the branch has no commit after since.
+            git(repo, "fetch", "--quiet", "--depth=1", "origin", reference)
+            head_date = git(repo, "log", "-1", "--format=%aI", tip).strip()
+            if head_date[:10] >= since:
+                raise RuntimeError(f"pull request {number} could not be fetched: "
+                                   f"{fetched.stderr.strip()}")
+            return min(commit.author_date, head_date, key=_utc)
     else:
         return commit.author_date
     dates = git(repo, "log", "--format=%aI", tip, "--not", commit.parent).split()
