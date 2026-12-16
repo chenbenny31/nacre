@@ -108,10 +108,11 @@ def summarize(rows: list, session: Path, placement: str) -> None:
              f"- Problems: {total}. Passed: {sum(row['passed'] for row in rows)} of {total}.",
              f"- Stopped at the {MAX_TOKENS}-token limit: "
              f"{sum(row['finish_reason'] == 'length' for row in rows)} of {total}.",
-             f"- Reply tokens: median {statistics.median(tokens)}, 90th percentile "
+             f"- Reply tokens: median {statistics.median(tokens):.0f}, 90th percentile "
              f"{quantile(0.9)}, 95th {quantile(0.95)}, largest {tokens[-1]}.",
              f"- Median seconds per reply: "
-             f"{statistics.median(float(row['seconds']) for row in rows):.0f}.", "",
+             f"{statistics.median(float(row['seconds']) for row in rows):.0f}; generation in all: "
+             f"{sum(float(row['seconds']) for row in rows) / 3600:.2f} hours.", "",
              "| Output limit | Replies that would be cut | Share "
              "| Passed replies that would be cut |",
              "| --- | --- | --- | --- |"]
@@ -131,8 +132,9 @@ def summarize(rows: list, session: Path, placement: str) -> None:
     for difficulty in ("easy", "medium", "hard"):
         group = [row for row in rows if row["difficulty"] == difficulty]
         if group:
+            median = statistics.median(int(row["completion_tokens"]) for row in group)
             lines.append(f"| {difficulty} | {len(group)} | {sum(row['passed'] for row in group)} "
-                         f"| {statistics.median(int(row['completion_tokens']) for row in group)} |")
+                         f"| {median:.0f} |")
     (session / "summary.md").write_text("\n".join(lines) + "\n")
 
 

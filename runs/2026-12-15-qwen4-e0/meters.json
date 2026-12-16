@@ -1,0 +1,9 @@
+{
+ "gpu_sampled_peak_bytes": 12538871808,
+ "host_peak_bytes": 9626079232,
+ "mapped_file_peak_bytes": 13406150656,
+ "device_read_bytes": 12480520192,
+ "cache_state": "partial",
+ "host_combined_peak_bytes": 22734650368,
+ "incomplete_samples": 0
+}
