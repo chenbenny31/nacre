@@ -80,7 +80,11 @@ class Meters:
     host_peak_bytes: int | None
     mapped_file_peak_bytes: int | None
     device_read_bytes: int | None
-    cache_state: Literal["cold", "warm", "unknown"]
+    cache_state: Literal["cold", "partial", "warm", "unknown"]
+    # Anonymous, shared and mapped-file PSS at the same instant, at its largest.
+    host_combined_peak_bytes: int | None = None
+    # Samples in which some member could not be read, e.g. it exited mid-sample.
+    incomplete_samples: int = 0
 
 
 class Backend(Protocol):
