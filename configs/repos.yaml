@@ -1,0 +1,30 @@
+# Repos for the phase 2 repo evaluation. Public repos are cloned into nacre's data folder with
+# history back to `since`; this repo is read in place at whatever HEAD the run records.
+# release_day: Qwen4's release. Held-out tasks of a public repo must postdate it, because the
+# model may have trained on public code.
+
+python_for_tests: envs/repo-tests/bin/python
+
+repos:
+  nacre:
+    package: nacre
+    runner: pytest
+    release_day: null
+    python: this
+  sympy:
+    url: https://github.com/sympy/sympy.git
+    branch: master
+    head: 42f95182225d928a808a2313fbbe4f4d6482887f
+    since: "2026-10-01"
+    package: sympy
+    runner: pytest
+    release_day: "2026-12-04"
+    version_module: sympy/_version.py
+  django:
+    url: https://github.com/django/django.git
+    branch: main
+    head: 7045038d1c888baf7efa694770e04b04fbfbce6b
+    since: "2026-10-01"
+    package: django
+    runner: django
+    release_day: "2026-12-04"

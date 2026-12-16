@@ -52,7 +52,13 @@ def failed(failure: str) -> TestResult:
 
 
 def sandbox_command(work_directory: pathlib.Path, arguments: list[str]) -> list[str]:
+    return [*sandbox_prefix(work_directory), sys.executable, "-I", *arguments]
+
+
+def sandbox_prefix(work_directory: pathlib.Path, environment: dict | None = None) -> list[str]:
     """No network, a read-only filesystem, a private /tmp and one writable directory."""
+    settings = [part for name, value in (environment or {}).items()
+                for part in ("--setenv", name, str(value))]
     return [
         "bwrap",
         "--unshare-net",
@@ -67,8 +73,8 @@ def sandbox_command(work_directory: pathlib.Path, arguments: list[str]) -> list[
         "--ro-bind", str(REPO_ROOT), str(REPO_ROOT),
         "--bind", str(work_directory), str(work_directory),
         "--chdir", str(work_directory),
+        *settings,
         "--",
-        sys.executable, "-I", *arguments,
     ]
 
 
