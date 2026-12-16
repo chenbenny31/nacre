@@ -1,4 +1,4 @@
-"""E0: Qwen4 reply lengths at reasoning effort high on the LiveCodeBench dev split, then pass@1.
+"""E0: Qwen4 reply lengths at one reasoning effort on the LiveCodeBench dev split, then pass@1.
 
 Generation first, on the placement the profile run chose for a cap; grading after the server
 stops, so the sandbox has a quiet CPU. Writes replies.jsonl, results.csv and summary.md.
@@ -28,7 +28,10 @@ CONTEXT_TOKENS = 36864
 LIMITS = (8192, 12288, 16384, 24576, 32768)
 # The frozen limit is the smallest whose truncation share on dev is at most this.
 TRUNCATION_TARGET = 0.05
-WORKLOAD = Workload(CONTEXT_TOKENS, 1, "high",
+
+
+def workload(effort: str) -> Workload:
+    return Workload(CONTEXT_TOKENS, 1, effort,
                     Sampling(samples=1, temperature=1.0, top_p=0.95, max_tokens=MAX_TOKENS),
                     top_k=20)
 
@@ -95,14 +98,15 @@ def grade(problems, replies_path: Path, results_path: Path, timeout: int, worker
     return rows
 
 
-def summarize(rows: list, session: Path, placement: str) -> None:
+def summarize(rows: list, session: Path, placement: str, effort: str) -> None:
     tokens = sorted(int(row["completion_tokens"]) for row in rows)
     total = len(rows)
 
     def quantile(share):
         return tokens[min(total - 1, int(share * total))]
 
-    lines = [f"# E0: Qwen4 reply lengths at effort high, LiveCodeBench dev ({session.name})", "",
+    lines = [f"# E0: Qwen4 reply lengths at effort {effort}, LiveCodeBench dev "
+             f"({session.name})", "",
              "Built by scripts/qwen4_e0.py from replies.jsonl and results.csv. "
              f"Placement: {placement}. One sample per problem; descriptive, no test.", "",
              f"- Problems: {total}. Passed: {sum(row['passed'] for row in rows)} of {total}.",
@@ -145,6 +149,7 @@ def main() -> None:
                         default=REPO_ROOT / "runs/2026-12-15-qwen4-profiles")
     parser.add_argument("--profile", default="standard")
     parser.add_argument("--limit", type=int, help="first N problems only, for a rehearsal")
+    parser.add_argument("--effort", default="high", choices=("high", "low"))
     arguments = parser.parse_args()
     session = arguments.session
     if not (session / "predictions.md").exists():
@@ -155,7 +160,8 @@ def main() -> None:
     pinned = manifest.load(REPO_ROOT / "catalog/qwen4-35b-a3b-q4_k_m.json")
     host_layers, cap = chosen_placement(arguments.profiles, arguments.profile)
     [gpu] = machine.gpus()
-    plan = Plan(manifest.digest(pinned), "llama.cpp", pinned.engine.tag, gpu.uuid, cap, WORKLOAD,
+    plan = Plan(manifest.digest(pinned), "llama.cpp", pinned.engine.tag, gpu.uuid, cap,
+                workload(arguments.effort),
                 (Placement("dense", "gpu", "gpu"),
                  Placement("experts", "split", "cpu", host_layers=host_layers),
                  Placement("ngram-embedding", "file", "cpu")), mtp=False)
@@ -164,7 +170,8 @@ def main() -> None:
     backend.start(plan)
     try:
         (session / "settings.json").write_text(json.dumps(
-            {"plan_host_layers": host_layers, "allowance": [cap.gpu_bytes, cap.host_bytes],
+            {"effort": arguments.effort, "plan_host_layers": host_layers,
+             "allowance": [cap.gpu_bytes, cap.host_bytes],
              "effective": dict(backend.effective_settings())}, indent=1) + "\n")
         generate(backend, problems, session / "replies.jsonl")
     finally:
@@ -174,7 +181,7 @@ def main() -> None:
     execution = frozen["execution"]
     rows = grade(problems, session / "replies.jsonl", session / "results.csv",
                  execution["timeout_seconds"], execution["workers"])
-    summarize(rows, session, placement)
+    summarize(rows, session, placement, arguments.effort)
 
 
 if __name__ == "__main__":
