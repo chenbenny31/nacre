@@ -97,6 +97,9 @@ def test_reasoning_effort_goes_through_the_template_options():
     body = llama_cpp.request_body("model", [], 1, plan().workload)
     assert body["chat_template_kwargs"] == {"reasoning_effort": "high"}
     assert "reasoning_effort" not in body and body["top_k"] == 20
+    quiet = plan().workload.__class__(8192, 1, "off", plan().workload.sampling, 20)
+    assert llama_cpp.request_body("model", [], 1, quiet)["chat_template_kwargs"] == {
+        "reasoning_effort": "off", "enable_thinking": False}
 
 
 @pytest.mark.parametrize("changes", [{"engine": "vllm"}, {"gpu_uuid": None}, {"mtp": True}])

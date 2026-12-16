@@ -79,6 +79,9 @@ def request_body(served_name: str, messages: Sequence[Mapping[str, str]], seed: 
     effort = body.pop("reasoning_effort", None)
     if effort is not None:
         body["chat_template_kwargs"] = {"reasoning_effort": effort}
+    if effort == "off":
+        # llama-server turns thinking on by default; Qwen4's template refuses both at once.
+        body["chat_template_kwargs"]["enable_thinking"] = False
     return body
 
 
