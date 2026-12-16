@@ -10,6 +10,7 @@ import collections
 import concurrent.futures
 import csv
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -142,6 +143,14 @@ def summarize(rows: list[dict], session: Path, repos: list[check.Repo]) -> None:
     (session / "summary.md").write_text("\n".join(lines) + "\n")
 
 
+def packages(python: str) -> dict[str, str]:
+    listing = subprocess.run(
+        [python, "-c", "import importlib.metadata as m\n"
+         "for d in m.distributions(): print(d.metadata['Name'], d.version)"],
+        capture_output=True, text=True, check=True).stdout
+    return dict(sorted(line.split(" ", 1) for line in listing.splitlines()))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("session", type=Path)
@@ -176,7 +185,8 @@ def main() -> None:
                     "tests": row["passing_tests"]}) + "\n")
     (session / "settings.json").write_text(json.dumps(
         {"heads": {repo.name: repo.head for repo in repos}, "snapshots": snapshots,
-         "limit": arguments.limit}, indent=1) + "\n")
+         "limit": arguments.limit,
+         "test_packages": {repo.name: packages(repo.python) for repo in repos}}, indent=1) + "\n")
     summarize(rows, session, repos)
 
 
