@@ -43,7 +43,7 @@ def events(
     A stream that reports an error, stops before [DONE] or drops a sample raises, so a
     benchmark never counts a partial reply as a short one."""
     finished = {}
-    completion_tokens = None
+    completion_tokens = prompt_tokens = None
     done = False
     for line in lines:
         received_ns = clock()
@@ -60,6 +60,7 @@ def events(
             raise RuntimeError(f"the server failed mid-stream: {json.dumps(chunk)[:500]}")
         if chunk.get("usage"):
             completion_tokens = chunk["usage"].get("completion_tokens")
+            prompt_tokens = chunk["usage"].get("prompt_tokens")
         for choice in chunk.get("choices") or []:
             index = choice["index"]
             delta = choice.get("delta") or {}
@@ -78,7 +79,8 @@ def events(
     # Usage counts all samples together, so only a single sample gets its own count.
     tokens = completion_tokens if samples == 1 else None
     for index, (received_ns, reason) in sorted(finished.items()):
-        yield Event(received_ns, index, "finish", finish_reason=reason, completion_tokens=tokens)
+        yield Event(received_ns, index, "finish", finish_reason=reason, completion_tokens=tokens,
+                    prompt_tokens=prompt_tokens)
 
 
 def stream(base_url: str, body: Mapping[str, object]) -> Iterator[Event]:

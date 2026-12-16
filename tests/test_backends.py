@@ -40,12 +40,13 @@ def finish(index, reason):
 
 def test_reasoning_answer_and_finish_carry_the_single_sample_token_count():
     stream = lines(delta(0, reasoning="think"), delta(0, content="def f"), finish(0, "stop"),
-                   {"choices": [], "usage": {"completion_tokens": 7}})
+                   {"choices": [], "usage": {"completion_tokens": 7, "prompt_tokens": 30}})
     clock = itertools.count(100)
     events = list(openai_compatible.events([b": keep-alive\n", *stream], 1, lambda: next(clock)))
     assert [(event.kind, event.text) for event in events] == [
         ("reasoning", "think"), ("answer", "def f"), ("finish", "")]
     assert events[-1].finish_reason == "stop" and events[-1].completion_tokens == 7
+    assert events[-1].prompt_tokens == 30
     assert events[-1].received_ns == 103
 
 

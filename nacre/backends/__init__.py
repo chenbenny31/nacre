@@ -71,6 +71,8 @@ class Event:
     text: str = ""
     finish_reason: str | None = None
     completion_tokens: int | None = None
+    # One prompt serves every sample of a request, so each finish event carries its count.
+    prompt_tokens: int | None = None
 
 
 @dataclass(frozen=True)
