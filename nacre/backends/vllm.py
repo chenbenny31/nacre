@@ -2,22 +2,15 @@
 
 import json
 import os
-import signal
-import subprocess
 import sys
-import time
 import urllib.request
 from collections.abc import Iterator, Mapping, Sequence
 from importlib import metadata
 from pathlib import Path
 
 from nacre import machine
-from nacre.backends import (Allowance, Capabilities, Event, Meters, Plan, Workload, meters,
-                            openai_compatible)
-from nacre.serve import is_healthy
-
-STARTUP_TIMEOUT_SECONDS = 900
-STOP_TIMEOUT_SECONDS = 60
+from nacre.backends import (Allowance, Capabilities, Event, Meters, Plan, Workload,
+                            openai_compatible, process)
 
 
 def command(executable: str, repo: str, revision: str, served_name: str, port: int,
@@ -62,10 +55,8 @@ class VLLM:
         self.served_name = served_name
         self.executable = executable or str(Path(sys.executable).parent / "vllm")
         self.base_url = f"http://127.0.0.1:{port}"
-        self._process = None
-        self._log_file = None
+        self._server = process.ManagedServer("vLLM", self.base_url, log_path)
         self._workload = None
-        self._sampler = None
 
     def capabilities(self) -> Capabilities:
         return Capabilities("vllm", metadata.version("vllm"), ("linux",), ("safetensors",),
@@ -77,9 +68,6 @@ class VLLM:
 
     def start(self, plan: Plan) -> None:
         check(plan)
-        if is_healthy(self.base_url):
-            # Its model and settings would be unknown.
-            raise RuntimeError(f"another server already answers at {self.base_url}")
         matches = [gpu for gpu in machine.gpus() if gpu.uuid == plan.gpu_uuid]
         if len(matches) != 1:
             raise RuntimeError(f"the plan's GPU {plan.gpu_uuid} is not on this machine")
@@ -94,36 +82,15 @@ class VLLM:
         )
         arguments = command(self.executable, self.repo, self.revision, self.served_name,
                             self.port, plan, gpu.total_bytes)
-        self.log_path.parent.mkdir(parents=True, exist_ok=True)
+        self._workload = plan.workload
         try:
-            self._log_file = open(self.log_path, "w")
-            # Its own session, so stop can reach the engine's worker processes too.
-            self._process = subprocess.Popen(arguments, stdout=self._log_file,
-                                             stderr=subprocess.STDOUT, env=environment,
-                                             start_new_session=True)
-            # Started before loading, so the peaks include it.
-            self._sampler = meters.GroupSampler(self._process.pid)
-            self._sampler.start()
-            self._workload = plan.workload
-            self._wait_until_healthy()
+            self._server.start(arguments, environment)
         except BaseException:
-            self.stop()
+            self._workload = None
             raise
 
-    def _wait_until_healthy(self) -> None:
-        deadline = time.monotonic() + STARTUP_TIMEOUT_SECONDS
-        while time.monotonic() < deadline:
-            if self._process.poll() is not None:
-                raise RuntimeError(f"vLLM exited with code {self._process.returncode}; "
-                                   f"see {self.log_path}")
-            if is_healthy(self.base_url):
-                return
-            time.sleep(2)
-        raise RuntimeError(f"vLLM did not become healthy in time; see {self.log_path}")
-
     def is_healthy(self) -> bool:
-        running = self._process is not None and self._process.poll() is None
-        return running and is_healthy(self.base_url)
+        return self._server.healthy()
 
     def effective_settings(self) -> Mapping[str, object]:
         with urllib.request.urlopen(f"{self.base_url}/v1/models", timeout=10) as response:
@@ -140,28 +107,8 @@ class VLLM:
         return openai_compatible.stream(self.base_url, body)
 
     def meters(self) -> Meters:
-        """Peaks since the last start; still readable after stop."""
-        if self._sampler is None:
-            return Meters(None, None, None, None, "unknown")
-        return self._sampler.meters()
+        return self._server.meters()
 
     def stop(self) -> None:
-        if self._process is not None:
-            # SIGINT to the leader alone is vLLM's own shutdown path, as in nacre.serve.
-            if self._process.poll() is None:
-                self._process.send_signal(signal.SIGINT)
-                try:
-                    self._process.wait(timeout=STOP_TIMEOUT_SECONDS)
-                except subprocess.TimeoutExpired:
-                    pass
-            # The session's group id is the leader's pid, and workers outlive a dead leader.
-            try:
-                os.killpg(self._process.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
-            self._process.wait()
-        if self._sampler is not None:
-            self._sampler.stop()
-        if self._log_file is not None:
-            self._log_file.close()
-        self._process = self._log_file = self._workload = None
+        self._server.stop()
+        self._workload = None

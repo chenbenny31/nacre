@@ -108,6 +108,15 @@ def resolve(repo: str, revision: str, paths: Sequence[str],
     return tuple(files)
 
 
+def download(file: File) -> Path:
+    """Fetch one pinned file into the Hugging Face cache and check it; return its path."""
+    from huggingface_hub import hf_hub_download
+
+    local = Path(hf_hub_download(file.repo, file.path, revision=file.revision))
+    verify(file, local)
+    return local
+
+
 def verify(file: File, local: Path) -> None:
     """Raise unless the local copy has the pinned size and hash."""
     size = local.stat().st_size

@@ -7,7 +7,8 @@ from unittest import mock
 import pytest
 
 from nacre import machine
-from nacre.backends import Allowance, Placement, Plan, Workload, openai_compatible, vllm
+from nacre.backends import (Allowance, Placement, Plan, Workload, openai_compatible, process,
+                            vllm)
 from nacre.gen import Sampling
 
 GPU_PLACEMENT = (Placement("model", "gpu", "gpu"),)
@@ -103,33 +104,35 @@ def test_the_command_turns_the_workload_and_allowance_into_flags():
     {"placement": (Placement("ngram-embedding", "file", "cpu"),)},
 ])
 def test_start_refuses_what_the_adapter_cannot_do(changes, monkeypatch):
-    monkeypatch.setattr(vllm, "is_healthy", lambda url: pytest.fail("checked a server"))
+    monkeypatch.setattr(process, "is_healthy", lambda url: pytest.fail("checked a server"))
     backend = vllm.VLLM("repo/model", "rev", 8100, Path("serve.log"))
     with pytest.raises(ValueError):
         backend.start(plan(**changes))
 
 
 def test_start_refuses_a_port_another_server_answers(monkeypatch):
-    monkeypatch.setattr(vllm, "is_healthy", lambda url: True)
+    monkeypatch.setattr(process, "is_healthy", lambda url: True)
+    card = machine.GPU("GPU-a", "card", 16 << 30, 12 << 30)
+    monkeypatch.setattr(machine, "gpus", lambda: (card,))
     backend = vllm.VLLM("repo/model", "rev", 8100, Path("serve.log"))
     with pytest.raises(RuntimeError, match="already answers"):
         backend.start(plan())
 
 
 def test_stop_kills_the_group_even_after_the_leader_exited(tmp_path, monkeypatch):
-    backend = vllm.VLLM("repo/model", "rev", 8100, tmp_path / "serve.log")
-    backend._process = mock.Mock(pid=12345)
-    backend._process.poll.return_value = 1
+    server = process.ManagedServer("vLLM", "http://127.0.0.1:8100", tmp_path / "serve.log")
+    server._process = mock.Mock(pid=12345)
+    server._process.poll.return_value = 1
     signals = []
-    monkeypatch.setattr(vllm.os, "killpg", lambda group, sent: signals.append((group, sent)))
-    backend.stop()
-    assert signals == [(12345, vllm.signal.SIGKILL)]
-    assert backend._process is None
+    monkeypatch.setattr(process.os, "killpg", lambda group, sent: signals.append((group, sent)))
+    server.stop()
+    assert signals == [(12345, process.signal.SIGKILL)]
+    assert server._process is None
 
 
 def test_a_failed_spawn_closes_the_log(tmp_path, monkeypatch):
     backend = vllm.VLLM("repo/model", "rev", 8100, tmp_path / "serve.log")
-    monkeypatch.setattr(vllm, "is_healthy", lambda url: False)
+    monkeypatch.setattr(process, "is_healthy", lambda url: False)
     card = machine.GPU("GPU-a", "card", 16 << 30, 12 << 30)
     monkeypatch.setattr(machine, "gpus", lambda: (card,))
     opened = []
