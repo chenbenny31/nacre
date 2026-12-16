@@ -6,7 +6,7 @@ Part D · 2026-12-14 · Based on the v1.4 draft and the same day's milestone rev
 
 From this version on, design docs live in the repo under `docs/design/`. Earlier versions, v0.4 to v1.4, are not in the repo. Anything this document does not cover follows v1.3: the definition of a deployment plan, the split of work between the three backends, the seven steps of `init`, the model policy, the three resource caps, the workload, and the SGLang 16 GB recipe.
 
-Status: phase 0 is done (see "Phase 0 results" below). Phase 1 is next. Qwen4 has not been run on this machine yet.
+Status: phases 0 and 1 are done (see their results below). Phase 2's audit and pilot are done, and its final held-out comparison is running.
 
 ## Three tiers of goals
 
@@ -128,6 +128,46 @@ Comparisons looked at: three caps, described only; two efforts, with one paired 
 
 **Tests.** 205 pass, up from 183.
 
+### Phase 2 results (in progress, 2026-12-16)
+
+The repo bench draws 156 held-out tasks from three repos. On 36 development tasks, Qwen4 passed 8 with a direct answer and 14 with retrieval. The final comparison on the held-out tasks is running. Every number below comes from a run's `summary.md`, and each run's predictions were committed before it started.
+
+**Audit** (`runs/2026-12-16-repo-audit`, CPU only). A task is a function a commit changed, graded by the test functions that commit changed. The commit's own code must pass them twice, and a stubbed body and the previous version must each fail one.
+
+| Repo | Split | Development tasks (commits) | Held-out tasks (commits) |
+| --- | --- | --- | --- |
+| nacre | first-parent history in half | 66 (9) | 71 (8) |
+| SymPy | landed after 2026-12-04, same count before | 99 (50) | 78 (39) |
+| Django | landed after 2026-12-04, same count before | 14 (12) | 7 (6) |
+
+- **Release-day rule.** A held-out task's code must not exist on or before Qwen4's release. It removed 110 of 209 SymPy held-out candidates and 39 of 46 Django ones. A squashed SymPy pull request is dated by its earliest commit, fetched from GitHub.
+- **Stability.** No test disagreed between its two runs.
+- **Thresholds.** A repo gets its own number only with at least 30 held-out tasks: nacre and SymPy do, Django does not. The pooled number needs 30 tasks from 15 commits, which 156 tasks from 53 commits meet, so pytest was not added.
+- **Django.** 5 GeoDjango development candidates could not run because GDAL is not installed.
+
+**Pilot** (`runs/2026-12-16-repo-pilot`). 36 development tasks, 12 per repo and at most 2 per commit, one sample per task and arm. Both arms show the task's file with the target's body removed, cut to 10,000 characters. The retrieval arm adds up to 10,000 characters of other functions, ranked by BM25 at the task's parent commit. Standard placement, effort `low`, output limit 32,768 tokens, context 40,960 tokens.
+
+| Arm | Passed | No code | Hit 32,768 | Median prompt tokens | Median reply tokens | Total hours |
+| --- | --- | --- | --- | --- | --- | --- |
+| Direct | 8 of 36 | 6 | 5 | 2,436 | 2,851 | 1.84 |
+| Retrieval | 14 of 36 | 2 | 3 | 4,871 | 1,285 | 1.36 |
+
+- **Paired by task.** Both arms passed 7 tasks, only direct passed 1, and only retrieval passed 7. The pilot was set up to size the final run, not to decide anything.
+- **Sample count.** With 22% of tasks discordant, one sample per task and arm would leave about 11 points undetectable on 156 tasks. That is above the 10-point rule fixed before the pilot, so the final run takes 3 samples per task and arm.
+- **Grader.** Each pilot task's original function passes the grader (36 of 36). Every failed reply that had code was rerun, 42 of them, and in each one the test runner itself reported failures or a crash. In 5 of them the Django parser could not match the test names, because sub-test errors print with their parameters, but the runner had reported them as failed.
+- **No code.** 7 replies with no code were cut at 32,768 tokens. One direct reply stopped after 68 reasoning tokens with an empty answer, on a task about end-of-turn tokens.
+- **Memory.** GPU peak 11.78 GiB under the 12 GiB cap.
+
+**Final comparison** (`runs/2026-12-16-repo-final`, running). All 156 held-out tasks, 3 samples per task and arm, 936 replies, about 42 GPU hours at the pilot's mean of 160 s per reply. The index is fixed at each repo's development snapshot. The interval is a bootstrap that draws whole commits within each repo. The rule fixed in its predictions: if the pooled 95% interval for retrieval minus direct lies above 0, retrieval becomes the default arm for phase 3's quality checks. If it lies below 0, the direct answer does. If it includes 0, phase 3 uses the direct answer, whose prompt is shorter.
+
+**What did not hold so far.**
+- **Audit counts.** The audit found more tasks than predicted: nacre 66 development and 71 held-out (predicted 20–60 and 25–55), SymPy 99 and 78 (15–50 and 10–40). The pooled rule was met easily, not narrowly as predicted.
+- **Pilot pass rates.** Direct passed 8 of 36 against 12–24 predicted. Retrieval's 14 was inside 12–26.
+- **Pilot cost.** Direct had 6 replies with no code (0–3 predicted) and 5 cut at the limit (0–4). Generation took 3.21 hours against 0.7–2.5.
+- **Command.** `nacre bench --repo` does not exist yet. The audit, pilot and final comparison run as scripts, as phases 0 and 1 did.
+
+**Tests.** 222 pass, up from 205.
+
 ## Repo evaluation
 
 - **Scope.** The first release handles Python repos only.
@@ -204,6 +244,6 @@ Catalog growth: test gpt-oss-20b first, then Gemma 4 26B-A4B; Inkling 2 Mini is 
 
 - How the §2.8 recipe behaves on a real 16 GB card with thinking on and a real coding workload.
 - Which of the five training approaches works on Qwen4, and which engine can serve a Qwen4 adapter.
-- Whether public repos have enough functions with tests added after 2026-12-04.
+- Whether public repos have enough functions with tests added after 2026-12-04. SymPy does (78 held-out tasks); Django does not (7).
 - The 16-task repo tinybench cited in the v1.4 draft has not been rechecked in this repo.
 - Everything on WSL2 and Mac.
