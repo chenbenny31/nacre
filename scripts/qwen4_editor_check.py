@@ -57,9 +57,9 @@ def check(session: Path, scratch: Path, profile: str) -> None:
                  Placement("ngram-embedding", "file", "cpu")), mtp=False)
     backend = llama_cpp.LlamaCpp(pinned, shard_paths(pinned), PORT, session / "serve.log")
     backend.start(plan)
-    # No update checks, analytics or remote model-price lookups: only the local server.
+    # No update checks, analytics, model-price lookups or browser: only the local server.
     environment = dict(os.environ, LITELLM_LOCAL_MODEL_COST_MAP="True",
-                       OPENAI_API_KEY="local", HOME=str(scratch))
+                       OPENAI_API_KEY="local", HOME=str(scratch), BROWSER="true")
     started = time.monotonic()
     try:
         with open(session / "aider.log", "w") as log:
@@ -67,7 +67,7 @@ def check(session: Path, scratch: Path, profile: str) -> None:
                 [str(AIDER), "--model", "openai/model",
                  "--openai-api-base", f"http://127.0.0.1:{PORT}/v1",
                  "--edit-format", "diff", "--yes-always", "--no-check-update",
-                 "--no-auto-commits", "--no-gitignore",
+                 "--no-auto-commits", "--no-gitignore", "--no-show-release-notes",
                  "--analytics-disable", "--no-show-model-warnings", "--no-pretty",
                  "--no-stream", "--map-tokens", "1024", "--message", TASK, *FILES],
                 cwd=work, env=environment, stdout=log, stderr=subprocess.STDOUT,
