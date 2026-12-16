@@ -5,6 +5,7 @@ import argparse
 import json
 import os
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 
@@ -34,14 +35,19 @@ def main() -> None:
     session = parser.parse_args().session.resolve()
     if not (session / "predictions.md").exists():
         raise SystemExit(f"write {session / 'predictions.md'} before the run")
-    work = session / "work"
+    # The clone and aider's home live outside the repo, so pytest here never collects the clone.
+    with tempfile.TemporaryDirectory(prefix="nacre-editor-") as scratch:
+        check(session, Path(scratch), parser.parse_args().profile)
+
+
+def check(session: Path, scratch: Path, profile: str) -> None:
+    work = scratch / "work"
     subprocess.run(["git", "clone", "--quiet", "--no-hardlinks", str(REPO_ROOT), str(work)],
                    check=True)
     head = subprocess.run(["git", "-C", str(work), "rev-parse", "HEAD"], capture_output=True,
                           text=True, check=True).stdout.strip()
     pinned = manifest.load(REPO_ROOT / "catalog/qwen4-35b-a3b-q4_k_m.json")
-    host_layers, cap = chosen_placement(REPO_ROOT / "runs/2026-12-15-qwen4-profiles",
-                                        parser.parse_args().profile)
+    host_layers, cap = chosen_placement(REPO_ROOT / "runs/2026-12-15-qwen4-profiles", profile)
     [gpu] = machine.gpus()
     # aider sends its own sampling; the server's context is what the workload fixes here.
     workload = Workload(32768, 1, None, Sampling(1, 1.0, 0.95, 8192), 20)
@@ -53,7 +59,7 @@ def main() -> None:
     backend.start(plan)
     # No update checks, analytics or remote model-price lookups: only the local server.
     environment = dict(os.environ, LITELLM_LOCAL_MODEL_COST_MAP="True",
-                       OPENAI_API_KEY="local", HOME=str(session))
+                       OPENAI_API_KEY="local", HOME=str(scratch))
     started = time.monotonic()
     try:
         with open(session / "aider.log", "w") as log:
