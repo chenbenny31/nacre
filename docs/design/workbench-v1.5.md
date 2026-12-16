@@ -85,6 +85,49 @@ So a plan counts as within its cap only if its measured peak is. Phase 3 must ch
 - The template accepts `reasoning_effort` of `xhigh`, `high`, `low` or `off`, and defaults to `high`.
 - The GGUF repo also has MTP sidecars (Q8_0 2.01 GB, Q4_0 1.09 GB). They are not pinned yet; they become a plan option once a measured plan without them exists.
 
+### Phase 1 results (2026-12-16)
+
+Qwen4 Q4_K_M serves real requests under all three caps, an editor makes a working edit through it, and the output limit is fixed. The 5% truncation rule it was meant to satisfy failed at both efforts. Every number below comes from a run's `summary.md` or `result.json`, and each run's predictions were committed before it started.
+
+**Three caps** (`runs/2026-12-15-qwen4-profiles`). llama.cpp b13269 with `--n-cpu-moe`, a 32,768-token context and effort `high`. Each profile took two cold starts and one warm start, with 3 dev problems per start, up to 2,048 tokens each. There were no request errors and no out-of-memory kills.
+
+| Cap (GPU/host GiB) | Expert layers on the host | GPU peak GiB | Warm decode tok/s | Warm first token s | Warm-start disk reads GiB | Combined host peak GiB |
+| --- | --- | --- | --- | --- | --- | --- |
+| Native (12.55/44.18) | 21 | 11.99 | 72 | 0.97 | 0 | 11.45 |
+| Standard (12/32) | 22 | 11.57 | 67 | 0.88 | 0 | 11.03 |
+| Constrained (8/16) | 32 | 7.35 | 54 | 1.40 | 5.48 | 14.66 |
+
+Cold starts took 7.7–8.9 s and warm starts 2.0–2.1 s. Under 8/16 the model only fits by paging weights from disk. A warm start with 3 requests still read 5.48 GiB, which is the first measured record for the disk tier.
+
+**Editor** (`runs/2026-12-15-qwen4-editor`). aider 0.86.2 in diff mode ran against a clone of this repo, served on the standard placement. Asked to add `Layout.gpu_expert_bytes` with a test, it applied both edits in one pass in 26 s. The new test and the file's existing tests passed, 3 of 3. This is one acceptance check, not a success rate.
+
+**E0, output length** (`runs/2026-12-15-qwen4-e0`, `runs/2026-12-16-qwen4-e0-low`). Both runs used all 52 dev problems on the standard placement, one sample each, with up to 32,768 tokens.
+
+| Effort | pass@1 | Hit 32,768 | Median tokens | Median s per reply | Generation hours |
+| --- | --- | --- | --- | --- | --- |
+| `high` | 31 of 52 | 11 of 52 | 1,518 | 23 | 2.45 |
+| `low` | 33 of 52 | 8 of 52 | 667 | 11 | 1.66 |
+
+- **No limit met the 5% rule.** At 32,768 tokens, 21% of `high` replies and 15% of `low` replies were cut.
+- **The cut replies are hard problems, not loops.** 18 of the 19 cut replies are hard and one is medium. The cut reasoning is mostly distinct lines. 7 of the 8 problems cut at `low` were also cut at `high`.
+- **Frozen workload.** The rule fixed in the `low` predictions decides: phases 2 and 3 use effort `low` with a 32,768-token output limit, and every phase 2 result reports its truncation share beside it. `high` stays a recorded workload for long offline runs.
+- **Effort.** Paired by problem, 26 passed at both efforts, 5 only at `high` and 7 only at `low`. With one sample each, this gap is noise. `low` halves median time per reply.
+
+Comparisons looked at: three caps, described only; two efforts, with one paired pass@1 comparison; one check of speed against reply length.
+
+**What did not hold.**
+- **Constrained speed.** Predicted 15–40 tok/s decode and 1.5–4 s first token; measured 54 tok/s and 1.40 s.
+- **Slowing with length.** The prediction said only the constrained profile would slow as outputs grew. Within warm starts, native also fell (76 to 68 tok/s) and standard did not. The first cold constrained start sped up (34 to 49 tok/s) as the page cache filled. Three requests per start cannot separate length from noise. On the standard placement, E0's replies of 16k–32k tokens kept a median of 69 tok/s end to end.
+- **Reply length.** E0 `high` predicted a 3,000–8,000-token median, 0–5 replies at the cap, and a frozen limit of 24,576 or 32,768. Measured: a 1,518 median, 11 at the cap, and no limit. Replies split into short ones on easy and medium problems and very long ones on hard problems, with medians of 179 (easy), 1,144 (medium) and 27,483 (hard).
+- **Low effort.** Predicted 0–3 replies at the cap, a frozen limit of 16,384 or less, and pass@1 at most `high`'s. Measured: 8 at the cap, no limit, and 33 of 52 against 31. Generation took 1.66 hours against 0.3–1.2 predicted.
+- **Problem count.** The E0 predictions said 50 dev problems; the split has 52.
+
+**Facts for phase 2 and phase 3.**
+- One sample per problem is too few for phase 3's −2-point bound. The reference pass@1 needs several samples per problem at the frozen workload.
+- Hard dev problems at 32,768 tokens take about 9 minutes each at 60 tok/s. Repo tasks should come with their own length check before they are used for tuning.
+
+**Tests.** 205 pass, up from 183.
+
 ## Repo evaluation
 
 - **Scope.** The first release handles Python repos only.
