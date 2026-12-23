@@ -216,7 +216,7 @@ def summarize(rows: list[dict], session: Path, audit: Path, meters) -> None:
     (session / "summary.md").write_text("\n".join(lines) + "\n")
 
 
-def start_backend(session: Path, profile: str, workload: Workload):
+def start_backend(session: Path, profile: str, workload: Workload, evict: bool = False):
     """Qwen4 on the chosen placement of a phase 1 profile; returns the running backend."""
     pinned = manifest.load(REPO_ROOT / "catalog/qwen4-35b-a3b-q4_k_m.json")
     host_layers, cap = chosen_placement(REPO_ROOT / "runs/2026-12-15-qwen4-profiles", profile)
@@ -226,7 +226,7 @@ def start_backend(session: Path, profile: str, workload: Workload):
                  Placement("experts", "split", "cpu", host_layers=host_layers),
                  Placement("ngram-embedding", "file", "cpu")), mtp=False)
     backend = llama_cpp.LlamaCpp(pinned, shard_paths(pinned), PORT, session / "serve.log")
-    backend.start(plan)
+    backend.start(plan, evict)
     return backend, host_layers, cap
 
 
