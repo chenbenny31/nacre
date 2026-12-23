@@ -6,7 +6,7 @@ Part D · 2026-12-14 · Based on the v1.4 draft and the same day's milestone rev
 
 From this version on, design docs live in the repo under `docs/design/`. Earlier versions, v0.4 to v1.4, are not in the repo. Anything this document does not cover follows v1.3: the definition of a deployment plan, the split of work between the three backends, the seven steps of `init`, the model policy, the three resource caps, the workload, and the SGLang 16 GB recipe.
 
-Status: phases 0 and 1 are done (see their results below). Phase 2's audit and pilot are done, and its final held-out comparison is running.
+Status: phases 0 and 1 are done (see their results below). Phase 2's evaluation is done and runs as scripts; the `nacre bench --repo` command is still to be built.
 
 ## Three tiers of goals
 
@@ -128,9 +128,9 @@ Comparisons looked at: three caps, described only; two efforts, with one paired 
 
 **Tests.** 205 pass, up from 183.
 
-### Phase 2 results (in progress, 2026-12-16)
+### Phase 2 results (2026-12-23)
 
-The repo bench draws 156 held-out tasks from three repos. On 36 development tasks, Qwen4 passed 8 with a direct answer and 14 with retrieval. The final comparison on the held-out tasks is running. Every number below comes from a run's `summary.md`, and each run's predictions were committed before it started.
+Retrieval showed no gain. On 156 held-out tasks Qwen4 passed 31.8% with a direct answer and 33.1% with retrieval. The difference is +1.3 points, with a 95% interval from −2.0 to +4.5. By the rule fixed before the run, phase 3 uses the direct answer. Unless marked as a later check, every number below comes from a run's `summary.md`, and each run's predictions were committed before it started.
 
 **Audit** (`runs/2026-12-16-repo-audit`, CPU only). A task is a function a commit changed, graded by the test functions that commit changed. The commit's own code must pass them twice, and a stubbed body and the previous version must each fail one.
 
@@ -155,16 +155,59 @@ The repo bench draws 156 held-out tasks from three repos. On 36 development task
 - **Paired by task.** Both arms passed 7 tasks, only direct passed 1, and only retrieval passed 7. The pilot was set up to size the final run, not to decide anything.
 - **Sample count.** With 22% of tasks discordant, one sample per task and arm would leave about 11 points undetectable on 156 tasks. That is above the 10-point rule fixed before the pilot, so the final run takes 3 samples per task and arm.
 - **Grader.** Each pilot task's original function passes the grader (36 of 36). Every failed reply that had code was rerun, 42 of them, and in each one the test runner itself reported failures or a crash. In 5 of them the Django parser could not match the test names, because sub-test errors print with their parameters, but the runner had reported them as failed.
-- **No code.** 7 replies with no code were cut at 32,768 tokens. One direct reply stopped after 68 reasoning tokens with an empty answer, on a task about end-of-turn tokens.
+- **No code.** 7 replies with no code were cut at the limit. One of the 8 cut replies stopped at 32,251 tokens because its context was full. One direct reply stopped after 68 reasoning tokens with an empty answer, on a task about end-of-turn tokens.
 - **Memory.** GPU peak 11.78 GiB under the 12 GiB cap.
 
-**Final comparison** (`runs/2026-12-16-repo-final`, running). All 156 held-out tasks, 3 samples per task and arm, 936 replies, about 42 GPU hours at the pilot's mean of 160 s per reply. The index is fixed at each repo's development snapshot. The interval is a bootstrap that draws whole commits within each repo. The rule fixed in its predictions: if the pooled 95% interval for retrieval minus direct lies above 0, retrieval becomes the default arm for phase 3's quality checks. If it lies below 0, the direct answer does. If it includes 0, phase 3 uses the direct answer, whose prompt is shorter.
+**Final comparison** (`runs/2026-12-16-repo-final`). All 156 held-out tasks, 3 samples per task and arm, 936 replies in 41.0 GPU hours. The setup is the pilot's, except that the index is fixed at each repo's development snapshot. Intervals are 95% bootstraps that draw whole commits within each repo.
 
-**What did not hold so far.**
+| Arm | pass@1 | No code | Hit 32,768 | Median prompt tokens | Median reply tokens | Median first token s | p95 reply s |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Direct | 31.8% [21.7, 41.9] | 19.0% | 19.0% | 2,405 | 3,997 | 2.90 | 459 |
+| Retrieval | 33.1% [22.5, 43.5] | 17.3% | 16.9% | 4,680 | 3,807 | 3.85 | 458 |
+
+| Scope | Tasks (commits) | Retrieval minus direct, points |
+| --- | --- | --- |
+| Pooled, the one that decides | 156 (53) | +1.3 [−2.0, +4.5] |
+| nacre | 71 (8) | +0.9 [−1.3, +2.9] |
+| SymPy | 78 (39) | +2.1 [−4.2, +8.4] |
+| Django | 7 (6) | not enough tests to decide |
+
+- **Decision.** The pooled interval includes 0, so the direct answer is the default for phase 3's quality checks. A gain above 4.5 points is unlikely for this kind of retrieval; a smaller one is still possible.
+- **Per task.** 24 tasks did better with retrieval, 24 did worse and 108 came out the same. 76 were never solved in either arm.
+- **Repos differ.** nacre passed 47–48% with no reply cut. SymPy passed 21–23% with 30–35% of replies cut. Django passed 1 of its 42 replies.
+- **Grader, later check.** Each held-out task's original function passes the grader (156 of 156). 72 failed replies with code, drawn at random, were rerun and all failed again.
+- **Frozen index, later check.** With the index at each task's parent commit, 41% of the functions shown for nacre would differ, but only 2% for SymPy. So on a repo that changes as fast as nacre, retrieval over the current code may do better than measured here. For SymPy the frozen index does not explain the missing gain.
+- **Run history.** The run was stopped once on request, once by the end of a session, and resumed from the saved replies with the same settings. The memory peaks (GPU 11.78 GiB, host 8.49 GiB) cover only the last 129 replies. `answers.jsonl` holds the replies without their reasoning; the full file stays on this machine.
+
+**Facts for phase 3.**
+- **The −2-point bound is too fine for this bench.** In this comparison the standard error of the paired difference was 1.7 points. A plan exactly as good as the reference would clear the bound about one time in three. Reaching 80% needs about 4.3 times the evidence: some 175 GPU hours for the reference and the first plan, then about 90 for each further plan. Phase 3 needs a wider bound or a cheaper first filter before it starts.
+- **Cut replies take half the time.** The 168 cut replies used 51% of generation time and none passed.
+- **A lower flat limit costs passes.** Looked at after the run: cutting every reply at 16,384 tokens would have lost 35 of the 304 passes and brought 41.0 hours down to 26.7. An early stop has to tell hopeless replies from slow ones.
+- **Training's bar.** Milestone 2 ships an adapter only when it beats retrieval. On these tasks that means beating 33.1%, which the direct answer nearly reaches already.
+
+**Constrained memory check** (`runs/2026-12-23-constrained-check`). The 8/16 GiB placement runs the full workload, but slows down over a session, so it does not count as supported yet. The check sent the pilot's 8 requests that hit the limit to one server, started cold.
+
+| Request | Decode tok/s | Server's own host memory, GiB | Read from disk, GiB |
+| --- | --- | --- | --- |
+| 1 | 63.6 | 0.94 | 10.9 |
+| 4 | 57.1 | 3.58 | 24.8 |
+| 6 | 36.5 | 5.72 | 118.7 |
+| 8 | 26.5 | 7.76 | 330.6 |
+
+- **Rule.** All 8 requests finished without a server error and the GPU peak was 7.55 GiB. The last two decoded at 32.4 and 26.5 tok/s, and the rule needed 31.8 from both. Every prediction for this run held.
+- **Likely cause.** The server's own memory grew by about 1 GiB per request, which leaves less room for the weights under the cap, so more of them are read from disk again. The growth fits llama.cpp's prompt cache, which may take 8 GiB by default. This run does not prove it; the same run with the cache off would.
+- **Not the length or the requests, later check.** The first request held 64 tok/s through 27,365 tokens. The last two ran at about 59 tok/s end to end on the standard placement in the pilot.
+- **Context.** The last request has an 8,709-token prompt and filled the 40,960-token context after 32,251 tokens, here and in the pilot. No reply in the final comparison was cut that way.
+
+**What did not hold.**
+- **Retrieval.** Predicted a gain of 3–20 points with the interval above 0; measured +1.3 with 0 inside. The pilot's 7-to-1 split in retrieval's favor did not repeat.
+- **Reply length.** Direct hit the limit in 19.0% of replies (5–15% predicted). Retrieval hit it in 16.9% (3–12%), gave no code in 17.3% (2–12%) and had a median of 3,807 tokens (800–2,500). Decoding ran at 74 tok/s in both arms (55–70).
 - **Audit counts.** The audit found more tasks than predicted: nacre 66 development and 71 held-out (predicted 20–60 and 25–55), SymPy 99 and 78 (15–50 and 10–40). The pooled rule was met easily, not narrowly as predicted.
 - **Pilot pass rates.** Direct passed 8 of 36 against 12–24 predicted. Retrieval's 14 was inside 12–26.
 - **Pilot cost.** Direct had 6 replies with no code (0–3 predicted) and 5 cut at the limit (0–4). Generation took 3.21 hours against 0.7–2.5.
 - **Command.** `nacre bench --repo` does not exist yet. The audit, pilot and final comparison run as scripts, as phases 0 and 1 did.
+
+Comparisons looked at: one pooled difference that decides, two per-repo differences, the pilot's paired table, and the later checks marked above.
 
 **Tests.** 222 pass, up from 205.
 
