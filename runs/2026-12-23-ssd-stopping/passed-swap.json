@@ -1,0 +1,9683 @@
+{
+"3696#8ba15412d4dd1676": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 85.6
+},
+"3697#1a8d96b2281f6fa4": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 2,
+"seconds": 0.1
+},
+"3697#7bf0d1c52f2ca9d8": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.1
+},
+"3697#90708e2c1e2e4611": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 2,
+"seconds": 0.1
+},
+"3697#ac5787a40c34ef69": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3701#7e3e4ee4f474216d": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.1
+},
+"3701#44632cf0d625960a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3701#a112843c6bb86e5b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3701#a67ebfe9d1da9c47": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3705#1c9dbde3158b4e84": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 6,
+"seconds": 0.1
+},
+"3705#bd9e04e0b620db58": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 6,
+"seconds": 0.1
+},
+"3705#7d2a547d844aac1b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 6,
+"seconds": 0.1
+},
+"3709#7943085d2c3c629a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3709#002f419602edfd97": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3709#bbb11c790b2783d3": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3717#787f10381f234210": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3717#c50bf3e8e8da8afa": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 29.5
+},
+"3717#87bb44befc8af155": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 18,
+"seconds": 285.1
+},
+"3717#29472c5aa5e3d6e8": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3723#2d1662dc56c28f8c": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.2
+},
+"3723#a50216bddae223ae": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3723#acb8ab267717838f": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.2
+},
+"3723#d5ec1293595dab17": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3733#3bdc75bbb562b3bd": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3733#145eb2832b1f5f9d": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3733#ae8d1fb2a1ecbc3a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3733#9a15bfd6f3bb63e1": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3736#4eed372035aed3e7": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.2
+},
+"3736#fd8cca400b51a674": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3736#1bdcd1af36b90a6c": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.2
+},
+"3736#ea34910212ad2be2": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 6,
+"seconds": 0.1
+},
+"3744#c9409e6522e72f0b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3744#99787b9dde08342f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3744#5d3bf727a2335cbc": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3744#e66a6b2b19297b23": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3748#037378578278c659": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.2
+},
+"3748#64d520aee6ad9bf7": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.1
+},
+"3748#d68624e49182dc54": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.1
+},
+"3748#e98d6d24473cdf1f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3750#ecec993954c9fda5": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.9
+},
+"3750#e582a8a77f5ee5b1": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.9
+},
+"3750#4eb2d03c013f9fe2": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 1.0
+},
+"3750#ac4e60539cb4c2fa": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 1.0
+},
+"3753#0b000794b1a038ef": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3753#ebdcb7a6aedc889c": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3754#3260e82b727e2d7d": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3754#ce82c7137d0f1c86": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3754#94fb5e19d6cdb594": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3754#8b98c34a26b63a58": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3759#601904ef3fcfc0fb": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 15.5
+},
+"3759#a52bd02ae170860f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 1.8
+},
+"3759#562a6185395855e1": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.7
+},
+"3759#c198fa67856d7de4": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 2.6
+},
+"3760#0421b107de45b1de": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 270.0
+},
+"3760#0c9adddf33bf5a04": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 35,
+"seconds": 285.2
+},
+"3762#3683d96cca4b6863": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3762#93bf7fd6a2cd8863": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3762#5cbca00575f75dc3": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3762#66800028bf68ea6a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3763#24f7f46abed8860b": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.1
+},
+"3763#2b0860006d42f1b7": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.1
+},
+"3763#ac8866c6d30d39df": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.1
+},
+"3763#ed3bb5258153004d": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3764#d5c789fc08f8a232": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 4,
+"seconds": 0.2
+},
+"3764#62f14add6db92fe5": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.1
+},
+"3764#90b8ad848cb5fd2e": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 4,
+"seconds": 0.1
+},
+"3764#a4cf8af9f695b31d": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.1
+},
+"3768#0a354c23137ad3f0": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3768#36095f67909bd336": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3768#c2155858314ee836": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3768#b90a29a8751a46db": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3770#bf1f4aec83a1e465": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3770#e045d1837ecd99ba": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3770#be285dabfc6faadb": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3770#7a41e227dbbbedd6": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3771#83df18d6d575e0da": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 34,
+"seconds": 0.1
+},
+"3771#3780b8d463fd8c94": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 34,
+"seconds": 0.1
+},
+"3771#5ca93b16c4743be7": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 34,
+"seconds": 0.1
+},
+"3771#b31540f4fc77ea24": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 34,
+"seconds": 0.1
+},
+"3773#37ed554d633047cc": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3773#f06db732fceaedfa": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3773#65eab5eb8ffb63b1": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3773#39c07ae265803e9e": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3776#498d415ea4dbd56c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3776#5e5bcf125df90f44": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3776#0ed05d57c4bf75da": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3776#76ac8b3fc76e89bc": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3777#819ca0c8d7dd0547": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 5,
+"seconds": 0.6
+},
+"3777#d792ecf3c5ab4041": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 10,
+"seconds": 0.7
+},
+"3777#46d60ecd7c35f09f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 10,
+"seconds": 2.2
+},
+"3777#9e2668393654a0ca": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 5,
+"seconds": 0.6
+},
+"3778#81a5dec71979a8f1": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3778#3cfb2de49a5c3070": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3779#02559161bb8a3b44": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 58.2
+},
+"3779#aaa176d987d46202": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3779#721813abcc50a06e": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3779#c21d0e1f13487105": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3781#e92c116186edfc2c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 13,
+"seconds": 0.2
+},
+"3781#79fad81d8437fa1d": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 12,
+"seconds": 0.1
+},
+"3781#b4960bae946af346": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 13,
+"seconds": 0.2
+},
+"3781#6069b46f81fbe48c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 12,
+"seconds": 0.1
+},
+"3783#840858a8a9a6a646": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3783#b1889ddec986716f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3783#6241136fec33baa5": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3783#3d48bd2115cee4b0": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3785#ff9f12e37cbeba56": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.1
+},
+"3785#1709374476d8781e": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.1
+},
+"3785#e5769e4a4d9d6eec": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.1
+},
+"3785#74948d3f7b4f3250": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.1
+},
+"3786#2f0623965865186b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 2,
+"seconds": 0.1
+},
+"3786#d982e2b9e40547e7": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3786#a6816e0ba4eff27e": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3786#e6866b84c97c8c79": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3788#9132f66115bbd10c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3788#26d3b4b2b8d2c1a5": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3788#614fcbae7667f97c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3788#984bf1ccb4be657c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3789#732cec47be41ee43": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3789#f5eaa9021452e106": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3789#323d5e5946286aa6": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3789#f82fd150d95b77ec": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3791#c5db57aa74bf841a": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 36,
+"seconds": 285.1
+},
+"3791#b41e5196f8684f47": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 36,
+"seconds": 285.1
+},
+"3791#8c3ea07372880e9e": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 36,
+"seconds": 285.1
+},
+"3791#2f668171316c4225": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 36,
+"seconds": 285.1
+},
+"3793#1c6115fd91e9cac5": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3793#9c072b4978a55066": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.5
+},
+"3793#6f0f6fef6d625b6b": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3793#0bab0d728e106f07": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3794#dbc6cf1f320dce6e": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3794#0d0f8681cc77b91d": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3794#c2f15defa83e01f6": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3794#a69b5bc357669b02": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3795#2fb6c8990abceab1": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.1
+},
+"3795#940a7eeced0d504c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.1
+},
+"3795#69ecbbddb4ede883": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.1
+},
+"3795#92863457ec16c68a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.1
+},
+"3799#2c9675269f048696": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3799#9162146d60beddcd": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3799#4a9c6c10ab74f743": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3799#28218713d7bee4e6": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3801#b8e5be85297519bb": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.1
+},
+"3801#4598187e04ad3022": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.1
+},
+"3801#504eeaa1d96901d8": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.0
+},
+"3801#e5e2b4a0b97e1bc0": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.1
+},
+"3805#5fe1f426b2e7cd23": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3805#782fe8483d09a77b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3805#3481e02f2bc486b9": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3805#dddb9f02758da690": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3809#4a19aad13952daef": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3809#1973e64d0e332070": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3809#5c8f98c6b9fdf54b": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3809#b6d09441290ba956": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3811#13cf7bcc0d163a51": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3811#e89209d43f2b9654": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3811#955708b8b7a28418": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3817#a622f7b2f80a804e": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3832#9772fd8c286a751f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3832#a7b539a94f7b87b8": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3832#879666fc749cd54d": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3832#8cc77c702afbeaa9": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc391_a#23d7aee644907bc6": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc391_a#eafff4f064112e14": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc391_a#fc26b0db1c7e35b9": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc391_b#a4c4bfc33cfe4873": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc391_b#333e438d1e0f817a": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc391_b#510aa5f9f4330052": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc391_b#ea108ac8c213041c": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc391_f#322b2bcaed79af39": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.5
+},
+"abc391_f#73342dc16ec9ce87": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.3
+},
+"abc391_f#c5fd92a9c3842117": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.5
+},
+"abc391_f#3ef7e8a1408c0160": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.4
+},
+"abc392_a#2f9f246a20a77c2f": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 21,
+"seconds": 0.1
+},
+"abc392_a#a87dfa9217c4ef73": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 21,
+"seconds": 0.2
+},
+"abc392_b#fc321b2b871e0d34": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_b#8cbdab7d6f64074c": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_b#758c787bfa94e5e7": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_b#123affbee82e1920": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_c#c78847598547d54c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc392_c#b94d77a080fd0f4d": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_c#a42dfde45799a8b7": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_c#c5b224b241cce818": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc392_d#59ac49f4cb72551e": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc392_d#c239f4ef9d46d33e": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc392_d#50827fac763a6c3f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc392_d#c8b1d5833ee15ae4": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc392_f#f1e00e5e043df5b4": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 14,
+"seconds": 0.2
+},
+"abc392_f#873c154cbb35fe58": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 14,
+"seconds": 0.1
+},
+"abc392_f#fa45a222a238d805": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 14,
+"seconds": 0.2
+},
+"abc392_f#f14e0195f931c2c3": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 14,
+"seconds": 0.1
+},
+"abc392_g#9dca88b34fdb66a8": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 20,
+"seconds": 285.1
+},
+"abc392_g#de72c30e99d2c202": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 20,
+"seconds": 285.1
+},
+"abc393_a#89908e4068cba865": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_b#4031a66957b4381d": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_b#7524d98d9d9d898a": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_b#7623c3c2a5797cb5": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_b#445890e3e96d91b2": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_d#c33de26eb55a4af0": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.6
+},
+"abc393_d#aa6b08988238fd7b": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.6
+},
+"abc393_d#cee26625dab20941": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.6
+},
+"abc393_d#8d5e2c6f42582333": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.6
+},
+"abc393_e#56df76959af1ecd8": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 84.6
+},
+"abc393_e#a99204d7049a8693": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 88.3
+},
+"abc393_e#5f03206af2ed19c8": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 84.7
+},
+"abc393_e#0d4393684ffdbbef": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 86.1
+},
+"abc394_a#68f975c0890c414b": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc394_b#c9125585c62e6910": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc394_c#c0dbf3498bcca8d1": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc394_c#b190b723b9af2a97": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc394_c#e47ca26ba431ad4b": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc394_d#6865c0e2b4a41328": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc394_d#f6e70ff5befe9c9a": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc394_d#6a8cff6cbea37779": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc394_d#51b9af07ce2e388e": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc394_e#bf81950dd064f7c7": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 8.9
+},
+"abc394_e#a7eb58667733bec1": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc394_e#6b17e09b5de88964": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 9.6
+},
+"abc394_e#37cfc9c744c6137b": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 10.5
+},
+"abc394_f#f3c5a6b8e4e62290": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc394_f#d30c22dd1b2fb6de": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 2,
+"seconds": 0.1
+},
+"abc394_f#67e1e85364a0a984": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc394_f#c4902e946b1de088": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"abc395_a#a11a7a943d299180": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_a#cfa3a3b0e8c8e957": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_b#0bd68d0a0abd32c7": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_b#d9c5aad2c66e8b0b": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_b#150eb314c308b525": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_b#a5b5322eb7ae83dc": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_c#ac59dacf0201a03d": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 2.1
+},
+"abc395_c#e8de1e02c48d9f2a": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 2.1
+},
+"abc395_c#2c8caac9160454b5": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 2.1
+},
+"abc395_e#27ae7fec5c064e44": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_e#fde8ac64fd82744a": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_e#dec92d28fe29817e": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_e#9e16ca41644696ca": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.3
+},
+"abc395_f#f646c1b1dc10bd3c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc395_f#375d169b373e9aac": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc395_f#4de336552a6719cc": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc395_f#ba0ae06f0b9b29d4": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc396_a#5f4e0b2ac08d71cf": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc396_c#0b93363c1db9012c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.2
+},
+"abc396_c#3fc5d31953049bff": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.2
+},
+"abc396_c#5a0e6beb412042be": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.2
+},
+"abc396_c#c5fac8ca31e361e8": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.2
+},
+"abc396_d#4e7c32c5286636e4": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.5
+},
+"abc396_d#ca471dcab1cbf985": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.5
+},
+"abc396_d#66d8039572f08adc": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"abc396_d#2bd6c840163b4e86": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"abc396_e#9b42b8172c3672cf": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.2
+},
+"abc396_e#75a435dd5237e459": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.2
+},
+"abc396_e#0be44253ac88f179": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.2
+},
+"abc396_e#2a7d047f4410fa97": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"abc396_f#d729155f23109bb2": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 285.1
+},
+"abc396_f#e0054fa9ef71db8b": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 285.1
+},
+"abc396_g#3681e6ee820bca5c": {
+"passed": true,
+"failure": "",
+"tests": 33,
+"tests_passed": 33,
+"seconds": 22.4
+},
+"abc396_g#43119938eb663973": {
+"passed": true,
+"failure": "",
+"tests": 33,
+"tests_passed": 33,
+"seconds": 22.4
+},
+"abc396_g#5d0fb14962a86587": {
+"passed": true,
+"failure": "",
+"tests": 33,
+"tests_passed": 33,
+"seconds": 22.1
+},
+"abc396_g#0b883acd92543478": {
+"passed": true,
+"failure": "",
+"tests": 33,
+"tests_passed": 33,
+"seconds": 23.0
+},
+"abc397_a#38bd6e0fe47ed8b1": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc397_b#d535097aafad941c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc397_b#acfe727b1cb0de3b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc397_b#09b90ca4f3982e94": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc397_b#d0b7c39e032f560a": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc397_c#35a13b743ec2fcaa": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc397_c#d931666224e8da64": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc397_c#10faf176d37b18c9": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc397_c#68d6a97852a7dafe": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc397_d#6255013a8fb7195c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 12,
+"seconds": 0.2
+},
+"abc397_d#cf02596b7ef5f0e4": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 12,
+"seconds": 0.2
+},
+"abc397_d#15103ff5211efea5": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 12,
+"seconds": 0.2
+},
+"abc397_d#5a12f154d9d5a901": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 12,
+"seconds": 0.2
+},
+"abc398_a#4402943b81512c60": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_a#23b47129c29cd60e": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_a#cbfe05b63ef2ee12": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_b#8b0ba128a4ab105f": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc398_b#87cf93af541402a5": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc398_b#42dbe672327cb740": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc398_b#74c7d84cbe16e143": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"abc398_c#2fd7fdd1f3d8393e": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc398_c#2fda59346b3f0945": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc398_c#ebc68132945f72fd": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_c#21e1a4a7b5690de4": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc398_d#09478aea195854e0": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_d#895ac17a67fa7fce": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.3
+},
+"abc398_d#7a2ba06fb0eca709": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_d#8b50d40579c11417": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_f#436b26b5188f58f7": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 9,
+"seconds": 0.2
+},
+"abc398_f#f96033bd49bb9778": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 9,
+"seconds": 0.2
+},
+"abc398_f#22d100b4d42027a5": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc398_f#b1aa1b6cb16a6e96": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 9,
+"seconds": 0.1
+},
+"abc398_g#df370603a970d360": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"abc398_g#1a717bb8ac99b5be": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 2,
+"seconds": 0.1
+},
+"abc398_g#1a8e661d43470baf": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 4,
+"seconds": 0.2
+},
+"abc398_g#dc2f9e374eed2990": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 9,
+"seconds": 0.2
+},
+"abc399_a#4893780cf93848a0": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc399_a#9acd470e88fcf1a6": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc399_b#892d239c8ab4b8b6": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc399_b#b93f9d5b9832ef8f": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc399_b#1308811f193d24b7": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc399_b#0f893d34cc8a439a": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc399_c#be7c50566718a63f": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc399_c#765b3c817c3c1749": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc399_c#5e82ea42c108c66d": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc399_c#56f0be524facdbb0": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc400_a#0cb3e10279f7f90c": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc400_b#50baa54822bfc5bd": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc400_b#5380f91ae383dee2": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc400_b#3e65f75bb588153d": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc400_b#153636fb41d27938": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc400_d#dc9b042cc6a24ea6": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"abc400_d#7ba19fb598d6a6b4": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc400_d#ca1a4e05ced72621": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"abc400_d#ee8ab191090a20e6": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"abc400_e#fdbb4f88a8a0be8f": {
+"passed": false,
+"failure": "timeout",
+"tests": 4,
+"tests_passed": 0,
+"seconds": 33.0
+},
+"abc400_e#1644e4acb5cdb65d": {
+"passed": true,
+"failure": "",
+"tests": 4,
+"tests_passed": 4,
+"seconds": 2.1
+},
+"abc400_e#74face53e4a9074c": {
+"passed": false,
+"failure": "timeout",
+"tests": 4,
+"tests_passed": 0,
+"seconds": 33.0
+},
+"abc400_e#71232f0e3ac8c5d8": {
+"passed": false,
+"failure": "timeout",
+"tests": 4,
+"tests_passed": 0,
+"seconds": 33.0
+},
+"abc400_g#ef3605aca116a8b8": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 4,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc400_g#b9b369d07c148cde": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 4,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc400_g#a466c38ae092772b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 4,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc400_g#5715bb5dbc882b66": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 4,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc192_a#8e162222254f5eed": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc192_b#18819a8dea3db4ba": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 15,
+"seconds": 0.2
+},
+"arc192_d#525e865dc3d5f359": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"arc192_d#e819be8e11d8631d": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"arc192_d#ded4544fff6fd0eb": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc192_d#3ae9644c4e64d064": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc193_a#5edb3efc3274ac02": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc193_a#0d476912fbd7a0e5": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc193_a#6298a3067ec196d1": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 7.2
+},
+"arc193_a#28c4ab483e969c3c": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc193_d#fb6173a1f8aba8fc": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"arc193_d#39113e0387dc5290": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc193_d#c27dbefa8bdc855b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"arc193_d#a007583b434a429b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"arc194_c#3fc8dcc5ded0e3ff": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_c#492610fa869d933d": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"arc194_c#fee19be43808fc57": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_c#56f32686a9c05f3e": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_d#64e0f99dda32b4d1": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_d#b14f63e2cfb191e5": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_d#b217a5db0bee477a": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"arc194_d#a2f612dd9571a476": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_e#11908304b23019f8": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_e#2dd81bc49c7d861a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"arc194_e#db2845804ec25613": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_e#b36bab72c5ce97fd": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc195_a#de42bb1e426101b4": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 2.8
+},
+"arc195_a#b7becbcb9577d664": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 2.8
+},
+"arc195_a#b60ca372027f95b6": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 2.8
+},
+"arc195_a#e6f505924041c67a": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 2.8
+},
+"arc195_b#f5a3b54786df7d20": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc195_b#6ac287381a2e1fac": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc195_b#713ff9b35970de93": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc195_b#fa5aa77dcf2a9ce4": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc195_d#e33621e33071e65a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc195_d#ae6505db0f7561c3": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc195_d#65c2e2028644fb68": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc195_d#a12f4c1fb71baa76": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc196_a#5b94aa44e329f6d4": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"arc196_a#edfdd21fd1209942": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc196_a#a83dac269a56785a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc196_a#34f16ab1bcca7aae": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"arc196_c#c54adb3a62bf170f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc196_c#64380526c01db159": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc196_c#6d44df4de2830f24": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc196_c#1c4bd03c1347b6ff": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3696#42b024a1e7d35a41": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3696#f57cdddcac65e527": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3697#fe5deeef6c50674c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 5,
+"seconds": 0.1
+},
+"3697#80023a3552f6e4a3": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 5,
+"seconds": 0.1
+},
+"3697#cc9222729fed6c8e": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3697#8f3f916aa2bee1d2": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3701#d17a64c178ebf6b2": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3701#88968e78fc9e0c69": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3705#ac0a520b403dfc9f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 6,
+"seconds": 0.1
+},
+"3705#0bffdb52a0bb4c4b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 6,
+"seconds": 0.1
+},
+"3705#f73a4bee3f59ccd4": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 6,
+"seconds": 0.1
+},
+"3709#a4425bff9884cd4f": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3709#55d833f1086f0a76": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3709#633514463677ba1b": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3709#81be02d0f615c393": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3717#75606f76330441c0": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3717#4d663b36928ca20d": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3717#7b5b549110bb985f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3717#6d06cdcd79995e0f": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3723#9feac4e85db0ae4f": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3723#73ce96320ff2df5f": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3723#727c5898bcab71b2": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3723#b4e4512933ca42e9": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3733#62a77f8256507e96": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3733#88e52a787731c955": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3736#739334620c48e638": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3736#212d46836599d3b3": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3736#9646fe23cc7669a4": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3736#4a9c9a28dbb0d747": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3744#3615b5805c0f65b6": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3744#547263310616c19b": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3744#696996201e20baca": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3748#aebde95f17228a7c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3748#4e6b5c4ca50b46fa": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"3748#54b1a5094c27b3f0": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.1
+},
+"3748#9428596b584c4090": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.1
+},
+"3750#3c32a3f292361b0a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3750#72bd7def99bf35bb": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3750#73bd77dc751cf50c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3750#90a8da0a15ac11ff": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3753#aed5cf87fb907645": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3753#b1c4ad64065d875f": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3753#bb4ed0b395453d7e": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3754#fc913350f9fc1858": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3754#7fb2b4b6496bf304": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3754#8059d38087c266d2": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3754#d747d2b1974d99b0": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3759#914729321a56185b": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3759#fe63526c9b32bc39": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3759#78c9a7984d63596e": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3759#dbc3828f154e7b6a": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3760#4c339ff5e6d907ba": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 272.1
+},
+"3760#81cf6d2768fa8d51": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 35,
+"seconds": 285.2
+},
+"3760#7721f979cd08689c": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 269.0
+},
+"3760#f57ddcae6a50d333": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 265.2
+},
+"3762#cf15867569caa26b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3762#6504e91d1a6f5925": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3762#431ceccb7fc162f9": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3762#90a8b837df6fc17b": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3763#a619e0ad0bf2c227": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 2.4
+},
+"3763#a1dc8ed5bce674be": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 2.4
+},
+"3763#08cdc78ad16fdcd1": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 2.9
+},
+"3763#d16e48d7fc3dbde5": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 2.4
+},
+"3764#57299106bc987fb9": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.5
+},
+"3764#3b9c23bda54ef5f2": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.5
+},
+"3764#9f3ceb928cf40b1e": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.5
+},
+"3764#2cc2b142ba941154": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.5
+},
+"3768#e40ea85000d683ff": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3770#b5eaa005c17185e6": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3770#9194670cbd4f394d": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3770#d33f6906709bb44e": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3770#58f2004ce32a1d07": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3771#8093d4d50de00975": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 34,
+"seconds": 0.1
+},
+"3771#13b8de23499e159c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 34,
+"seconds": 0.1
+},
+"3771#13908c00b18beeec": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 34,
+"seconds": 0.1
+},
+"3773#d1bb96ac71ba6643": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3773#664664f1e5ac8d89": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3773#ea80a4d583683c8f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3773#9888f8fd312bac1f": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3776#1b5f2e273705638f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3776#3298beb4d281d223": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.2
+},
+"3776#eb25a2442fcb1a0e": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3776#871cff5323df3e0b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3777#2b8134963da0db13": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 5,
+"seconds": 0.1
+},
+"3777#651f0be5916972c8": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 5,
+"seconds": 0.1
+},
+"3777#3b200ac7388d009f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 5,
+"seconds": 0.1
+},
+"3777#349491e3a264131b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 5,
+"seconds": 0.1
+},
+"3778#b384b87643e19edd": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3779#e93111d19d633f73": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3779#dc4c484ea24384e2": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3779#60e50cf0812287ae": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3779#276bc9b916b8d84c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3781#0b70a76d39ac3b6c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 7,
+"seconds": 0.1
+},
+"3781#b5927e52508aa2d1": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 7,
+"seconds": 0.1
+},
+"3781#118aeb6c7f02867e": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 7,
+"seconds": 0.1
+},
+"3781#6381de78a60b5057": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 7,
+"seconds": 0.1
+},
+"3783#b63ea796d38f07d2": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3783#099fbd98e597629e": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3783#0d0d613ee0623c0a": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3783#706cb5a229335264": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3785#181d5e5b684e5dca": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.1
+},
+"3785#1d0237a5ca180943": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.1
+},
+"3785#36093ebee819eeff": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.1
+},
+"3785#2a2628349a29c288": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.1
+},
+"3786#1649aadad7493abf": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 2,
+"seconds": 0.1
+},
+"3786#bda224e075a810cc": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3786#54174df140fa128b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3786#3550b6614b472ef6": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3788#8a33cdb1d29cf4ff": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3788#589b58a256431b2c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3788#aaca6d194ca289aa": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3788#e5e66c4be305c0db": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3789#d31d1d0cba9244a2": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3789#86528f9717ddfb81": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3789#e4034faae5752740": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3789#c5428e3b512c79a2": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3791#c3e4277e33aa139d": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 35,
+"seconds": 285.1
+},
+"3793#dca6c0cbe4955145": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3793#bf930ffbe66fccd9": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3793#856078e85c09321c": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3793#3731d752b220a08f": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3794#21ab79b66dca581f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 2,
+"seconds": 1.2
+},
+"3794#e0086c082dd56f8b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 2,
+"seconds": 1.9
+},
+"3794#5975c8c469c651ea": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3794#64634f1fdca9843f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3795#6a8fe77f99cd19ca": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3795#607b5d77590fd6b1": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3795#dcee3b26bd54f6d6": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3795#cad8d7c91aeb5343": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3799#4554f415e30677fe": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3799#3632e9451392f525": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3799#e62fe20a33af9f77": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3799#61759d77302f2e6b": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3801#309138f03c62aa72": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.1
+},
+"3801#d1b9438d6eff45c5": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3801#381050076ed139c1": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3801#5bf41307d963e6dc": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.1
+},
+"3805#3ec92c4ff65329e3": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.3
+},
+"3805#63055eeb6d29b013": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.3
+},
+"3805#cac5d72efe950dc2": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.3
+},
+"3805#08c585de1cdb8eb1": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.3
+},
+"3809#b156fc0fb0a77c93": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3809#39ef9a31f8562a49": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3809#398129c321bb42fb": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3809#e665692a6638865f": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3811#e30356f7d72de323": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3817#42a0bb5d650f47cd": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3832#9aa339284d3cc9ec": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3832#c282bc11622585ef": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"abc391_a#95aa74822410ceaa": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc391_a#611d92f9a5980db8": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc391_a#c89339bcccfe5a13": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc391_b#cff04a3bf48cfe26": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc391_b#399213ac58126222": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc391_b#bb33c3a3cc6dcd71": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc391_f#6a13ead26e2c30f3": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc391_f#915ca50d5c2d1e10": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.4
+},
+"abc391_f#19f91b6ec70e8c20": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc391_f#7a378bdd2e649f5a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.5
+},
+"abc392_a#8248cab72c923372": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_b#15d605611da5aca7": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_b#60478d633b520eca": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_b#c750df2112ba0778": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_b#b108892bbe76691e": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_c#9eff9ac86d9820b6": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_c#70e4a1cca84a899a": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_c#29d91f29feea7895": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_c#fc251d1a6478698f": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_d#ac573fc736cae178": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc392_d#760d7428bf292d0c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc392_d#7376f8b0dbcf8883": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc392_d#6a0baad7fcf79cf3": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc392_f#06dcb3025dcdebdb": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 14,
+"seconds": 0.1
+},
+"abc392_f#b21d8a51eb611fb5": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 14,
+"seconds": 0.2
+},
+"abc392_g#dea2d013d5a23afc": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 20,
+"seconds": 285.1
+},
+"abc392_g#bfba5c56150883ef": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 20,
+"seconds": 285.1
+},
+"abc392_g#614cad04814e7960": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 9.3
+},
+"abc392_g#9cca53822dc45d03": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 20,
+"seconds": 285.1
+},
+"abc393_a#5dbe63bf20453b09": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_b#2dc70d0a86311e93": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_b#471d79a7fc707718": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_b#7200181ae3eb2a91": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_b#d1329a68d697565e": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_d#3e25336f0b3a2784": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_d#79780705751b4b2d": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_d#04e2745466d6aecd": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_d#918c41730b0035e4": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_e#75fefe1ffa461528": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 29.2
+},
+"abc393_e#f7eeed7900a570c9": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 33.2
+},
+"abc393_e#a16086a0c71fede3": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 32.3
+},
+"abc393_e#daf45019c8434e99": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 33.4
+},
+"abc394_b#20745102d83fd6ec": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc394_b#3ad1a9dd1f3d1a9d": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc394_b#3f124b8e68148c9b": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc394_b#2993ff856a30491d": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc394_c#48197b08fca54533": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc394_c#7a113bda7ad15bda": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"abc394_c#9eb4e79514bb3985": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc394_c#c203de921a915f61": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc394_d#cac32a1e134079dd": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc394_d#247c1ab8f47926f8": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc394_d#681c8a328d9aac5d": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc394_d#1410d44ea9de051d": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc394_e#368209711d993de2": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc394_e#083e9f89977f46aa": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc394_e#72a2b2fcbf67ed93": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc394_e#3bf2062bab33528d": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc394_f#7fb5d110b8381b4b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc394_f#c8ce42ad5d781fb5": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc395_a#ee058fbc041139c2": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_b#58551c6083ed768b": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_b#eb14a8220b2a2ec2": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_b#35b1bdc0f7bb16e2": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_b#3a131dde99eba057": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_c#3c88ba7aee2b9017": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_c#7a89649f59f7521b": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_c#10155d5f794b7709": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_c#7b55090866a88f3c": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_e#740197aea443b5be": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc395_e#ca7f6b33d21ea307": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 12,
+"seconds": 0.2
+},
+"abc395_e#4fa71f10ad761020": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"abc395_e#bc365b8e35dadc04": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_f#e3badf3559a2cf0c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc395_f#2ec69b164e74e49f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc395_f#bc19ca58bd1d3908": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc395_f#e21ffb29878c40f5": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"abc396_a#558fb6097dbda0db": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc396_c#9fe9958a2dc7c144": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.3
+},
+"abc396_c#efcf64d6ad0bc558": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.3
+},
+"abc396_c#25bf6b3fd3cccb7b": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc396_c#6395440c8cf3ba71": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc396_d#bceaa37675cbd08e": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc396_d#06a8cf730b72e406": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"abc396_d#c97845a8b6ac57d5": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc396_d#dc537c56c230943d": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc396_e#f947c946f212c008": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.2
+},
+"abc396_e#c1ad7e3e15f2a25a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.2
+},
+"abc396_e#f46c2508d2fd636f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"abc396_e#50f062bd96640d8c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.2
+},
+"abc396_f#10b4dd0526cfc647": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 285.1
+},
+"abc396_f#db28c35eb958f241": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 285.1
+},
+"abc396_f#fddfd54dd21d1cd0": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 285.1
+},
+"abc396_f#433ca2fdac446371": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 285.1
+},
+"abc396_g#23885ad3969bbade": {
+"passed": true,
+"failure": "",
+"tests": 33,
+"tests_passed": 33,
+"seconds": 0.8
+},
+"abc397_a#613c7efb3edeed9b": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc397_b#9dd6ae163a03239e": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"abc397_b#085bf664f6690438": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"abc397_b#9b88387d5dc79249": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.2
+},
+"abc397_b#9062a39227a51bb3": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"abc397_c#e6221dfb58bb078b": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc397_c#00b098cd573e37b8": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc397_c#f23cfb1a39747522": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc397_c#e13c83e82d0294d8": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc397_d#6282c364063c1ff5": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 38,
+"seconds": 0.5
+},
+"abc397_d#f666b9c40548a729": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 12,
+"seconds": 0.2
+},
+"abc397_d#155bea47f0c08037": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 12,
+"seconds": 0.2
+},
+"abc397_d#d8c04f937e7354c8": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 12,
+"seconds": 0.2
+},
+"abc398_a#f05a7a9f348151a9": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_a#53e4ffcdaaa742f1": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_b#8fb3db1b112ca3f8": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_b#70d0be695b6fad04": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_b#67b9955af586932f": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_c#8d739bb8c845448d": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc398_c#c6406a85ad6e8b85": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc398_c#c94e0a62850f4592": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc398_c#8e1fc02539c1751b": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc398_d#631ef365197c0a6f": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.3
+},
+"abc398_d#76ca1f4c0c81a279": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.3
+},
+"abc398_d#57df422c61de1de2": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.3
+},
+"abc398_d#0f93a2302a504375": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.3
+},
+"abc398_f#8be057316e902248": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 9,
+"seconds": 0.1
+},
+"abc398_f#28efe41bc57f0a2d": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 9,
+"seconds": 0.2
+},
+"abc398_f#ca268d9ccb4447ce": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 9,
+"seconds": 0.2
+},
+"abc398_g#41b6375eec5b2f05": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 7,
+"seconds": 0.2
+},
+"abc398_g#9173de8bad382563": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"abc398_g#f3dee626f8af5ae7": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 4,
+"seconds": 0.2
+},
+"abc398_g#9d81c172f02bd003": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 7,
+"seconds": 0.1
+},
+"abc399_a#eef52f70f446bd26": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc399_b#2a1b7609af6588d4": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc399_b#978443efe913a80c": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc399_b#2e2ff7e790e940ed": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc399_b#0dab38d511ef6bc5": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc399_c#2dd2eb26d675cb11": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.9
+},
+"abc399_c#fbd3a433ae5ae3da": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.9
+},
+"abc399_c#e68854114dc1ba7e": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 1.1
+},
+"abc399_c#269398d2a25dbe34": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 1.0
+},
+"abc400_a#a99f0d8e9335e8de": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc400_a#57913f46c2f2f200": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc400_b#4dbba2e5bd4e9113": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc400_b#40732884f524374c": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc400_d#74b06110bd03e257": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"abc400_d#ee6ac39b8a5d582c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"abc400_d#49b7bfbd17407b2a": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"abc400_d#dacbf62e119f6916": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"abc400_e#61da5ecfe1caa1b8": {
+"passed": true,
+"failure": "",
+"tests": 4,
+"tests_passed": 4,
+"seconds": 1.5
+},
+"abc400_e#3a67d90ce71ecaca": {
+"passed": true,
+"failure": "",
+"tests": 4,
+"tests_passed": 4,
+"seconds": 1.5
+},
+"abc400_e#783e98b27cba2ccf": {
+"passed": true,
+"failure": "",
+"tests": 4,
+"tests_passed": 4,
+"seconds": 1.5
+},
+"abc400_e#e5991c039ed9878a": {
+"passed": true,
+"failure": "",
+"tests": 4,
+"tests_passed": 4,
+"seconds": 1.5
+},
+"abc400_g#96e8ac1392b9561d": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 4,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc400_g#bf5f348f6b9b026d": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 4,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc400_g#7dbb3cb1eca9eb4e": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 4,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc192_a#5dd1ccaebc24ac66": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 2,
+"seconds": 0.1
+},
+"arc192_a#d17ed7b9f2479a6f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 2,
+"seconds": 0.1
+},
+"arc192_b#ec4fc6d7c9abd516": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.2
+},
+"arc192_d#8e4f386cb33f4f82": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc192_d#3963b02137f5cd2a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc192_d#765664ce45df3fb1": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc192_d#dea2670a5ad8ca62": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"arc193_a#fff0c5dd45450d9b": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc193_a#271e6d8082cbdc6f": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc193_a#c8a8388f0484f429": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc193_a#9eff82f5bcef0d84": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc193_d#1d4f0c04ce28b025": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc193_d#503978b3e338bb9d": {
+"passed": false,
+"failure": "runtime",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"arc193_d#718940bc2128c54d": {
+"passed": false,
+"failure": "runtime",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"arc193_d#649fba9f18e5ef5d": {
+"passed": false,
+"failure": "runtime",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"arc194_c#acdb9432ea24f0c5": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_c#b88b9c59c990f1be": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_c#f1be973d52617729": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_c#6e178fdfb2dc99df": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"arc194_d#6eecc0f96db2aea1": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_d#a4e13387fd21d237": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_d#cf8b0f7ed9bc5e32": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_d#c0ee1d011be44fc5": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_e#5d4fba317d33aaf0": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"arc194_e#f17b483e7f49c025": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"arc194_e#4d43842bc351105b": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"arc195_a#86f753740137df7a": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 3.9
+},
+"arc195_a#0fa67703dd053b14": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 3.9
+},
+"arc195_a#6795a0bf1f7efc6f": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 4.6
+},
+"arc195_a#084d4cc996bbbc61": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 4.0
+},
+"arc195_b#57bffcbe41a36226": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.1
+},
+"arc195_b#00fe950544cbf42e": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.0
+},
+"arc195_b#59450a14c5cd3adf": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.1
+},
+"arc195_b#f04fc31e1508714f": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.1
+},
+"arc195_d#8cafcefe739d4b62": {
+"passed": false,
+"failure": "runtime",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"arc195_d#162dd8d46a4c9fa7": {
+"passed": false,
+"failure": "runtime",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"arc195_d#7134dd028aedc530": {
+"passed": false,
+"failure": "runtime",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"arc195_d#c276ef738d9a6665": {
+"passed": false,
+"failure": "runtime",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"arc196_a#34acce79ee341421": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc196_a#f9c93b0076780853": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc196_c#21c8dc1077462bd4": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc196_c#fdc6cb7fd7df4838": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc196_c#89133ff2a637f184": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc196_c#1d31b4ef938baaae": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3696#185f854d9dc756a8": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 85.3
+},
+"3697#a485f3233e692379": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 2,
+"seconds": 0.1
+},
+"3697#a0cdbbcf8c53960f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 2,
+"seconds": 0.1
+},
+"3697#1da3fe7513a344bd": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3697#9243d0f9a8c0c999": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 2,
+"seconds": 0.1
+},
+"3701#68b62c43fd98729a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3701#601dab5a8fd0166c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3701#224e200cb4cec4a2": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3701#fb0d196c066a6a38": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3705#dc8693afe1fc085e": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 6,
+"seconds": 0.1
+},
+"3705#d3c04b1c7ac55180": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 6,
+"seconds": 0.1
+},
+"3705#d774f5038b4944ba": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 6,
+"seconds": 0.1
+},
+"3709#48c4b953dab06982": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3709#d618daf0eaef77fe": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3709#cc49d65fc3612138": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3709#f041380965817414": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3717#bee30426b668b91a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 27.1
+},
+"3717#35784bb830478742": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 26.9
+},
+"3717#8b60ea31e71acea1": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 28.3
+},
+"3717#e892ce32c584c4e3": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3723#55c801f213422274": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3723#17af45893f4db09e": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.2
+},
+"3723#7a7b319f372ccb4c": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3733#99ceda220e46b700": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3733#5af26039f6fb3d52": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3733#5c37ac1fc57ed665": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3733#fb8edfccad38cdae": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3736#45e723376935b203": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3736#a1f4d01f07bb297b": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3736#45e32e36aada496c": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3736#68285de668da7ff5": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3744#cd56e48fdf2f597c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3744#5130385596fff00d": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3744#5deb60d54a26088c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3744#a9f20c7cf056d76a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3748#49bde250ffe905bd": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3748#4d4eaacac69e24c6": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3748#273dda380731ac7b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3748#d34d6989bf66a545": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3750#5415dac57430868b": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.9
+},
+"3750#c4863e17a62b837e": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.7
+},
+"3750#6d8b8c793f83ebd6": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.9
+},
+"3750#c718b276d3a9281a": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.9
+},
+"3753#d30f590caf09dc30": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3753#162558014afbc405": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.2
+},
+"3754#f8faa82e1840c0b6": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3754#a7b6d8dbb236c926": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3754#71197681d97d836a": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3754#6dc54127de91e6a1": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3759#66e7794728c39401": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3759#6fcd5e3366c7f5ce": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3759#78ac16ba23e743d0": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 1.2
+},
+"3759#6d04e94ae681699f": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3760#8cd1958e3d82b95e": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 267.3
+},
+"3760#251d2cff49a58608": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 271.3
+},
+"3760#e4685edabe36a5f4": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 278.0
+},
+"3760#04bbd1b64785e514": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 272.4
+},
+"3762#3ebe837f8ba79d9d": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3762#2fc0f2fc13b0a5c8": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3762#a98a6ce8b92d622a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3762#f9481497eb511312": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3763#5b0254eb110493c4": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 3.9
+},
+"3763#06dfdad4d9c1eb5f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 8.9
+},
+"3763#6714b84002cb1178": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 7.5
+},
+"3763#d0da4ff1d5a8bc71": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 12.9
+},
+"3764#2c870c0a93a0a58c": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.5
+},
+"3764#bf0bbc6b970878cb": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.1
+},
+"3764#320344e3c84db889": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.1
+},
+"3764#72868770a2d8293b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 4,
+"seconds": 0.1
+},
+"3768#498232e7f9dadabb": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3768#624fed09eaad2e1b": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3768#d51fb4f419daa4e0": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3770#0c1d473dfb128f7e": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3770#7e8b1352bb61ef4d": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3770#b9c5b64b267cf980": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3770#7f4a9524a4c8531e": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3771#484261c6ea9ef993": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 34,
+"seconds": 0.1
+},
+"3771#5ceb6cd03127db51": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 34,
+"seconds": 0.1
+},
+"3771#23d796377b2d195f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 34,
+"seconds": 0.1
+},
+"3773#3840a9357f047660": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3773#017d37778ba5cbe6": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3773#9e26c09baf50cefb": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3776#04dc4567c57bd0d8": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3776#e1827a726d6d21c1": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3776#2a3ed26f706c9594": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3776#4175fa03a7b89e18": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 15.9
+},
+"3777#a0e29bc860c91d26": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 5,
+"seconds": 7.7
+},
+"3777#23da26d1a23a2d8a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3777#7be1226e5dfb40a6": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.6
+},
+"3777#58579042495a5cf2": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3778#08495af5c0740669": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3778#5b0ba83ad1f100bd": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3779#a8fa27506c271bf1": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3779#4589651e96cbb3df": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3779#48ba7db050d6ecbd": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3779#ae81db12aaaf91fe": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3781#2bf881c06e3e526f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 13,
+"seconds": 0.2
+},
+"3781#de558c0095cf8e21": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 13,
+"seconds": 0.2
+},
+"3781#3657da61e91ab46a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3781#a658b3e2e17ad28f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 13,
+"seconds": 0.2
+},
+"3783#f25c9ee53901bd99": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3783#4c7e0b29e8e24afa": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3783#e7811be4033c0825": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3783#36ae4208bd248078": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3785#6eb3045b03f00124": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.1
+},
+"3785#953a383fce5a3d9f": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.1
+},
+"3785#150b3c8e5497e935": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.1
+},
+"3785#07a7af32dfe4e7ae": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.1
+},
+"3786#3887c5b8e16b4d18": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 8.3
+},
+"3786#159d08077e849fea": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 4.1
+},
+"3786#76475127e2ccdae9": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3786#b1745028f05dd03e": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3788#a01b4bfa356ac89f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3788#3205d7bc093a239a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3788#68ca1172e6f9c11e": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3789#d82bf692e11b62f2": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3789#930de11b4ac8582c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3789#4be70b6e5c1900f4": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3789#dbfc5aec57445e4b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3791#7a7b3ac1d22cde33": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 36,
+"seconds": 285.0
+},
+"3791#495890a10d46198e": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 36,
+"seconds": 285.1
+},
+"3793#7a51d3cb168f26d1": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3793#cdec3d5422f08346": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3793#a21ad9d280bdc638": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3793#cf686a28e530077f": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3794#fa9b9434cdbf6e79": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3794#e60b563e956448a7": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3794#59004b717e2e2ebf": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3794#708a0dd2334e122a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3795#e7d8c04a5c22db16": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.1
+},
+"3795#f80fde7f68198b59": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.1
+},
+"3795#e31142769ad8732a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.1
+},
+"3795#2c24632c75b4c916": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.1
+},
+"3799#39a196238a82b1c2": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3799#5e43bc564baf0782": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3799#a01080a0129342a5": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3799#c4a7f6b1505d20f8": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3801#d7bb37f40311503c": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 8,
+"seconds": 285.1
+},
+"3801#889993b15b724144": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 8,
+"seconds": 285.1
+},
+"3805#d27c97b2dd9be884": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3805#d6fc5b4332ed000f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3805#9420dff7c4cfb667": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3805#f18ddd3842d095fc": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3809#ad46ae410290987f": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3809#64d2ad998c4daa2e": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3809#231ccc21a682d43d": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3809#e5c21fb656b273cf": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3811#5779c770c294894b": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3811#66366790f24379d7": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3811#b3d866b7d361235d": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3811#8e182a971b9bd35a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3817#deeb8c153c9c2149": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3817#0ac6059499bb9322": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3817#3ff8614673cf5555": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3817#9969fb07cbb7547b": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3832#3400aba280afabf3": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3832#9646d2ba42ca6fc8": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3832#67debba002536a64": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc391_a#c43f56dde3ef694b": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc391_b#c88aa31ea7398d07": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc391_b#5ea31ef6f4b44dd3": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc391_b#3ba6c22b44ff74db": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc391_b#691d331076c9d8fa": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc391_f#f6bd645cbcf055e8": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"abc391_f#8462a2c57b754193": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.4
+},
+"abc391_f#8170d9b4ddac1317": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.4
+},
+"abc391_f#c321ec2ff5aebc40": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.4
+},
+"abc392_a#d4c433176c71dd3d": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 21,
+"seconds": 0.1
+},
+"abc392_b#70b52885fca9f3c6": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_b#7870bcf3089cfc6b": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_b#cae5c7dd0fe3e7a4": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_b#d0dcb36180dece36": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_c#b7c779f573b22638": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_c#2b10363ee802c42b": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_c#6b6d220f0ed08f2d": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_c#8fbcce86afb3fc4f": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_d#9b07bb479e0f7902": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc392_d#eeee28000ce52ac6": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc392_d#4020f69131470425": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc392_d#ab074e51894a799f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc392_f#f620f14e02d32f96": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 14,
+"seconds": 0.1
+},
+"abc392_f#487d89a7a7d49ca8": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 14,
+"seconds": 0.2
+},
+"abc392_g#9e5ee72a2d6d89bf": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc393_a#fb683f0e23e85011": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_a#1cb5d78251a385f8": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_b#de976acd6b0f9303": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_b#257931b3b59faa08": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_b#e032512ee198972f": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_b#229112226d2355e4": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_d#95122265b5f6626e": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.6
+},
+"abc393_d#f1aecda2dcb72efd": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.6
+},
+"abc393_d#7e38070a7dab8eec": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.6
+},
+"abc393_d#7a4f4091c4bbd1cd": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.6
+},
+"abc393_e#b27249a391e60ab6": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"abc393_e#1ddaff520ae02a18": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"abc393_e#9611d9145083614b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.2
+},
+"abc393_e#5c20a2163661448d": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.5
+},
+"abc394_a#938cbd55aadc4571": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc394_b#19f06322c38182fc": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc394_c#55c7364796d9034e": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc394_c#9fd3e7aa9159b3fb": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc394_c#d89d5506b443c74e": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc394_c#702398366ba83cf1": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc394_d#5ea4c84efa3f5601": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc394_d#0ae322a80681e7c8": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc394_d#700635d55d400ab9": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc394_e#e1b0e32c3c6dadfd": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 7.5
+},
+"abc394_e#d1b9c0bbc59a2ddb": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 5.7
+},
+"abc394_e#86767461cadafab4": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc394_e#6780641e8204e8ae": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 5.9
+},
+"abc394_f#40ba77f35f2150c9": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.8
+},
+"abc394_f#08494ad8109a8813": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc394_f#ad1fecf2f26485b3": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 2,
+"seconds": 0.1
+},
+"abc394_f#5fd0df86b6a60895": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc395_b#7c9355a90a2dbc59": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_b#4e06cfa80a23a047": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_b#0f5377a3d709664d": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_b#b896bd048270cec5": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_c#5b14487bad5ce618": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 2.1
+},
+"abc395_c#f65ac7fe280455a3": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 2.1
+},
+"abc395_c#8195dcd75f08c022": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 2.1
+},
+"abc395_e#36ae7a673b2314da": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_e#6448dc09dfa91349": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_e#2a459add0900205f": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_e#9acb963a72b0fe39": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_f#3b0c7ed08f032398": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc395_f#b64943907556392f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc395_f#7bf560958e7bbdc4": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc395_f#075dc10426c39b5e": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc396_a#3f6f125c5b8e13de": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc396_c#a6c02c2f247096b0": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.2
+},
+"abc396_c#ab8f982664e40dd8": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.2
+},
+"abc396_c#69c7c12d0cdbf1e2": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.2
+},
+"abc396_c#d55fd425d129e371": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.2
+},
+"abc396_d#1558e054d09eba31": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"abc396_d#2a1497234053bdfa": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.5
+},
+"abc396_d#63dbd0a1b4b6030c": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.5
+},
+"abc396_d#4321747ffcd60c68": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.5
+},
+"abc396_e#9384f85e8ea0f0aa": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"abc396_e#25c5e8e9fa8919b0": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.2
+},
+"abc396_e#0dd7b60cb45598af": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.2
+},
+"abc396_e#ea86cc7a309c81d0": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.2
+},
+"abc396_f#7cab51b824923466": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 285.1
+},
+"abc396_f#d8452adc676964c1": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 285.1
+},
+"abc396_f#7ffdc7194aa386a3": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 285.1
+},
+"abc396_g#cd558677b8d00c4e": {
+"passed": true,
+"failure": "",
+"tests": 33,
+"tests_passed": 33,
+"seconds": 22.7
+},
+"abc396_g#93b68b4a57e253bf": {
+"passed": true,
+"failure": "",
+"tests": 33,
+"tests_passed": 33,
+"seconds": 22.5
+},
+"abc396_g#eb6f3c3853f2d6f5": {
+"passed": true,
+"failure": "",
+"tests": 33,
+"tests_passed": 33,
+"seconds": 22.3
+},
+"abc396_g#50d8692b306b6b37": {
+"passed": true,
+"failure": "",
+"tests": 33,
+"tests_passed": 33,
+"seconds": 22.6
+},
+"abc397_a#c9ba49992e62f5c5": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc397_a#e805558d29077d3e": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc397_b#e147b2d8df3bb667": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc397_b#c19a0fb9b0653538": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc397_b#8314be1e4523ebbe": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc397_b#0ebacb1ad1aa1111": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc397_c#f9e4bb6ab0c7cb7a": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc397_c#14ccc2fdc555ffe1": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.4
+},
+"abc397_c#31bf7e908b55ef45": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc397_c#9d6e951bf6fb7a34": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc397_d#4abaa09cf2a81873": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 12,
+"seconds": 0.2
+},
+"abc397_d#42c762027bbe0fdf": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 12,
+"seconds": 0.2
+},
+"abc397_d#8d4e29c8e8217602": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 12,
+"seconds": 0.2
+},
+"abc397_d#cddcb749985d7cf2": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 12,
+"seconds": 0.2
+},
+"abc398_a#518cc44260fdb3cc": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_a#d986992aa90e6699": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_a#1cda2777d9dea023": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_b#24f0c3bdb69fc9a2": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc398_b#8b19cd4f32576a90": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_b#2be0abf6a04999fc": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc398_b#1023be4ecce0d19f": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_c#66676777a676c50d": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc398_c#695ce2295c30bbfc": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_c#e8d4e33d569c298e": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc398_d#ce5c8d96c1ae4314": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 17,
+"seconds": 285.1
+},
+"abc398_d#1beb4cfbc6c46af5": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 17,
+"seconds": 285.1
+},
+"abc398_d#90c61d8568feb37f": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 17,
+"seconds": 285.1
+},
+"abc398_d#cbabef91df7c0a7a": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 17,
+"seconds": 285.0
+},
+"abc398_f#c3501b87f1c7d957": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc398_f#a0273da112813723": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc398_f#dd75b0cc4dacadaf": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc398_f#5ce88a2fa6e6833b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc398_g#8de4c081cd3a4cf6": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"abc398_g#c92b0028621be6ac": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"abc398_g#3b4da5d4ccfd328c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"abc398_g#7b73655d515c0340": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 2,
+"seconds": 0.1
+},
+"abc399_b#22a3ed6b57a5080d": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 3,
+"seconds": 0.1
+},
+"abc399_b#13b40cfa52e8bd3c": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc399_b#d96ef9f479d3260e": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc399_b#7ef18c79eca3a0bc": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc399_c#bf24e7bb4786d9fd": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 32,
+"seconds": 285.1
+},
+"abc399_c#3a299bb57d648b91": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 1.4
+},
+"abc399_c#d4485202a75a8154": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 285.1
+},
+"abc400_b#1353b29614dbe4b8": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc400_b#c0f1420dccce6186": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc400_b#b3d5518faea028b3": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc400_d#9d25de00d08d80d6": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"abc400_d#0fae48eab521cc57": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc400_d#7a827027d7c67c27": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc400_d#144b723a13df5db0": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc400_e#d719d8a8dd06d9f0": {
+"passed": false,
+"failure": "timeout",
+"tests": 4,
+"tests_passed": 0,
+"seconds": 33.0
+},
+"abc400_e#fae7a041eec16529": {
+"passed": false,
+"failure": "timeout",
+"tests": 4,
+"tests_passed": 0,
+"seconds": 33.0
+},
+"abc400_e#a9f0868e0f5bd165": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 4,
+"tests_passed": 0,
+"seconds": 0.4
+},
+"abc400_e#decdf3331458c962": {
+"passed": false,
+"failure": "timeout",
+"tests": 4,
+"tests_passed": 0,
+"seconds": 33.0
+},
+"abc400_g#f308de547025d61f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 4,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc400_g#32ae57369653fd03": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 4,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc400_g#193c33aa9655b6c8": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 4,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc400_g#c3ebf8214c508d6c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 4,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc192_a#7fe63838da440e2e": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc192_a#ab9459bd0ced5b69": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"arc192_b#69ccfb2d24d1c202": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 15,
+"seconds": 0.2
+},
+"arc192_b#fca5d0e0d5b03446": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 15,
+"seconds": 0.2
+},
+"arc192_b#af1241951beb79a8": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 15,
+"seconds": 0.2
+},
+"arc192_d#7c77f1093991f011": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc192_d#c99b5922d3ac2fd9": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc192_d#6a1fd73daeb627ae": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc192_d#3cc4c48800db868f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc193_a#12d5ee4e74c43745": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc193_a#ef330b94683d9f97": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 6.9
+},
+"arc193_a#6033b0d9b0e7c9e9": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc193_a#d844585700352016": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc193_d#1ca0f3793647a562": {
+"passed": false,
+"failure": "runtime",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc193_d#879aaa7a5c264391": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"arc193_d#7db032c4dd35c722": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"arc193_d#f363e8c821c45077": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"arc194_c#55124da6f25efd90": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_c#22d11d0d24eddc99": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"arc194_c#7ed5fde6e025d332": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_c#b8487de2be8e86e9": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"arc194_d#32fafabaee6d0211": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_d#bb6c01f4b35160fa": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_d#97824aff8f22c688": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_d#e23b54fa85ddc22c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_e#8952be32fa3acfc4": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_e#511454ac86c20c60": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_e#11e5be0537314e4a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_e#4a09ab9730df33bc": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc195_a#1eac9cfb084cb8a1": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 2.8
+},
+"arc195_a#14b4383d52a718dc": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 2.8
+},
+"arc195_a#665e6803417ee09e": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 2.8
+},
+"arc195_a#432abfd762785799": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 2.7
+},
+"arc195_b#3f8860375b010394": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.1
+},
+"arc195_b#1c8d4b11664e06c3": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.1
+},
+"arc195_b#947d17b7b6b70830": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.1
+},
+"arc195_b#24b49db3008c1f69": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.1
+},
+"arc195_d#b6e5e10f617e7a08": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc195_d#8a378f8c4a09e644": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc195_d#0afcb8f374ac9256": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc195_d#eafec43ba0daee3b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc196_a#694ded42337104a7": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"arc196_a#5928c23bbb992d32": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc196_a#3b11c778569d5a7d": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc196_a#43e57453004cb447": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc196_c#2c86f36575336a47": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 4,
+"seconds": 0.1
+},
+"arc196_c#f94cf6847f2b313f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 4,
+"seconds": 0.1
+},
+"arc196_c#83519dd30d397083": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 4,
+"seconds": 0.1
+},
+"arc196_c#0a7659eb583e61f0": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 4,
+"seconds": 0.1
+},
+"3696#da80fb8fcaf446a9": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3697#d260291da9b38ea2": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 5,
+"seconds": 0.1
+},
+"3697#266d0c7b14e390a4": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 5,
+"seconds": 0.1
+},
+"3697#858777b361173819": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 5,
+"seconds": 0.1
+},
+"3697#7fdf63bdb5c0f413": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 5,
+"seconds": 0.1
+},
+"3701#1d867d725435c97e": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3701#30b1db25a73be2df": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3705#7c9dace67f60d72f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 6,
+"seconds": 0.1
+},
+"3705#f01b0e1010c73a52": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 6,
+"seconds": 0.1
+},
+"3705#aeb77106bf49836a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 6,
+"seconds": 0.1
+},
+"3705#0a58154e149fd1d0": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 6,
+"seconds": 0.1
+},
+"3709#f36fc09118489e28": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3709#1d61e75aa9d08e24": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3709#f5824032b477c58b": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3717#02cb220aed02cca7": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3717#9c0397a1b1544a05": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3717#38201cd6d2cb59e4": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3717#6cda74aeb8d76663": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3736#ef0ec38ca8c4c8c2": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3736#2ea3d45f4e31d6ef": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3736#5f7c8662087309b6": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3744#aa0d41e8534f29a1": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3744#b8a4d57542928fbf": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3744#3176abfa965bd9db": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3744#aa24b18b8734ad17": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3748#3324f52e4f9721bc": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.1
+},
+"3748#41a07ae4db4f002c": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.1
+},
+"3748#e075e4d0269d0aff": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.1
+},
+"3748#7b5cd96d3a18590f": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.1
+},
+"3750#8984aff36bead09a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3750#7bb0a0574e86fc07": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3750#87dadaa4e3a7549e": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3750#dcbdf5c0475f0a66": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3753#e6c65636514854eb": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3753#fc1631c91820444e": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3754#dbe6cd2c4975c242": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3754#c54dcb45f3462455": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3754#e4deff9ab81c129e": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3754#a7f2142132240a09": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3759#866ab90bbd7dc195": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3759#afc68e31bc228962": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3759#f94955abd1466e0d": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3759#e1cfbcefc01627de": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3760#601c7ebe39bdc561": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 272.8
+},
+"3760#8e9cd582700420d9": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 271.3
+},
+"3762#e1bd88c90ab70a4f": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3762#e2af9c69e64557fc": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3762#3236aa3ad7082c79": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3762#e2c3076ab4c06e4a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3763#f8b63fa564a65c53": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 4.4
+},
+"3763#bece492569d0cbe4": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 6.2
+},
+"3763#e3de684924fa5057": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 4.5
+},
+"3763#9d0595320ec24b4b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 2.4
+},
+"3764#65467b9d1d03b0e4": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.5
+},
+"3764#8eda0208bc952a9e": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.5
+},
+"3764#b97c5f20153a465b": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.5
+},
+"3764#12307cfbb9bb966a": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.5
+},
+"3768#b4b77e7d830eff5b": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3768#5a0a6203bb00e3ee": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3768#93612e49910baf90": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3768#f5fac8d16b1e56f6": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3770#1076d010246212b2": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3770#af0f1270d5f7e30f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3770#797e96436e8ab26d": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3770#3ba60c35af3e94d4": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3773#cc10942a65f015c9": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3773#af65c85ebb77a3e9": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3773#695adbeb62b9b3ac": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3773#ded8a9092d0b6d82": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3776#541788c83fd9a45f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3776#2a9be2c7e13551a5": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3776#c8eb21220167decb": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.2
+},
+"3776#f4f450aa7602d4f6": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3777#db94554036b0525c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 5,
+"seconds": 0.1
+},
+"3777#fb7540363c436bc7": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 5,
+"seconds": 0.1
+},
+"3777#38ad59b7fe96cddb": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 5,
+"seconds": 0.1
+},
+"3777#8c146d46b8ae9c0f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 5,
+"seconds": 0.1
+},
+"3778#a2ccc503029ae8b6": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.2
+},
+"3778#b72e322ab4914c47": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3778#124be548aea48f95": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3779#e1e9da4f87761a65": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3779#896218b8e4c21081": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3779#85d560e5eeaa0309": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"3781#37c58bb8a000e065": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 7,
+"seconds": 0.1
+},
+"3781#80349b750618b422": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 7,
+"seconds": 0.2
+},
+"3781#d497d1605764360f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 7,
+"seconds": 0.1
+},
+"3783#cac07e5f0d25b79b": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3783#5c5536e0689c2982": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3783#7e4d50211dd8af8b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3783#8ea38f758aaf9d64": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3785#71c0208ed685ef71": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.1
+},
+"3785#c855c5caa9f5d464": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.1
+},
+"3785#c231407d22f0bb12": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.1
+},
+"3786#6f2c05353a0ae703": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3786#c88af65039f2e5b9": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3786#a1401c2184487cc1": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"3786#3fdf8d24edb05576": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3788#17f88333b52030ec": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3788#d259d66f43c88ad6": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3788#fa4c90d27b0146ce": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3788#749127f93e2e6280": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 31,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3789#09085706e62dd9b5": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3789#b5f75f46a0428e16": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3789#0582fbbbd0e61bcb": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3789#a89d212cfa33dcc6": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"3793#68608d2e8244bd34": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3793#4b7d62e27d1f7efe": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3793#b8f2d79f58fd12dd": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3793#3e4f0e3931fad3b8": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3794#39c0afb973c6c7ba": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3794#7df5954ac5d9ee57": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3795#eceaf7e447de6f78": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3795#2b5be5b70e1a3784": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3795#f88fbf98bba23718": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3795#2b81ce73a10e71b0": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3799#0030194b72605592": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3799#39cc5556deaae319": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.2
+},
+"3799#2d12be3751cef2a3": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3799#3c3b2086a81b0311": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3801#cf57b458ef642c34": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.1
+},
+"3801#c925f23a15b34d50": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3801#87f12a6468d0ae82": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"3801#2b401fb3a868d7d5": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.1
+},
+"3805#6fa260dc39488f14": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"3805#aea35e22d9dd19aa": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.3
+},
+"3805#e6e7374d2b0dea2b": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.3
+},
+"3805#7fe5fe4d4770f8c8": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"3809#9e7113e8192869ab": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3809#a9cadf3f46e57f87": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3809#4bf594e128b60312": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3809#c5f5a5ce703c3bd6": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.4
+},
+"3811#b86d82e3ed7bcf7a": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3817#b7515a996811614b": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"3817#b0a3e9f0b951b80d": {
+"passed": true,
+"failure": "",
+"tests": 31,
+"tests_passed": 31,
+"seconds": 0.1
+},
+"abc391_a#d3f32e381eef0cf4": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc391_a#f1852df82e1f3422": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"abc391_b#3064d8f5e95ba28c": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc391_b#7d4c8a9d2f5daf4a": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc391_b#d58407a333a4e621": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc391_f#cb6193fbc4cfc371": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"abc391_f#e3f57b267d500eb8": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 1.1
+},
+"abc391_f#5bf75f724f7b1b2c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc391_f#fe39fb6aaddf07db": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"abc392_a#a65a3a1d4014a2f0": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_a#642f8c4a14471ce2": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_a#5b8d0a492c316f9a": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_b#f2b5bfcf815fb440": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_b#f7a9f3ba02eb864a": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_c#aa1d36fe0337d59b": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_c#33d7ce12d902ff25": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_c#9db162f73e202e13": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_c#eb01ae8083120628": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc392_d#846a330582abed02": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc392_d#c5089bd2c312cf46": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc392_d#c1c7784787525a21": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc392_d#1bc7ebdd36404966": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc392_f#d09e84d8d3de53ba": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 14,
+"seconds": 0.1
+},
+"abc392_f#1d2da951e0acd6c2": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 14,
+"seconds": 0.2
+},
+"abc392_f#c89c8ea25c7dc7fa": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 14,
+"seconds": 0.2
+},
+"abc392_g#b71aa81fbeada8bc": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 20,
+"seconds": 285.0
+},
+"abc392_g#f2f00c3423734d83": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 20,
+"seconds": 285.1
+},
+"abc392_g#e3cf05d0d1882a84": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 20,
+"seconds": 285.1
+},
+"abc392_g#d2ea408b8f6bcfff": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 20,
+"seconds": 285.1
+},
+"abc393_a#7355abf1db977cac": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_a#dedc5cf80f50876d": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_a#541705b28eaed194": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_b#f1852df82e1f3422": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"abc393_d#3df5e2ebfd2a1c75": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_d#d015cc59f036111e": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_d#0f83b1c5b80ac9d1": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_d#9970c7d521aaf666": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc393_e#53bfcb8954d3fdbd": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 26.0
+},
+"abc393_e#82c42fdb03f0ab32": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 32.2
+},
+"abc394_b#b374f2e648632cdb": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc394_b#4bd9cadd86e5bccc": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc394_c#c450cd3a6ae0d2a0": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc394_c#bafdbfad61c2b8af": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 2,
+"seconds": 0.1
+},
+"abc394_c#52bc75b8b81f4231": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc394_c#ab27f9216145a51f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"abc394_d#5311da59d3b3b4f1": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"abc394_d#185340586767b83d": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"abc394_d#899bcf02cae0a302": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"abc394_d#7137bffa1efb6f7d": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"abc394_e#f1852df82e1f3422": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"abc394_f#cfaf3b7f95414624": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc395_a#f1852df82e1f3422": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"abc395_b#dcdda488d4fed11e": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_b#940a6942738dbf7d": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_b#6b242c7dd0e05455": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_b#43b020a52bc2a8dd": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc395_c#a4c734056edefc22": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_c#7a7b0c92122b1f7f": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_c#f2e03ba80f994bf4": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_c#f04df47d67431b5a": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc395_e#f1852df82e1f3422": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"abc395_f#50579a09dc10fd63": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc396_a#a518f43184a11521": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc396_c#25eccfa5fd4aa808": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc396_c#3951f0b062431262": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc396_c#31095f7988fe3e7b": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc396_c#915d654ef8822802": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.3
+},
+"abc396_d#3d39d3828b51f2dc": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"abc396_d#5bcfb0f1c4eb6efd": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"abc396_d#235c12afd4807ec2": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc396_d#77518f0ec8948fd2": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc396_e#a99d6e859d6a330a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"abc396_e#948c5ff1c36be6dd": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"abc396_e#a433a5a828354ba8": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.2
+},
+"abc396_e#2f122090412d1ca0": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.2
+},
+"abc396_f#d17819dff9ba71fd": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 285.1
+},
+"abc396_f#872efe8cd27a7628": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 285.1
+},
+"abc396_f#f3025a1c7574b91c": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 285.1
+},
+"abc396_f#815155a79c465c68": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 285.1
+},
+"abc396_g#28984adb2bf09e39": {
+"passed": true,
+"failure": "",
+"tests": 33,
+"tests_passed": 33,
+"seconds": 0.8
+},
+"abc396_g#24eff6ae7859013f": {
+"passed": true,
+"failure": "",
+"tests": 33,
+"tests_passed": 33,
+"seconds": 0.9
+},
+"abc396_g#e6481c02723421d6": {
+"passed": true,
+"failure": "",
+"tests": 33,
+"tests_passed": 33,
+"seconds": 0.9
+},
+"abc397_a#ec0ad657faefeb23": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc397_a#32f3979c9f045365": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc397_b#a463f83da5033e7d": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"abc397_c#3a9b3231d0d72c3e": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc397_c#cba99d84ba1ccd32": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.3
+},
+"abc397_c#a4e9fb633c691a62": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"abc397_c#993aa99a9e3b9444": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc397_d#4adc4683a06c7a8c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 38,
+"seconds": 0.6
+},
+"abc397_d#63d4102acd071d6b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 38,
+"seconds": 0.6
+},
+"abc397_d#7fbcac07f7a03ea5": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 38,
+"seconds": 0.5
+},
+"abc397_d#b0e089cffe90903b": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 38,
+"seconds": 0.6
+},
+"abc398_a#af9422b13d32d139": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_a#62beb42a48490c0b": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc398_b#5deb346bc034318f": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_b#50253a8d0754bbcd": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_b#94ac88c54ce83cff": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_c#365cdcef7adb97ef": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_c#4458d19107aaf931": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_c#b05adeb64eb211e8": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_c#421ab97ab402155a": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc398_d#5d292b81e80e94e6": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.3
+},
+"abc398_d#dff2affc6b8c5b2e": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.3
+},
+"abc398_d#6d9d0215e1e4ac88": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.3
+},
+"abc398_d#3bd85bc335d7b502": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.3
+},
+"abc398_f#e82c09cede54cee7": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 9,
+"seconds": 0.1
+},
+"abc398_f#cf56226669499103": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 9,
+"seconds": 0.1
+},
+"abc398_f#41070ebed2caf33b": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc398_f#8b6590d766224cf3": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 9,
+"seconds": 0.1
+},
+"abc398_g#20b3c6896800c81e": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"abc398_g#cdb606422c93c9fa": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 7,
+"seconds": 0.2
+},
+"abc398_g#cf650ba7ae44d93c": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 7,
+"seconds": 0.1
+},
+"abc398_g#5094ae8af89ef27f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 7,
+"seconds": 0.2
+},
+"abc399_a#f1852df82e1f3422": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"abc399_b#c84afb577ba9b9ea": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc399_b#e75973e94a326a10": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc399_b#dbafc9fc5a55828e": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc399_b#7319445bc4e731c3": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc399_c#b1d06118326c099b": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.9
+},
+"abc399_c#8b45855bb0090fc2": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 10,
+"seconds": 0.3
+},
+"abc399_c#a19a97cca7cd1e7d": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 10,
+"seconds": 0.3
+},
+"abc399_c#edd54b8bd559e89d": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.8
+},
+"abc400_a#0601449c8a340a17": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc400_a#197b84e9f2bd3955": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc400_b#ed1a5bcd329d3f48": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc400_b#6070f04ce8d4d53e": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc400_b#9b5c8d88d1a63b12": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 0.2
+},
+"abc400_d#9b97c7eb84e6bd0f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"abc400_d#9b89c2e1aae0a05e": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"abc400_d#f85584c1844c3fe6": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"abc400_d#e12773f26c73c7c8": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.1
+},
+"abc400_e#c7cc0b76a0bc836d": {
+"passed": true,
+"failure": "",
+"tests": 4,
+"tests_passed": 4,
+"seconds": 1.5
+},
+"abc400_e#5906015badf23805": {
+"passed": true,
+"failure": "",
+"tests": 4,
+"tests_passed": 4,
+"seconds": 1.4
+},
+"abc400_e#07a7fbfb14a33517": {
+"passed": true,
+"failure": "",
+"tests": 4,
+"tests_passed": 4,
+"seconds": 1.4
+},
+"abc400_e#1fc4c8fc139b33af": {
+"passed": true,
+"failure": "",
+"tests": 4,
+"tests_passed": 4,
+"seconds": 1.5
+},
+"abc400_g#f670bbd7447266ef": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 4,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"abc400_g#935002490bc90447": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 4,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc192_a#274d5d23be47ba8d": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 2,
+"seconds": 0.1
+},
+"arc192_a#66dd2ca436950f5d": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 2,
+"seconds": 0.2
+},
+"arc192_b#412188f8abea64de": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 1,
+"seconds": 0.2
+},
+"arc192_d#4e131f7e8121db7f": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc192_d#1a16e6228e20e778": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc192_d#f4eeb181b3b14506": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc192_d#0cfcac192b488350": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"arc193_a#4ae2d21f0fb7fbba": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc193_a#8d820712bfb3d592": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc193_a#3914897d297e1cb6": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"arc193_a#cfb308caf0b54780": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc193_d#92662fbe9d467197": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc193_d#b8aa7cc5333cc26b": {
+"passed": false,
+"failure": "runtime",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"arc193_d#fbf9f315b50b32c7": {
+"passed": false,
+"failure": "runtime",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"arc193_d#2d123ab8260db940": {
+"passed": false,
+"failure": "runtime",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"arc194_c#a0a7a1df5be24ca2": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_c#4148771b0503a3f9": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_c#3ae19f217d464204": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.2
+},
+"arc194_d#7bdd980346caf68a": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_d#62a393c5689004a5": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_d#7aab80aec0624e53": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_d#4972e0530bcadd54": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc194_e#21d16313209ba2af": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"arc194_e#e6b431ca9c9ab8ae": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"arc194_e#a835a5ec3af6aef4": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"arc195_a#5801d648032cf51f": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 4.1
+},
+"arc195_a#34a5fb4935efa9ef": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 4.0
+},
+"arc195_a#ea47dc9ea7c8ef28": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 4.1
+},
+"arc195_a#19b5dbd4b0058b9e": {
+"passed": true,
+"failure": "",
+"tests": 40,
+"tests_passed": 40,
+"seconds": 4.0
+},
+"arc195_b#d741b01128476409": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.0
+},
+"arc195_b#5ad6af78e9fee580": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.1
+},
+"arc195_b#6f8ae3750506dd5c": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.1
+},
+"arc195_b#398eddc5c9bf0095": {
+"passed": false,
+"failure": "timeout",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 285.1
+},
+"arc195_d#c93f047868777690": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc195_d#e5f9b6c0e8ffbae8": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc195_d#28dc618f11f45eab": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc195_d#87a53b244cb719ff": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 1,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc196_a#99f4c7323af9f3bf": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc196_a#c42c48fd75483d75": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc196_c#dcee62badeced222": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc196_c#8b3f69e261450b64": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+},
+"arc196_c#72bbdd8f0b4c80f6": {
+"passed": false,
+"failure": "runtime",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.0
+},
+"arc196_c#4729f006347f3cad": {
+"passed": false,
+"failure": "wrong_answer",
+"tests": 40,
+"tests_passed": 0,
+"seconds": 0.1
+}
+}
