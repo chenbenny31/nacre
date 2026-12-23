@@ -16,6 +16,8 @@ runs/**/evalplus.log
 runs/**/train-make.log
 # The raw replies repeat samples.jsonl and carry the full problem statements.
 runs/**/responses.jsonl
+# 38 MB, and its reasoning text recites an e-mail address; answers.jsonl is the same without it.
+runs/2026-12-16-repo-final/replies.jsonl
 # Training files carry the APPS problem statements; publishing them is a separate decision.
 runs/**/train*.jsonl
 # Presentation material carries a personal name; it stays out of the published files.
