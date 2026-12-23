@@ -1,0 +1,59 @@
+{
+ "plan_host_layers": 32,
+ "allowance": [
+  8589934592,
+  17179869184
+ ],
+ "context_tokens": 40960,
+ "max_tokens": 32768,
+ "hours": 3.0,
+ "requests": [
+  [
+   "django:83f15ad66da6:BaseModelAdmin.lookup_allowed",
+   "direct",
+   4
+  ],
+  [
+   "django:83f15ad66da6:BaseModelAdmin.lookup_allowed",
+   "retrieval",
+   5
+  ],
+  [
+   "django:3a88a554a0f4:BaseModelAdmin.lookup_allowed",
+   "direct",
+   16
+  ],
+  [
+   "sympy:7302ca325f71:hypersimp",
+   "direct",
+   50
+  ],
+  [
+   "sympy:0ffb2fb3f3a7:multiplicity",
+   "direct",
+   56
+  ],
+  [
+   "sympy:0ffb2fb3f3a7:multiplicity",
+   "retrieval",
+   57
+  ],
+  [
+   "sympy:8ad83882d2eb:_intervals_to_quadrants",
+   "direct",
+   60
+  ],
+  [
+   "sympy:8ad83882d2eb:_intervals_to_quadrants",
+   "retrieval",
+   61
+  ]
+ ],
+ "effective": {
+  "served_name": "model",
+  "build_info": "b13269-467be7e23",
+  "context_per_slot": 40960,
+  "slots": 1,
+  "chat_template_sha256": "32f281fe8dda4d01939d4e09d77804c507b5217f341525ec1b1e495638e9c64b"
+ }
+}
