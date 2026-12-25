@@ -95,5 +95,5 @@ def render(result):
                               if item else "unknown")
             lines.append(f"{mark} {name:<10} {values[0]:>16} {values[1]:>15}")
     lines.extend(f"Warning: {message}" for message in result["warnings"])
-    lines.append("Preview only. Model fit and speed are untested. No server started.")
+    lines.append("Preview only. No server started. Any speed measurements are from earlier runs.")
     return "\n".join(lines)

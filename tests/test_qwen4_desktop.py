@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from nacre import cli, local, machine, manifest, memory, planning, qwen4
+from nacre import cli, local, machine, manifest, memory, planning, qwen4, tuning
 from nacre.backends import llama_cpp
 from nacre.planning import GIB
 
@@ -114,6 +114,155 @@ def launches(monkeypatch):
     return events, calls
 
 
+def _saved_splits(desktop):
+    path = qwen4._cache_path(planning.preview(desktop, {}), "GPU-a")
+    tuning.save(path, [tuning.Measurement(22, 55, 0.2, 12 * GIB, 10 * GIB),
+                       tuning.Measurement(25, 54, 0.2, 11 * GIB, 11 * GIB),
+                       tuning.Measurement(28, 47, 0.2, 10 * GIB, 12 * GIB)])
+    return path
+
+
+def test_plan_reuses_measurements_and_reranks_on_feedback(desktop, capsys):
+    _saved_splits(desktop)
+
+    def plan(*options):
+        assert cli.main(["plan", "--json", *options]) == 0
+        result = json.loads(capsys.readouterr().out)
+        assert result["qwen4"] == result["qwen4_candidates"][0]
+        return result["qwen4"]
+
+    assert plan()["host_layers"] == 25
+    assert plan()["measurement"]["decode_tps"] == 54
+    for option in ("--no-tune", "--no-memory"):
+        split = plan(option)
+        assert split["host_layers"] == 22 and "measurement" not in split
+    assert plan("--target-tps", "55")["host_layers"] == 22
+    assert not plan("--target-tps", "60")["target_met"]
+    memory.change("set", "target-tps", "60")
+    assert cli.main(["plan"]) == 0
+    assert "missed the goal" in capsys.readouterr().out
+
+
+def test_cache_never_relaxes_live_limits_or_moves_to_another_gpu(desktop):
+    path = _saved_splits(desktop)
+    # The memory-only list has shifted to 23, 26 and 29. Split 25 still fits.
+    busy = replace(desktop, gpus=(replace(desktop.gpus[0], free_bytes=12 * GIB),))
+    choices = qwen4.candidates(planning.preview(busy, {}), use_cache=True)
+    assert choices[0]["host_layers"] == 25 and len(choices) == 3
+    assert all(item["host_layers"] != 22 for item in choices)
+    # Both estimated sizes fit, but prior peaks rule out 22 (RAM) and 25 (VRAM).
+    tuning.save(path, [tuning.Measurement(22, 90, 0.1, 11 * GIB, 17 * GIB),
+                       tuning.Measurement(25, 85, 0.1, 13 * GIB, 12 * GIB)])
+    choices = qwen4.candidates(planning.preview(desktop, {}), use_cache=True)
+    assert choices[0]["host_layers"] == 23
+    assert all(item["host_layers"] not in (22, 25) for item in choices)
+    other = replace(desktop, gpus=(replace(desktop.gpus[0], uuid="GPU-b"),))
+    assert qwen4.candidates(planning.preview(other, {}), use_cache=True)[0]["host_layers"] == 22
+
+
+def test_first_launch_probes_only_builtins_then_reuses_selection(launches, monkeypatch, capsys):
+    events, calls = launches
+    events.extend([12 * GIB, 11 * GIB, 10 * GIB, 11 * GIB, 11 * GIB])
+    sent = []
+
+    def complete(port, body, on_answer=None):
+        assert len(body["messages"]) == 1
+        text = body["messages"][0]["content"]
+        sent.append((text, body["max_tokens"]))
+        if on_answer:
+            on_answer("user reply")
+        rate = {22: 55, 25: 54, 28: 47}[calls[-1][1]]
+        return "reply", dict(first_token_seconds=0.1, first_answer_seconds=0.2,
+                             seconds=0.1 + 47/rate, completion_tokens=48, finish_reason="stop")
+
+    monkeypatch.setattr(qwen4.openai_compatible, "local_completion", complete)
+    for text in ("first private message", "second private message"):
+        assert cli.main(["--offline", "--no-project", "--max-tokens", "90", text]) == 0
+        assert capsys.readouterr().out.strip() == "user reply"
+    assert sent[:-2] == list(zip(qwen4.PROBES, (16, 48, 48, 48), strict=True)) * 3
+    assert sent[-2:] == [("first private message", 90), ("second private message", 90)]
+    assert calls == [(action, layers) for layers in (22, 25, 28, 25, 25)
+                     for action in ("start", "stop")]
+    path, = (memory.location().parent / "tuning").glob("*.json")
+    assert "message" not in path.read_text() and "reply" not in path.read_text()
+
+
+@pytest.mark.parametrize("option", ["--no-memory", "--no-tune"])
+def test_bypass_avoids_reading_or_writing_tuning_data(option, launches, monkeypatch):
+    events, calls = launches
+    events.append(11 * GIB)
+    monkeypatch.setattr(qwen4, "_cache_path", lambda *a: pytest.fail("opened tuning cache"))
+    monkeypatch.setattr(qwen4.openai_compatible, "local_completion",
+                        lambda *a, **k: ("answer", {"finish_reason": "stop"}))
+    assert cli.main(["--offline", "--no-project", option, "hello"]) == 0
+    assert calls == [("start", 22), ("stop", 22)]
+
+
+def test_cached_winner_backs_off_toward_lower_vram_only(desktop, launches):
+    events, calls = launches
+    _saved_splits(desktop)
+    events.extend([13 * GIB, 9 * GIB])
+    client = qwen4.Desktop(auto_tune=True)
+    try:
+        client.start({}, True, 128)
+        assert calls == [("start", 25), ("stop", 25), ("start", 28)]
+    finally:
+        client.close()
+
+
+def test_refresh_keeps_prior_cache_and_stops_server_on_interrupt(desktop, launches, monkeypatch):
+    path = _saved_splits(desktop)
+    before = path.read_bytes()
+    events, calls = launches
+    events.extend([11 * GIB, 11 * GIB])
+
+    def interrupt(*args, **kwargs):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(qwen4.openai_compatible, "local_completion", interrupt)
+    assert cli.main(["tune", "--offline"]) == 130
+    assert calls == [("start", 22), ("stop", 22)]
+    monkeypatch.setattr(qwen4.openai_compatible, "local_completion", lambda *a: ("", {}))
+    assert cli.main(["tune", "--offline"]) == 1
+    assert path.read_bytes() == before
+    assert calls[-1] == ("stop", 22)
+
+
+def test_less_available_ram_during_checks_keeps_feasible_chat(desktop, launches, monkeypatch):
+    events, calls = launches
+    events.extend([11 * GIB, 11 * GIB])
+    # At 13 GiB of live RAM budget only the first two adjacent splits would fit.
+    busy = replace(desktop, host_available_bytes=15 * GIB)
+    monkeypatch.setattr(machine, "detect", lambda _: busy if calls else desktop)
+    monkeypatch.setattr(qwen4.openai_compatible, "local_completion",
+                        lambda *a: ("ok", dict(first_token_seconds=0.1, first_answer_seconds=0.2,
+                                              seconds=1.0, completion_tokens=48)))
+    client = qwen4.Desktop(auto_tune=True)
+    try:
+        client.start({}, True, 128)
+        assert calls == [("start", 22), ("stop", 22), ("start", 22)]
+        assert client.plan.allowance.host_bytes == 13 * GIB
+        assert not tuning.load(qwen4._cache_path(planning.preview(desktop, {}), "GPU-a"))
+    finally:
+        client.close()
+
+
+def test_probe_oom_cannot_reselect_failed_split(desktop, launches, monkeypatch):
+    events, calls = launches
+    events.extend(["CUDA error: out of memory", 11 * GIB, 10 * GIB, 10 * GIB])
+    monkeypatch.setattr(qwen4.openai_compatible, "local_completion",
+                        lambda *a: ("ok", dict(first_token_seconds=0.1, first_answer_seconds=0.2,
+                                              seconds=1.0, completion_tokens=48)))
+    client = qwen4.Desktop(auto_tune=True)
+    try:
+        client.start({}, True, 128)
+        assert calls[-1] == ("start", 28)
+        assert calls.count(("start", 22)) == 1
+        assert set(tuning.load(qwen4._cache_path(planning.preview(desktop, {}), "GPU-a"))) == {25, 28}
+    finally:
+        client.close()
+
+
 @pytest.mark.parametrize("problem", [13 * GIB, "CUDA error: out of memory"])
 def test_releases_failed_server_and_checks_live_headroom_again(desktop, launches, monkeypatch, problem):
     events, calls = launches
@@ -201,6 +350,9 @@ def test_default_picks_qwen4_keeps_memory_and_owns_server_lifecycle(monkeypatch)
     memory.change("set", "language", "Spanish")
 
     class Server:
+        def __init__(self, *, auto_tune):
+            assert auto_tune
+
         def start(self, prefs, offline, max_tokens):
             events.append(("start", offline, max_tokens))
 

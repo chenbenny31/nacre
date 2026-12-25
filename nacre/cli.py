@@ -32,6 +32,11 @@ def parser() -> argparse.ArgumentParser:
     plan.add_argument("--profile", choices=planning.PROFILES, help="select a profile for this run")
     plan.add_argument("--target-tps", type=_positive, help="per-user decode speed goal for this run")
     plan.add_argument("--json", action="store_true", help="show exact sizes in bytes")
+    for sub in (start, plan):
+        sub.add_argument("--no-tune", action="store_true",
+                         help="use live memory estimates only, skipping placement measurements")
+    tune = commands.add_parser("tune", help="refresh Qwen4 placement measurements locally")
+    tune.add_argument("--offline", action="store_true", help="use only cached model and runtime files")
     talk = commands.add_parser("chat", help="chat with a local OpenAI-compatible streaming server")
     talk.add_argument("--model", default="model", help="local server alias (default model)")
     talk.add_argument("--port", type=_positive, default=8230, help="port on 127.0.0.1 (default 8230)")
@@ -40,7 +45,8 @@ def parser() -> argparse.ArgumentParser:
         sub.add_argument("--max-tokens", type=_positive, default=4096, help="output limit (default 4096)")
         sub.add_argument("--stats", action="store_true", help="show wait and estimated speed on stderr")
     for sub in (plan, talk, start):
-        sub.add_argument("--no-memory", action="store_true", help="skip saved preferences")
+        sub.add_argument("--no-memory", action="store_true",
+                         help="skip saved preferences and Qwen4 tuning")
 
     prefs = commands.add_parser("memory", help="review or edit local preferences across Nacre chats")
     edits = prefs.add_subparsers(dest="action")
@@ -104,12 +110,19 @@ def main(argv=None) -> int:
             if args.port > 65535:
                 root.error("--port must be between 1 and 65535")
             return chat.run(args)
+        if args.command == "tune":
+            client = qwen4.Desktop()
+            try:
+                print(qwen4.render_candidates(client.tune(memory.read(), args.offline)))
+                return 0
+            finally:
+                client.close()
         if args.command == "plan":
             prefs = {} if args.no_memory else memory.read()
             result = planning.preview(machine.detect(Path.cwd()), prefs, profile=args.profile,
                                       target_tps=args.target_tps)
             try:
-                choices = qwen4.candidates(result)
+                choices = qwen4.candidates(result, use_cache=not (args.no_memory or args.no_tune))
                 result["qwen4"] = choices[0]
                 result["qwen4_candidates"] = choices
                 note = qwen4.render_candidates(choices)

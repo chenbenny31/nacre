@@ -153,7 +153,7 @@ class Session:
                       file=sys.stderr)
                 docs = pool.submit(project.references, snapshot)
             if self.args.model == "qwen4":
-                self.server = qwen4.Desktop()
+                self.server = qwen4.Desktop(auto_tune=not (self.args.no_memory or self.args.no_tune))
                 self.server.start(prefs, self.args.offline, self.args.max_tokens)
             else:
                 self._startup_coder(prefs)
