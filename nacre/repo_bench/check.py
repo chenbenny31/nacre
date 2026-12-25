@@ -9,6 +9,7 @@ import dataclasses
 import re
 import shutil
 import subprocess
+import sys
 import tarfile
 import xml.etree.ElementTree as ElementTree
 from pathlib import Path
@@ -37,6 +38,8 @@ class Repo:
     python: str
     # A module the repo reads its version from, which a git archive lacks the metadata to build.
     version_module: str | None = None
+    # The workbench uses its own interpreter and exposes only the runtime and a temporary tree.
+    local_python: bool = False
 
 
 @dataclasses.dataclass(frozen=True)
@@ -124,6 +127,24 @@ def materialize(repo: Repo, commit: str, tree: Path) -> None:
             f'__version__ = "0+nacre"\n__commit_id__ = "{commit}"\n')
 
 
+def _local_sandbox(tree: Path) -> list[str]:
+    """Give pytest the Python runtime, the checked-out snapshot and a private temp directory."""
+    args = ["bwrap", "--unshare-all", "--die-with-parent", "--new-session", "--clearenv",
+            "--tmpfs", "/tmp", "--dev", "/dev", "--proc", "/proc"]
+    for directory in dict.fromkeys(("/usr", "/bin", "/lib", "/lib64", sys.base_prefix, sys.prefix)):
+        if Path(directory).is_dir() and directory != "/":
+            args.extend(("--ro-bind", directory, directory))
+    # uv can link the venv through a minor-version alias outside the resolved base prefix.
+    alias = Path(sys._base_executable).parent.parent
+    if alias.is_symlink() and alias.resolve() == Path(sys.base_prefix):
+        args.extend(("--symlink", sys.base_prefix, str(alias)))
+    return [*args, "--bind", str(tree), str(tree), "--chdir", str(tree),
+            "--setenv", "PATH", f"{sys.prefix}/bin:/usr/bin:/bin",
+            "--setenv", "HOME", "/tmp", "--setenv", "PYTHONNOUSERSITE", "1",
+            "--setenv", "PYTHONPATH", f"{tree}/src:{tree}",
+            "--setenv", "PYTHONDONTWRITEBYTECODE", "1", "--"]
+
+
 def run_tests(repo: Repo, tree: Path, tests: list[str]) -> dict[str, str]:
     """passed, failed, skipped or missing for each test id."""
     environment = {"PYTHONPATH": tree, "PYTHONDONTWRITEBYTECODE": 1}
@@ -135,13 +156,17 @@ def run_tests(repo: Repo, tree: Path, tests: list[str]) -> dict[str, str]:
     else:
         arguments = [repo.python, "tests/runtests.py", "--parallel=1", "--noinput", "-v", "2",
                      *tests]
+    prefix = _local_sandbox(tree) if repo.local_python else sandbox_prefix(tree, environment)
     try:
-        finished = subprocess.run([*sandbox_prefix(tree, environment), *arguments],
+        finished = subprocess.run([*prefix, *arguments], stdin=subprocess.DEVNULL,
                                   capture_output=True, text=True,
                                   timeout=SETUP_SECONDS + SECONDS_PER_TEST * len(tests))
     except subprocess.TimeoutExpired:
         return {test: "failed" for test in tests}
     if repo.runner == "pytest":
+        if repo.local_python and not report.exists() and finished.returncode:
+            detail = (finished.stderr or finished.stdout).strip()[-400:]
+            raise RuntimeError(f"Sandboxed pytest could not start or write results. {detail}")
         return pytest_outcomes(report, tests)
     return django_outcomes(finished.stderr, tests)
 

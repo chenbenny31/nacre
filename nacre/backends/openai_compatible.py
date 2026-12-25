@@ -1,5 +1,6 @@
 """One streamed OpenAI-style chat request, as events. vLLM, SGLang and llama.cpp all speak it."""
 
+import http.client
 import json
 import time
 import urllib.error
@@ -81,6 +82,51 @@ def events(
     for index, (received_ns, reason) in sorted(finished.items()):
         yield Event(received_ns, index, "finish", finish_reason=reason, completion_tokens=tokens,
                     prompt_tokens=prompt_tokens)
+
+
+def _local_events(port: int, data: bytes) -> Iterator[Event]:
+    """Send one sample over loopback without following proxies or HTTP redirects."""
+    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=REQUEST_TIMEOUT_SECONDS)
+    try:
+        conn.request("POST", "/v1/chat/completions", data, {"Content-Type": "application/json"})
+        response = conn.getresponse()
+        if response.status != 200:
+            raise RuntimeError(f"Local server returned HTTP {response.status}. "
+                               "Check --port, --model and the server context length.")
+        yield from events(response, samples=1)
+    except ConnectionRefusedError as exc:
+        raise RuntimeError(f"No server on 127.0.0.1:{port}. Start a local OpenAI-compatible "
+                           "server or specify --port.") from exc
+    finally:
+        conn.close()
+
+
+def local_completion(
+    port: int, body: dict, on_answer: Callable[[str], None] | None = None,
+) -> tuple[str, dict]:
+    """Collect a single reply and timing. A client may also display each visible chunk."""
+    data = json.dumps(body).encode()
+    start = time.monotonic_ns()
+    first_token = first_answer = finish = None
+    answer = []
+    for event in _local_events(port, data):
+        elapsed = (event.received_ns - start) / 1e9
+        if event.kind != "finish" and first_token is None:
+            first_token = elapsed
+        if event.kind == "answer":
+            if first_answer is None:
+                first_answer = elapsed
+            answer.append(event.text)
+            if on_answer is not None:
+                on_answer(event.text)
+        elif event.kind == "finish":
+            finish = event
+    if finish is None:
+        raise RuntimeError("Local server returned no completion")
+    return "".join(answer), dict(
+        finish_reason=finish.finish_reason, prompt_tokens=finish.prompt_tokens,
+        completion_tokens=finish.completion_tokens, seconds=(finish.received_ns - start) / 1e9,
+        first_token_seconds=first_token, first_answer_seconds=first_answer)
 
 
 def stream(base_url: str, body: Mapping[str, object]) -> Iterator[Event]:
