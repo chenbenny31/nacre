@@ -87,11 +87,13 @@ def request_body(served_name: str, messages: Sequence[Mapping[str, str]], seed: 
 
 class LlamaCpp:
     def __init__(self, pinned: manifest.Manifest, weights: Sequence[Path], port: int,
-                 log_path: Path, served_name: str = "model", data: Path = engines.DATA):
+                 log_path: Path, served_name: str = "model", data: Path = engines.DATA,
+                 *, cache_ram_mib: int | None = None):
         self.pinned = pinned
         self.weights = list(weights)
         self.port = port
         self.served_name = served_name
+        self.cache_ram_mib = cache_ram_mib
         self.server = engines.llama_server(pinned.engine, data)
         self.base_url = f"http://127.0.0.1:{port}"
         self._server = process.ManagedServer("llama.cpp", self.base_url, log_path)
@@ -118,6 +120,8 @@ class LlamaCpp:
         environment = dict(os.environ, CUDA_VISIBLE_DEVICES=plan.gpu_uuid,
                            LD_LIBRARY_PATH=":".join(libraries))
         arguments = command(self.server, self.weights[0], self.served_name, self.port, plan)
+        if self.cache_ram_mib is not None:
+            arguments.extend(["--cache-ram", str(self.cache_ram_mib)])
         self._workload = plan.workload
         try:
             self._server.start(arguments, environment, meters.cache_state(self.weights))

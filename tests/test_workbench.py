@@ -56,6 +56,12 @@ def test_a_container_limit_on_the_namespace_root_counts(inventory, monkeypatch):
     assert machine.detect(**inventory).host_available_bytes == 32 * 1024
 
 
+def test_planning_stays_below_ancestor_memory_throttling(inventory, monkeypatch):
+    monkeypatch.setattr(machine, "gpus", lambda: ())
+    (inventory["cgroup"] / "user/memory.high").write_text("32768")
+    assert machine.detect(**inventory).host_available_bytes == 28 * 1024
+
+
 def test_level_without_memory_controller_is_skipped(inventory, monkeypatch):
     monkeypatch.setattr(machine, "gpus", lambda: ())
     (inventory["cgroup"] / "user/server/memory.max").unlink()

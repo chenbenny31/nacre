@@ -62,7 +62,7 @@ def _ram(proc: Path) -> tuple[int, int]:
 
 
 def _headroom(proc: Path, root: Path, available: int) -> int:
-    """Bound MemAvailable by every visible cgroup v2 hard limit. Exclude swap."""
+    """Allow room up to each cgroup's throttle or hard limit. Exclude swap."""
     groups = (proc / "self/cgroup").read_text().splitlines()
     path = next((line[3:] for line in groups if line.startswith("0::/")), None)
     if path is None or ".." in Path(path).parts or not (root / "cgroup.controllers").exists():
@@ -70,11 +70,12 @@ def _headroom(proc: Path, root: Path, available: int) -> int:
     group = root / path.lstrip("/")
     while True:
         # Levels without the memory controller enabled carry no limit file.
-        limit_file = group / "memory.max"
-        limit = limit_file.read_text().strip() if limit_file.exists() else "max"
-        if limit != "max":
-            used = int((group / "memory.current").read_text())
-            available = min(available, max(0, int(limit) - used))
+        for name in ("memory.high", "memory.max"):
+            limit_file = group / name
+            limit = limit_file.read_text().strip() if limit_file.exists() else "max"
+            if limit != "max":
+                used = int((group / "memory.current").read_text())
+                available = min(available, max(0, int(limit) - used))
         # The root is checked too: inside a container's cgroup namespace it holds the limit.
         if group == root:
             return available
