@@ -1,89 +1,208 @@
-# nacre
+<h1 align="center">
+  <img src="assets/nacre-logo.svg" alt="Nacre" width="760">
+</h1>
 
-nacre measures what actually makes a small code model better when everything runs on your own GPU. The first study puts two ideas side by side on one 16 GB card: sampling several answers each time you ask, or fine-tuning the model once on its own solutions that passed their tests. Every strategy is scored on LiveCodeBench problems published after the model was, so the model cannot have seen them during training.
+<p align="center">
+  <strong>An open-source platform that automatically configures and runs local LLMs on your hardware.</strong>
+</p>
 
-*Nacre is mother-of-pearl: a lining the animal builds from its own material, one thin layer over the last.*
+<p align="center">
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#models-and-engines">Switching demo</a> ·
+  <a href="#try-it-without-a-gpu">Try it without a GPU</a> ·
+  <a href="#benchmarks--experiments">Benchmarks</a> ·
+  <a href="#roadmap">Roadmap</a>
+</p>
 
-## What we found
+## Overview
 
-**Sampling eight answers works; self-distillation does not.** On 226 new contest problems, `Qwen2.5-Coder-3B-Instruct` passes 16.1% with one answer. Writing eight answers and delivering one that passes the problem's public examples raises that to 23.0%, at 3.54 times the GPU time per query. Fine-tuning the model once on its own passing solutions leaves it at 16.4%.
+Type `nacre` to start a local assistant. Nacre checks available memory, tunes the CPU/GPU split within your hardware profile and starts the server. It saves preferences from your chats on your device.
 
-| Strategy | Pass rate | Easy | Medium | Hard | GPU-seconds per query |
-| --- | --- | --- | --- | --- | --- |
-| Base model, 1 answer | 16.1% | 51.8% | 5.2% | 3.7% | 0.113 |
-| Base model, best of 8 | 23.0% | 68.5% | 11.3% | 5.7% | 0.400 |
-| Self-distilled, 1 answer | 16.4% | 52.4% | 6.1% | 3.4% | 0.109 |
-| Self-distilled, best of 8 | 22.3% | 65.5% | 10.3% | 6.4% | 0.405 |
+**Switch the model, the inference engine, or both.** Qwen4-35B-A3B on llama.cpp is the default. Use `nacre chat` with any compatible pairing served locally. [Watch one preference follow you across two engines and two models.](#models-and-engines)
 
-The one-time training cost pays back against best of 8 after 7,557 queries. That saving comes only from answering once, which the base model does just as cheaply without any training.
+The [roadmap](#roadmap) includes automatic profile and engine selection, long-term memory and quiet background fine-tuning on local data.
 
-**Why self-distillation did not help here, when a paper says it should.** *Embarrassingly Simple Self-Distillation Improves Code Generation* (arXiv 2604.01193) reports large gains from training a model on its own unchecked samples. We followed that up in a series of sessions:
+## How it differs
 
-| Question | Result |
-| --- | --- |
-| Does the paper's gain reproduce? | Yes, with its own 4B checkpoint, but only when replies may run long: −4.2 points at 4,096 tokens, +2.4 at 8,192, +5.5 at 12,288. With the paper's evaluation code: +6.9 on its v6 split, against +7.5 reported. |
-| Does its recipe help our 3B model? | No. The recipe and six variants (reasoning traces, three temperatures, verified replies) never came out higher than the base model. |
-| Which training data moves the 3B model? | Little does. In 50 adapters across 5 training sets, the model's own rare successes gave +1.5 points on older problems it may have seen and −2.4 on newer ones. Reference solutions cost 12.2 points. |
-| Is it model size or model type? | Still open. A 1.7B model built to think at length needs more context than a 16 GB card holds. |
+Open a video editor and the next launch of `nacre` considers a different set of configurations. These simulations use the default model, a 16 GiB GPU, 60 of 64 GiB RAM available, the `balanced` profile and no saved timings.
 
-Our reading: the paper's gain lives in long generations, and a small instruct coder doesn't write long ones. What the 3B model learns from its own answers mostly reweights problems it can already solve.
+| Simulated launch | Free VRAM | Nacre's VRAM budget | Layers with experts on the CPU |
+| --- | ---: | ---: | --- |
+| Idle desktop | 16 GiB | 12 GiB | 22, 25 or 28 of 40 |
+| Video editor open | 10 GiB | 9.5 GiB | 28, 31 or 34 of 40 |
 
-Every number above comes from a `summary.md` that a script builds from the run files: the [test run](runs/2026-12-04-eval-test/summary.md), [token limits](runs/2026-12-07-ssd-official-fix/2026-12-07-ssd-budget/summary.md), the [paper's evaluation code](runs/2026-12-07-ssd-paper-protocol/summary.md), the [training data study](runs/2026-12-12-ssd-supervision-3b/main/summary.md) and its [exploratory analyses](runs/2026-12-12-ssd-supervision-3b/exploratory/summary.md). [runs/2026-12-10-ssd-3b-record.md](runs/2026-12-10-ssd-3b-record.md) tells the follow-up in order.
+Nacre uses [precomputed weight sizes](runs/2026-12-15-qwen4-profiles/layout.json) to find splits that fit. With the editor open, two options drop out. Moving work to the CPU frees VRAM but can slow down replies.
 
-![GPU-seconds per solved problem against the number of queries answered, for the four strategies](runs/2026-12-04-eval-test/figures/break_even_gpu_seconds.svg)
+For the default deployment, Nacre budgets both VRAM and RAM, times candidate splits and saves the results. It disables [llama.cpp's `--fit`](https://github.com/ggml-org/llama.cpp/blob/b13269/tools/server/README.md#common-params) to preserve the measured split. A head-to-head speed comparison is pending.
 
-## Where nacre is going
+## Key Findings
 
-The study is the first use of a bigger tool: **a local platform for running and training small models on your own machine**, aimed at people who are not ML engineers. Planned, not built yet:
+- **vLLM delivered a median aggregate throughput of 4,670 output tokens/s.** On one RTX 5070 Ti, [all three runs](runs/2026-12-04-timing-repeat/summary.md#concurrency-of-8-sample-jobs) of Qwen2.5-Coder-3B-Instruct used a 256-sequence cap and recorded zero preemptions.
+- **The 8 GiB VRAM budget retained 75% of the fastest configuration's speed.** In short tests on one RTX 5070 Ti, peak VRAM fell from 11.99 to 7.35 GiB and median generation speed from 72.3 to 54.0 tokens/s.
+- **Generation slowed by 58% while peak VRAM held at 7.55 GiB.** In a separate run, disk reads rose from 10.91 to 330.64 GiB between the first and eighth requests.
 
-- **You state a resource cap and a model; nacre does the rest.** `nacre init` proposes a model and a compression level, shows the memory and disk it will use, and sets up serving. Anything more detailed goes in a config file.
-- **A short catalog of current small models**, not any checkpoint off the internet, so each one is tested before it is offered.
-- **Training on your own material**, starting with code: your own data or a repository you point it at, always measured against a baseline with no training, because this study showed that tuning often doesn't help.
-- **Serving engines behind one interface:** vLLM now, SGLang later, and llama.cpp for models too large for the card.
-- **Platforms:** Linux with an NVIDIA card first, macOS on Apple Silicon second.
+## Architecture
 
-The measurement habits stay: predictions written before a run, held-out problems, and an interval on every claim.
+<picture>
+  <source media="(max-width: 680px)" srcset="assets/nacre-architecture-mobile.svg">
+  <img src="assets/nacre-architecture.svg" width="900" alt="Nacre uses a hardware profile, free memory and local timings to configure managed inference. It applies personal preferences from local storage across compatible models and engines.">
+</picture>
 
-## How the study is kept honest
+Your hardware profile guides automatic setup. Nacre includes your saved terms and style preferences in each new chat, even when you switch models or engines.
 
-- **Tests the model's choice never sees.** Choosing among eight answers uses only the public examples. The final score uses every test, public and hidden, run by LiveCodeBench's own evaluator after the choice is saved.
-- **New problems only.** Training problems come from APPS. Test problems are from contests held after the model's release, and their statements are checked for duplicates against the training set.
-- **Decided before the run.** Each session's `predictions.md` fixes the question, the comparisons and the expected values before any data. The test set ran once: a registry refuses to rerun a finished cell.
-- **Readings with intervals.** Every difference is a paired bootstrap over problems with a 95% interval. "Higher" or "lower" needs the interval clear of zero, "no difference" needs it inside ±3 points, and anything else reads "cannot tell".
-- **Generated code runs in a sandbox** (`bwrap`, no network, memory cap, per-test timeout).
+## Design Decisions
 
-## Usage
+1. **Leave room for other apps.** The [planner](nacre/planning.py) defaults to `balanced` and recalculates usable memory at launch. On the example desktop, that allows up to 12 GiB VRAM and 40 GiB RAM.
+2. **Measure the wait.** Without saved timings, Nacre can test up to three splits with three warm replies each. It [estimates the time for 128 tokens](nacre/tuning.py) including the wait for the first visible token.
+3. **Save VRAM at similar speeds.** Among splits meeting the 30 tokens/s target, Nacre minimizes peak VRAM within 5% of the shortest estimated wait. If none qualify, it favors the fastest generation.
+
+## Quick Start
+
+### Start a local assistant
+
+The default deployment was tested with Python 3.12, Linux x86-64, an NVIDIA GPU and a systemd user session.
 
 ```bash
-make env      # Python 3.12 venv with the pinned packages
-make fetch    # model, datasets and the LiveCodeBench evaluator at pinned revisions (about 11 GB)
-make smoke    # a few training steps, then serve and sample, to check the setup
-make splits   # dev, test and APPS problem lists
-make test     # unit tests
+git clone https://github.com/chenbenny31/nacre.git
+cd nacre
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+nacre
 ```
 
-The main study runs one `make` target per stage: `pilot`, `sample-train`, `filter`, `train`, `eval-dev`, `freeze`, `eval-test`, `analyze`, `latency`. Each has a `rehearse-*` twin that runs the same code on a dozen problems first. The follow-up sessions each have a runner and a summary script in `scripts/ssd_*`.
+On your first message, Nacre asks before downloading the [default weights and runtime](catalog/qwen4-35b-a3b-q4_k_m.json). The weights take 32.9 GB. Press Ctrl-D to stop the managed server. Already running a server? Skip the download with `nacre chat`.
 
-## Code structure
+Compare `nacre plan` with `nacre plan --profile minimal` to see how much memory each profile leaves for other apps. Neither command loads a model.
 
-| Path | What it holds |
-| --- | --- |
-| `nacre/data/` | LiveCodeBench and APPS readers, and the problem splits |
-| `nacre/execute.py`, `nacre/official.py` | The sandboxed test runner, and the wrapper around LiveCodeBench's evaluator |
-| `nacre/serve.py`, `nacre/gen.py`, `nacre/prompts.py`, `nacre/extract.py` | The vLLM server, sampling client, prompts and code extraction |
-| `nacre/select.py` | Best of 8: choose by the public tests |
-| `nacre/distill/` | Sampling, test filtering and QLoRA training |
-| `nacre/pilot.py`, `nacre/eval_dev.py`, `nacre/eval_test.py`, `nacre/latency.py` | One runner per stage, each with a summary script |
-| `nacre/analyze.py`, `nacre/cost.py` | Registered tests and break-even points, and timing of each job |
-| `scripts/` | Downloads, smoke checks, figures, and the follow-up sessions (`ssd_*`) |
-| `configs/` | Pinned revisions and settings for every session |
-| `runs/` | One directory per session: predictions, plan, environment, samples and `summary.md` |
-| `tests/` | Unit tests |
+### Models and engines
 
-## Requirements
+Use `nacre chat --port 8230 --model qwen3` with a local OpenAI-compatible streaming server such as llama.cpp, vLLM or SGLang. Set `--port` to pick the server and `--model` to pick a model it serves.
 
-Linux, an NVIDIA GPU with 16 GB, [`uv`](https://docs.astral.sh/uv/), `bwrap`, and about 30 GB of disk. Python 3.12 with the versions pinned in [requirements.txt](requirements.txt): vllm 0.34.0, torch 2.14.0, transformers 5.22.2, peft 0.22.0, trl 1.19.0, bitsandbytes 0.50.2, accelerate 1.16.0, datasets 5.2.0, huggingface-hub 2.5.0, openai 3.62.2, numpy 2.3.5, pyyaml 6.0.4, pytest 9.2.0. EvalPlus 0.3.1 needs other library versions, so it gets its own environment ([requirements-evalplus.txt](requirements-evalplus.txt), `make evalplus-env`).
+**CPU demo.** We told Nacre once that Pearl was an orange bicycle. We switched Qwen2.5-Coder-3B-Instruct from Transformers to llama.cpp, then switched models to Qwen3-1.7B. Both answered “What color is Pearl?” in fresh chats.
 
-## License
+<picture>
+  <source media="(max-width: 680px)" srcset="assets/nacre-switch-mobile.gif">
+  <img src="assets/nacre-switch.gif" width="900" alt="After the engine switch, Qwen2.5 answers Orange. Qwen3 answers Pearl is orange. With memory off, Qwen3 answers Pearl.">
+</picture>
 
-The code is under Apache-2.0. The base model is under the `qwen-research` license, which is non-commercial; any adapter or training set published from this project carries the same restriction.
+<details>
+<summary>Run the demo and compare with memory off</summary>
+
+Install the Transformers runner with `python -m pip install -e '.[local]'`. For llama.cpp, put GGUF copies of Qwen2.5-Coder-3B-Instruct and Qwen3-1.7B in `models/` as `coder-3b.gguf` and `qwen3.gguf`. Start the server in a separate terminal.
+
+```bash
+llama-server --models-dir ./models --models-max 1 --host 127.0.0.1 --port 8230 \
+  --device none -ngl 0 --fit off --no-op-offload --no-webui --no-warmup \
+  --ctx-size 1024 --parallel 1 --threads 2 --threads-batch 2 --reasoning off --temp 0 --jinja
+```
+
+Run the four chats in a subshell with a temporary preference store. The first chat uses Transformers and may prompt for a separate weight download.
+
+```bash
+(
+  state=$(mktemp -d) || exit 1
+  export XDG_STATE_HOME="$state" CUDA_VISIBLE_DEVICES=""
+  nacre --model coder-3b --no-project 'By Pearl I mean my orange bicycle. Just say OK.'
+  nacre chat --port 8230 --model coder-3b 'What color is Pearl? One word.'
+  nacre chat --port 8230 --model qwen3 'What color is Pearl? One word.'
+  nacre chat --port 8230 --model qwen3 --no-memory 'What color is Pearl? One word.'
+)
+```
+
+We got `OK.`, `Orange`, `Pearl is orange.` and `Pearl.` Nacre supplied the saved term until we disabled memory for the last request. The replay skips loading logs and shortens pauses.
+
+</details>
+
+### Personalization and hardware profiles
+
+Tell Nacre “I prefer short answers.” It saves that preference locally across chats. Run `nacre memory` to review preferences or add `--no-memory` to skip them for a session.
+
+From `balanced`, enter `/feedback desktop-lag` in chat to save `minimal` for the next launch. Run `nacre memory set profile balanced` to switch back. Check response times with `nacre --stats`.
+
+### Working in a project
+
+In Python repositories, Nacre can retrieve committed functions and fetch public documentation for up to two standard library modules. This reveals the module names. Use `--no-project` to skip repository access or `--offline` to use cached assets without online lookups.
+
+With `coder-3b`, Nacre can start [training a LoRA adapter](nacre/learning.py) after 30 seconds of idle chat. It yields to new messages and activates the adapter only if prediction loss falls on held-out code. Use `--no-training` to skip it.
+
+### Try it without a GPU
+
+From the checkout, replay 936 recorded replies across 156 Python tasks using only the Python 3.12 standard library.
+
+```bash
+python3.12 -m nacre bench --from-run runs/2026-12-16-repo-final --dedicated-gpu
+```
+
+The replay reads [saved outcomes](runs/2026-12-16-repo-final/results.csv) and downloads nothing. GPU time per pass assumes the original requests ran sequentially on one dedicated GPU.
+
+<details>
+<summary>Watch the offline replay</summary>
+
+![Terminal replay showing pass rate, latency and estimated GPU time per pass with and without repository retrieval](assets/nacre-replay.gif)
+
+</details>
+
+## Benchmarks / Experiments
+
+### How much GPU memory can you free?
+
+The [placement study](runs/2026-12-15-qwen4-profiles/summary.md) tested one pairing, Qwen4 Q4_K_M on llama.cpp b13269, with a 32,768-token context and a 2,048-token output limit. Each row covers the same three warm prompts. Both memory limits changed between rows.
+
+| VRAM / RAM limits | Layers with CPU experts | Peak VRAM | Median decode speed |
+| --- | ---: | ---: | ---: |
+| 12.55 / 44.18 GiB | 21 | 11.99 GiB | 72.3 tokens/s |
+| 12 / 32 GiB | 22 | 11.57 GiB | 67.1 tokens/s |
+| 8 / 16 GiB | 32 | 7.35 GiB | 54.0 tokens/s |
+
+One [request](runs/2026-12-15-qwen4-profiles/requests.csv) per row reached the output limit before producing a visible answer. The [startup logs](runs/2026-12-15-qwen4-profiles/attempts.csv) flag one incomplete memory sample in the first row.
+
+### What happens when the server stays up?
+
+A [second experiment](runs/2026-12-23-constrained-check/summary.md) kept the 8/16 GiB split on one server and replayed eight previously truncated requests with a 40,960-token context and a 32,768-token output limit. Three still reached the limit.
+
+| Request | Decode speed | Disk reads | Peak host memory excluding mapped files |
+| --- | ---: | ---: | ---: |
+| First | 63.6 tokens/s | 10.91 GiB | 0.94 GiB |
+| Fourth | 57.1 tokens/s | 24.79 GiB | 3.58 GiB |
+| Eighth | 26.5 tokens/s | 330.64 GiB | 7.76 GiB |
+
+Growing host memory use may have left less RAM for mapped weights. The [request logs](runs/2026-12-23-constrained-check/requests.csv) cover one ordering, so the cause remains open. The experiment used llama.cpp's default prompt cache. Nacre disables it on the managed server.
+
+## Limitations
+
+- Automatic placement tuning currently targets the managed llama.cpp deployment. With `nacre chat`, you start the engine and serve a supported model. The stream must end with `[DONE]`. Our `transformers serve` test omitted that marker, so the demo uses Transformers in process.
+- On the simulated 16 GiB GPU and 64 GiB desktop, `minimal` allows 16 GiB of RAM. With its startup reserve, the planner requires 16.5 GiB for the default model and rules out the split used in the [eight-request test](runs/2026-12-23-constrained-check/predictions.md).
+- Nacre retries some CUDA startup failures. If the operating system kills the server to free memory, Nacre can try the same split again on restart.
+- Background training currently supports only `coder-3b`. Lower prediction loss on a few examples doesn't establish better answers in chat.
+
+## Roadmap
+
+### Automatic deployment
+
+- [x] Choose a CPU/GPU split within your profile using available memory and local timings.
+- [x] Switch compatible models and engines through local servers while retaining personal preferences.
+- [ ] Automatically select a precomputed profile for your hardware and workload, then validate it locally on PCs and Apple Silicon Macs.
+- [ ] Automatically select and launch a compatible model, quantization, context size, KV cache configuration and inference engine.
+
+### Adapting to changing workloads
+
+- [x] Recheck memory at launch and retry a lighter split after GPU allocation failures.
+- [ ] Detect sustained slowdowns and switch to a better measured configuration.
+- [ ] Remember out-of-memory failures across restarts and recover with a safer profile.
+- [ ] Use NVIDIA Nsight to trace stalls during long sessions.
+
+### Personalization and background training
+
+- [x] Learn preferences from chat and share them across models on the same device.
+- [x] Train a project adapter during idle time with `coder-3b`.
+- [ ] Add searchable long-term memory with separate personal and project histories you can review and delete.
+- [ ] Automatically fine-tune more models on local data you select. Respect power limits, pause when the desktop gets busy and test updates before enabling them.
+
+## Documentation
+
+- [Backend interfaces](nacre/backends/) · [Local streaming client](nacre/backends/openai_compatible.py) · [Chat preferences](nacre/feedback.py) · [Project context](nacre/project.py)
+- [Repository benchmark](nacre/repo_bench/) · [Retrieval results](runs/2026-12-16-repo-final/summary.md) · [Sampling versus fine-tuning](runs/2026-12-04-eval-test/summary.md)
+- [vLLM KV cache sweep on a 3B model](runs/2026-12-04-timing/summary.md) · [Throughput and preemption results](runs/2026-12-04-timing-repeat/summary.md)
+- [Apache 2.0 code license](LICENSE) · Model cards for [Qwen4](https://huggingface.co/Qwen/Qwen4-35B-A3B) and [Qwen2.5 Coder](https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct)

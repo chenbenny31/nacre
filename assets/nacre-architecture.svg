@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="436" viewBox="0 0 900 436" role="img" aria-labelledby="title desc">
+  <title id="title">Automatic setup and personalization in Nacre</title>
+  <desc id="desc">The managed deployment uses the active profile, free memory and local measurements to choose a CPU/GPU split. Personal preferences stay on this device and follow the user across compatible models and inference engines.</desc>
+  <style>
+    svg {
+      --ink: #242039;
+      --muted: #57546a;
+      --violet: #8135b1;
+      --wire: #a46bca;
+      --line: #dcd6e7;
+      --surface: #ffffff;
+      --tint: #f7f3fb;
+      --selected: #ead8fa;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --ink: #f2edf9;
+        --muted: #c8c2d6;
+        --violet: #daabff;
+        --wire: #bb86df;
+        --line: #484054;
+        --surface: #161622;
+        --tint: #272037;
+        --selected: #482765;
+      }
+    }
+    text { font: 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; text-anchor: middle; fill: var(--muted); }
+    .label { font-size: 23px; font-weight: 700; fill: var(--ink); }
+    .cli { font-size: 25px; font-weight: 700; fill: white; }
+    .example { font: 17px ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    .active { fill: var(--violet); font-weight: bold; }
+    .wire, .icon { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire { stroke: var(--wire); stroke-width: 2; }
+    .icon { stroke: var(--violet); stroke-width: 2.4; }
+    .panel { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  </style>
+  <defs>
+    <linearGradient id="purple" x2="1" y2="1">
+      <stop stop-color="#7533ae"/>
+      <stop offset="1" stop-color="#9745bb"/>
+    </linearGradient>
+    <g id="input">
+      <rect width="426" height="167" rx="17" class="panel"/>
+      <rect x="19" y="111" width="388" height="40" rx="10" fill="var(--tint)"/>
+    </g>
+  </defs>
+
+  <g transform="translate(9 9)">
+    <use href="#input"/>
+    <g class="icon" transform="translate(91 20)">
+      <path d="M1 4H7M15 4H29M1 14H18M26 14H29M1 24H6M14 24H29"/>
+      <circle cx="11" cy="4" r="3.5"/>
+      <circle cx="22" cy="14" r="3.5"/>
+      <circle cx="10" cy="24" r="3.5"/>
+    </g>
+    <text class="label" x="234" y="42">Automatic setup</text>
+    <text x="213" y="72">Check free memory and profile limits.</text>
+    <text x="213" y="95">Use timings to pick a CPU/GPU split.</text>
+    <rect x="151" y="115" width="124" height="32" rx="8" fill="var(--selected)"/>
+    <text class="example" x="85" y="137">minimal</text>
+    <text class="example active" x="213" y="137">balanced</text>
+    <text class="example" x="341" y="137">maximum</text>
+  </g>
+
+  <g transform="translate(465 9)">
+    <use href="#input"/>
+    <g class="icon" transform="translate(84 19)">
+      <path d="M2 5Q2 1 6 1H27Q31 1 31 5V19Q31 23 27 23H15L6 30V23Q2 23 2 19Z"/>
+      <path d="M9 9H24M9 15H19"/>
+    </g>
+    <text class="label" x="234" y="42">Local preferences</text>
+    <text x="213" y="72">Learn your terms and style from chat.</text>
+    <text x="213" y="95">Save them on this device for future replies.</text>
+    <text class="example" x="213" y="137"><tspan class="active">Pearl</tspan> = my orange bicycle</text>
+  </g>
+
+  <path class="wire" d="M222 177V224Q222 240 238 240H324M317 233L324 240 317 247"/>
+  <path class="wire" d="M576 240H662Q678 240 678 224V185M583 233L576 240 583 247M671 192L678 185 685 192"/>
+  <rect x="338" y="205" width="224" height="70" rx="16" fill="url(#purple)"/>
+  <path d="M377 230L387 240 377 250M392 250H404" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text class="cli" x="474" y="249">Nacre CLI</text>
+  <path class="wire" d="M450 283V309M443 290L450 283 457 290M443 302L450 309 457 302"/>
+
+  <rect class="panel" x="9" y="317" width="882" height="110" rx="17"/>
+  <text class="label" x="222" y="363">Model</text>
+  <text x="222" y="395">Qwen · Llama · Mistral</text>
+  <circle cx="450" cy="372" r="21" fill="var(--tint)" stroke="var(--line)"/>
+  <path class="icon" d="M440 372H460M450 362V382"/>
+  <text class="label" x="678" y="363">Inference engine</text>
+  <text x="678" y="395">llama.cpp · vLLM · SGLang · Transformers</text>
+</svg>
