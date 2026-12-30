@@ -76,7 +76,34 @@ def test_the_combined_peak_is_simultaneous_and_gaps_are_counted(tmp_path):
     assert (reading.host_peak_bytes, reading.mapped_file_peak_bytes) == (40 * 1024, 50 * 1024)
     assert reading.host_combined_peak_bytes == 60 * 1024
     assert reading.incomplete_samples == 1
+    assert reading.host_current_bytes is None
     assert reading.cache_state == "partial"
+
+
+def test_recent_ram_and_reads_are_distinct_from_lifetime_peaks(tmp_path):
+    add_process(tmp_path, 100, 100, anonymous_kb=50, file_kb=20, read_bytes=1000)
+    sampler = meters.GroupSampler(100, tmp_path, gpu_query=lambda: {})
+    sampler.sample()
+    before = sampler.meters()
+    assert before.host_current_bytes == 70 * 1024
+    assert sampler.meters().reads_since(before) is None  # No new sample during a short reply.
+    (tmp_path / "100" / "io").write_text("read_bytes: 1800\n")
+    (tmp_path / "100" / "smaps_rollup").write_text(
+        "Pss_Anon: 20 kB\nPss_File: 8 kB\nPss_Shmem: 0 kB\n")
+    sampler.sample()
+    after = sampler.meters()
+    assert after.host_combined_peak_bytes == 70 * 1024
+    assert after.host_current_bytes == 28 * 1024
+    assert after.reads_since(before) == 800
+    sampler.sample()
+    assert sampler.meters().reads_since(after) == 0
+    (tmp_path / "100" / "io").write_text("read_bytes: 1\n")
+    sampler.sample()
+    assert sampler.meters().reads_since(after) is None
+    (tmp_path / "100" / "io").unlink()
+    sampler.sample()
+    assert sampler.meters().reads_since(after) is None
+    assert sampler.meters().host_current_bytes is None
 
 
 def test_residency_maps_to_cold_partial_and_warm(monkeypatch):

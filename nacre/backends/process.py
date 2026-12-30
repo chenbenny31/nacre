@@ -1,6 +1,7 @@
 """One engine server in its own session: start it, wait for health, meter it, stop its group."""
 
 import os
+import platform
 import signal
 import subprocess
 import time
@@ -38,7 +39,8 @@ class ManagedServer:
                                              stderr=subprocess.STDOUT, env=dict(environment),
                                              start_new_session=True)
             # Started before loading, so the peaks include it.
-            self._sampler = meters.GroupSampler(self._process.pid, cache_state=cache_state)
+            sampler = meters.MacSampler if platform.system() == "Darwin" else meters.GroupSampler
+            self._sampler = sampler(self._process.pid, cache_state=cache_state)
             self._sampler.start()
             self._wait_until_healthy()
         except BaseException:

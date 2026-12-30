@@ -15,7 +15,9 @@ CHUNK_BYTES = 1 << 24
 
 
 def folder(pin: manifest.EnginePin, data: Path = DATA) -> Path:
-    return data / "engines" / pin.name / pin.tag
+    # A home directory may be shared between Linux and macOS.
+    suffix = "-macos-arm64" if any("macos-arm64" in a.name for a in pin.assets) else ""
+    return data / "engines" / pin.name / (pin.tag + suffix)
 
 
 def _download_verified(url: str, target: Path, sha256: str) -> None:

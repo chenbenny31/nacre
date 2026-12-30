@@ -120,6 +120,8 @@ class GroupSampler:
         self._host_peak = None
         self._file_peak = None
         self._combined_peak = None
+        self._host_current = None
+        self._samples = 0
         self._incomplete = 0
         # Last read counter and parent of each member seen in the previous sample.
         self._last = {}
@@ -153,6 +155,8 @@ class GroupSampler:
         except (OSError, ValueError, subprocess.SubprocessError):
             gpu = None
         with self._lock:
+            self._samples += 1
+            self._host_current = host + file_backed if complete and host_known else None
             if gpu is not None:
                 self._gpu_peak = max(self._gpu_peak or 0, gpu)
             if not complete:
@@ -200,4 +204,23 @@ class GroupSampler:
             if self._reads_known:
                 reads = self._retired_reads + sum(count for count, _ in self._last.values())
             return Meters(self._gpu_peak, self._host_peak, self._file_peak, reads, self.cache_state,
-                          self._combined_peak, self._incomplete)
+                          self._combined_peak, self._incomplete, self._host_current, self._samples)
+
+
+class MacSampler(GroupSampler):
+    """Resident bytes for the single llama-server process. Metal has no separate VRAM peak."""
+
+    def sample(self):
+        import psutil
+
+        try:
+            current = psutil.Process(self.leader).memory_info().rss
+        except (OSError, psutil.Error):
+            current = None
+        with self._lock:
+            self._samples += 1
+            self._host_current = current
+            if current is None:
+                self._incomplete += 1
+            else:
+                self._combined_peak = max(self._combined_peak or 0, current)

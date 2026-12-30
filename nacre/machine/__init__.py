@@ -1,10 +1,11 @@
-"""Read-only inventory for workbench planning. Sizes are bytes, never pooled."""
+"""Read-only hardware inventory. Apple Silicon has a single shared memory pool."""
 
 import csv
+import os
 import platform
 import shutil
 import subprocess
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from importlib import metadata
 from pathlib import Path
@@ -26,9 +27,76 @@ class Machine:
     gpus: tuple[GPU, ...]
     host_total_bytes: int | None
     host_available_bytes: int | None
-    cache_disk_free_bytes: int
+    cache_disk_free_bytes: int | None
     runtimes: Mapping[str, str]
     warnings: tuple[str, ...]
+    cpu_count: int | None = None
+    simulated: bool = False
+
+    @property
+    def unified_memory(self):
+        return self.system == "Darwin" and self.architecture == "arm64"
+
+
+def is_apple_silicon():
+    return platform.system() == "Darwin" and platform.machine() == "arm64"
+
+
+def simulate(spec: str) -> Machine:
+    """An idle machine for memory estimates only. Never inspect the current host."""
+    def gib(value):
+        if not value.isascii() or not value.isdecimal() or not 0 < (int(value) << 30) < 2**63:
+            raise ValueError("Use whole positive GiB, e.g. 16/64, 16,32/128 or mac:48.")
+        return int(value) << 30
+
+    if spec.lower().startswith("mac:"):
+        ram = gib(spec[4:])
+        return Machine("Darwin", "arm64", (), ram, ram, None, {}, (), simulated=True)
+    graphics, _, system = spec.partition("/")
+    ram = gib(system)
+    sizes = [gib(value) for value in graphics.split(",")]
+    cards = tuple(GPU(f"simulated-{i}", f"GPU {i}", size, size) for i, size in enumerate(sizes))
+    return Machine("Linux", "x86_64", cards, ram, ram, None, {}, (), simulated=True)
+
+
+def _cpu_count():
+    try:
+        return len(os.sched_getaffinity(0))
+    except (AttributeError, OSError):
+        return os.cpu_count()
+
+
+def _mac_memory():
+    import psutil
+
+    snapshot = psutil.virtual_memory()
+    return snapshot.total, snapshot.available
+
+
+def visible_gpu_ids(identifiers: Iterable[str]) -> tuple[str, ...]:
+    """Apply the process CUDA mask to the original NVIDIA inventory, in mask order."""
+    ids = tuple(identifiers)
+    mask = os.environ.get("CUDA_VISIBLE_DEVICES")
+    if mask is None:
+        return ids
+    visible = []
+    for field in mask.split(","):
+        token = field.strip()
+        if token.isascii() and token.isdecimal() and int(token) < len(ids):
+            uuid = ids[int(token)]
+        elif token in ids:
+            uuid = token
+        elif token.startswith("GPU-") and len(token) > 4:
+            matches = [uuid for uuid in ids if uuid.startswith(token)]
+            if len(matches) != 1:
+                break
+            uuid = matches[0]
+        else:
+            # CUDA stops enumerating at an invalid index, including -1.
+            break
+        if uuid not in visible:
+            visible.append(uuid)
+    return tuple(visible)
 
 
 def gpus() -> tuple[GPU, ...]:
@@ -102,9 +170,21 @@ def _runtimes(commands: Mapping[str, str]) -> dict[str, str]:
 
 def detect(cache: Path, *, commands: Mapping[str, str] = MappingProxyType({}),
            proc: Path = Path("/proc"), cgroup: Path = Path("/sys/fs/cgroup")) -> Machine:
-    """Snapshot the current Linux process environment. Recheck before launch."""
-    if platform.system() != "Linux":
-        raise NotImplementedError("workbench detection currently supports Linux")
+    """Snapshot the current process environment. Recheck before launch."""
+    system, arch = platform.system(), platform.machine()
+    volume = cache.expanduser().resolve()
+    while not volume.exists():
+        volume = volume.parent
+    free = shutil.disk_usage(volume).free
+    if system == "Darwin" and arch == "arm64":
+        try:
+            total, available = _mac_memory()
+        except ImportError as exc:
+            raise RuntimeError("Install psutil to measure Apple Silicon memory.") from exc
+        return Machine(system, arch, (), total, available, free,
+                       MappingProxyType(_runtimes(commands)), (), _cpu_count())
+    if system != "Linux":
+        raise RuntimeError("Automatic deployment requires Linux or native Apple Silicon Python.")
     warnings = []
     try:
         devices = gpus()
@@ -117,10 +197,5 @@ def detect(cache: Path, *, commands: Mapping[str, str] = MappingProxyType({}),
         available = _headroom(proc, cgroup, physical)
     except (OSError, KeyError, ValueError) as error:
         warnings.append(f"Host headroom unknown ({type(error).__name__})")
-    # A first run may have no cache directory yet. Do not create it during discovery.
-    volume = cache.expanduser().resolve()
-    while not volume.exists():
-        volume = volume.parent
-    return Machine("Linux", platform.machine(), devices, total, available,
-                   shutil.disk_usage(volume).free,
-                   MappingProxyType(_runtimes(commands)), tuple(warnings))
+    return Machine(system, arch, devices, total, available, free,
+                   MappingProxyType(_runtimes(commands)), tuple(warnings), _cpu_count())

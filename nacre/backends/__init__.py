@@ -24,6 +24,8 @@ class Capabilities:
 class Allowance:
     gpu_bytes: int
     host_bytes: int
+    # For shared memory, host_bytes is the entire budget and gpu_bytes is zero.
+    unified: bool = False
 
 
 @dataclass(frozen=True)
@@ -88,6 +90,19 @@ class Meters:
     host_combined_peak_bytes: int | None = None
     # Samples in which some member could not be read, e.g. it exited mid-sample.
     incomplete_samples: int = 0
+    # The last sample may be incomplete even if earlier peaks are known.
+    host_current_bytes: int | None = None
+    samples: int = 0
+
+    def reads_since(self, previous: "Meters") -> int | None:
+        """Sampled disk reads between snapshots of the same running server."""
+        if (self.samples <= previous.samples
+                or self.incomplete_samples != previous.incomplete_samples
+                or self.host_current_bytes is None or previous.host_current_bytes is None
+                or self.device_read_bytes is None or previous.device_read_bytes is None
+                or self.device_read_bytes < previous.device_read_bytes):
+            return None
+        return self.device_read_bytes - previous.device_read_bytes
 
 
 class Backend(Protocol):
