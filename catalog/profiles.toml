@@ -1,0 +1,38 @@
+# User resource limits in increasing order. They set ceilings and headroom.
+# The model layout determines which placements can run inside each budget.
+default = "balanced"
+target_tps = 30
+# Limit each profile's spare memory to this share of the physical pool.
+max_reserve_fraction = 0.25
+
+[profiles.minimal]
+description = "Leave more capacity for other apps"
+vram_fraction = 0.50
+ram_fraction = 0.25
+vram_spare_gib = 4
+ram_spare_gib = 8
+
+[profiles.balanced]
+description = "Everyday use"
+vram_fraction = 0.75
+ram_fraction = 0.50
+ram_break_gib = 32
+extra_ram_fraction = 0.75
+vram_spare_gib = 0.5
+ram_spare_gib = 2
+
+[profiles.maximum]
+description = "Give the model more memory"
+vram_fraction = 0.875
+ram_fraction = 0.75
+vram_spare_gib = 0.25
+ram_spare_gib = 1
+
+# Maintainer experiments only. The named profiles above bound the search.
+[sweep.linux_nvidia]
+vram_step_gib = 2
+ram_step_gib = 8
+ram_refine_gib = 4
+min_rounds = 3
+min_latency_drop = 0.10
+max_latency_rise = 0.05

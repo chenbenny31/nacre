@@ -7,7 +7,7 @@ name = "nacre"
 version = "0.1.0.dev0"
 description = "Plan desktop resources, chat with local models and benchmark them on Python repositories"
 requires-python = ">=3.12"
-dependencies = ["pytest>=8", "huggingface-hub>=1"]
+dependencies = ["pytest>=8", "huggingface-hub>=1", "psutil>=5.9; sys_platform == 'darwin'"]
 
 [project.optional-dependencies]
 local = ["torch>=2.6", "transformers>=5,<6", "accelerate>=1", "peft>=0.17",
@@ -20,4 +20,4 @@ nacre = "nacre.cli:main"
 include = ["nacre", "nacre.*"]
 
 [tool.setuptools.data-files]
-"share/nacre" = ["catalog/qwen4-35b-a3b-q4_k_m.json"]
+"share/nacre" = ["catalog/*.toml", "catalog/*.json"]
