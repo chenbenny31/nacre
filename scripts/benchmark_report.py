@@ -55,10 +55,13 @@ def _schedule(log, config, dataset):
             yield trial, identity, phases
 
 
-def _paired(directory, config, dataset):
+def paired(directory, config=None, dataset=None, *, budget_sweep=False):
     """Only compare matching requests. A missing step invalidates the run."""
     log = _read(directory / "sessions.jsonl")
     schedule = list(_schedule(log, config, dataset))
+    budgets = log[0].get("budgets")
+    if budget_sweep != (budgets is not None):
+        raise ValueError("Use benchmark_budgets for a budget sweep and benchmark_report for a fixed budget")
     mode = log[0]["policy"]["cache_mode"]
     rows = {}
     for row in _read(directory / "measurements.jsonl"):
@@ -68,7 +71,9 @@ def _paired(directory, config, dataset):
         rows[key] = row
     if (1, 1) not in rows:
         raise ValueError("Missing first measurement")
-    allowance, tokenizer = rows[1, 1]["allowance"], rows[1, 1]["tokenizer"]
+    if budgets is None:
+        budgets = {identity["candidate"]: rows[1, 1]["allowance"] for _, identity, _ in schedule}
+    tokenizer = rows[1, 1]["tokenizer"]
     groups = defaultdict(lambda: defaultdict(list))
     deployments, inputs = {}, {}
     for trial, identity, phases in schedule:
@@ -83,7 +88,7 @@ def _paired(directory, config, dataset):
             key = trial.case, trial.round, step
             prompt = row["prompt_sha256"], expected["input_tokens"]
             if (row["schema"] != 1 or row["trial"] != expected or row["tokenizer"] != tokenizer
-                    or row["allowance"] != allowance or row["cache_mode"] != mode
+                    or row["allowance"] != budgets[name] or row["cache_mode"] != mode
                     or (mode != "natural" and row["cache_state"] != mode)
                     or inputs.setdefault(key, prompt) != prompt):
                 raise ValueError(f"Unpaired workload, budget or cache at session {number}, step {step}")
@@ -99,7 +104,7 @@ def _paired(directory, config, dataset):
     for name, deployment in deployments.items():
         starts = [e for e in log if e["event"] == "ready" and e["candidate"] == name]
         deployment["startup_median_s"] = _metric(starts, "startup_seconds", median)
-    return deployments, allowance, mode, groups
+    return deployments, budgets, mode, groups
 
 
 def _metric(rows, field, aggregate):
@@ -141,14 +146,15 @@ def _summary(rows, control):
 
 
 def report(directory, *, config=None, dataset=None, baseline=None):
-    deployments, allowance, mode, groups = _paired(directory, config, dataset)
+    deployments, budgets, mode, groups = paired(directory, config, dataset)
     if baseline is None:
         baseline = next(iter(deployments))
     if baseline not in deployments:
         raise ValueError(f"Unknown baseline {baseline}")
     results = [dict(case=case, phase=phase, candidate=name, **_summary(group[name], group[baseline]))
                for (case, phase), group in groups.items() for name in deployments]
-    return dict(cache_mode=mode, allowance=allowance, deployments=deployments, baseline=baseline, results=results)
+    return dict(cache_mode=mode, allowance=budgets[baseline], deployments=deployments,
+                baseline=baseline, results=results)
 
 
 def _show(data):

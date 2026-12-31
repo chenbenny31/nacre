@@ -8,6 +8,7 @@ import pytest
 from nacre.backends import Allowance, Event, Meters, Plan, meters, vllm
 from nacre.resources import data_file
 from scripts import benchmark_isolation as isolation
+from scripts import benchmark_report
 from scripts import benchmark_sessions as sessions
 from tests.test_benchmark_prompts import Reference
 
@@ -154,6 +155,47 @@ def test_different_budgets_fail_before_either_server_starts(tmp_path):
     with pytest.raises(ValueError, match="budget"):
         sessions.run(options, Reference(), tmp_path / "mixed", case="latency.quick")
     assert not calls
+
+
+def test_budget_sweep_checks_largest_cap_but_runs_each_requested_plan(tmp_path, desktop):
+    calls = []
+    options = {"a": candidate("vllm", calls), "b": candidate("vllm", calls, budget=14)}
+    desktop.memory = isolation.Memory(60, 13)
+    with pytest.raises(isolation.IsolationError, match="Timed out"):
+        sessions.run(options, Reference(), tmp_path / "busy", case="latency.quick", budget_sweep=True)
+    assert not calls and not desktop.evictions
+
+    desktop.memory = isolation.Memory(60, 16)
+    output = tmp_path / "sweep"
+    sessions.run(options, Reference(), output, case="latency.quick", budget_sweep=True)
+    with pytest.raises(ValueError, match="budget sweep"):
+        benchmark_report.report(output)
+    _, budgets, _, groups = benchmark_report.paired(output, budget_sweep=True)
+    assert {name: cap["gpu_bytes"] for name, cap in budgets.items()} == {"a": 12, "b": 14}
+    assert len(groups["latency.quick", "sustained"]["a"]) == 24
+    assert "private-uuid" not in str(rows(output, "sessions"))
+
+
+@pytest.mark.parametrize("changes", [
+    {"manifest_digest": "other"}, {"engine": "sglang"}, {"gpu_uuid": "another"},
+    {"mtp": True}, {"allowance": Allowance(14, 48)}, {"allowance": Allowance(12, 40)},
+    {"allowance": Allowance(0, 40, True)}, {"allowance": Allowance(-1, 40)}, {"weights": ()},
+])
+def test_sweep_requires_one_resource_on_one_device_and_build(tmp_path, changes):
+    calls = []
+
+    def alternative(workload, log_path):
+        server, plan = candidate("vllm", calls, budget=14)(workload, log_path)
+        server.engine = changes.get("engine", plan.engine)
+        if "weights" in changes:
+            server.weights = changes["weights"]
+            return server, plan
+        return server, replace(plan, **changes)
+
+    with pytest.raises(ValueError):
+        sessions.run({"a": candidate("vllm", calls), "b": alternative}, Reference(),
+                     tmp_path / "invalid", case="latency.quick", budget_sweep=True)
+    assert not calls and not (tmp_path / "invalid").exists()
 
 
 @pytest.mark.parametrize("change", ["manifest", "weights"])

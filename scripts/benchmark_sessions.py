@@ -6,6 +6,7 @@ python -m scripts.benchmark_sessions --candidates A B --tokenizer /local/tokeniz
 For live measurement call run() with factories for the deployments under test.
 Each factory builds a fresh, stopped backend and its plan for the requested workload.
 Cold and warm starts require the adapter to supply the exact local weight files.
+For a budget sweep pass budget_sweep=True and vary one memory cap on one build.
 """
 
 import argparse
@@ -47,6 +48,27 @@ def _write(file, **fields):
     print(json.dumps(fields, allow_nan=False), file=file, flush=True)
 
 
+def budget_axis(deployments, budgets):
+    """Check the same invariants before launch and again when reading saved results."""
+    if deployments.keys() != budgets.keys() or len(budgets) < 2:
+        raise ValueError("A budget sweep needs at least two labeled deployments")
+    builds = {(p["manifest_digest"], p["engine"], p["version"], p["mtp"]) for p in deployments.values()}
+    if len(builds) != 1:
+        raise ValueError("Keep the build, engine, version and MTP setting fixed in a budget sweep")
+    unified = next(iter(budgets.values()))["unified"]
+    for cap in budgets.values():
+        gpu, host = cap["gpu_bytes"], cap["host_bytes"]
+        if (type(unified) is not bool or cap["unified"] is not unified
+                or type(host) is not int or host <= 0 or type(gpu) is not int
+                or (gpu != 0 if unified else gpu <= 0)):
+            raise ValueError("Invalid or mixed memory allowances")
+    sizes = {key: {cap[key] for cap in budgets.values()} for key in ("gpu_bytes", "host_bytes")}
+    varying = [key for key, values in sizes.items() if len(values) > 1]
+    if len(varying) != 1 or len(sizes[varying[0]]) != len(budgets):
+        raise ValueError("Vary exactly one memory cap with a distinct value for every candidate")
+    return varying[0]
+
+
 @contextmanager
 def _server(backend, plan):
     try:
@@ -58,8 +80,8 @@ def _server(backend, plan):
 
 
 def run(candidates: Mapping[str, Candidate], reference, output: Path, *,
-        config=None, dataset=None, case=None):
-    """Compare one device and allowance. Keep warm-ups and private replies out of timings."""
+        config=None, dataset=None, case=None, budget_sweep=False):
+    """Compare on one device. Only an explicit budget sweep may vary the allowance."""
     if output.exists():
         raise FileExistsError(output)
     policy, trials = protocol.load(config)
@@ -74,7 +96,8 @@ def run(candidates: Mapping[str, Candidate], reference, output: Path, *,
             number = len(sessions) + 1
             backend, plan = candidates[name](trial.workload, output / f"server-{number}.log")
             device = device or (plan.gpu_uuid, plan.allowance)
-            if device != (plan.gpu_uuid, plan.allowance) or plan.workload != trial.workload:
+            if (device[0] != plan.gpu_uuid or plan.workload != trial.workload
+                    or (not budget_sweep and device[1] != plan.allowance)):
                 raise ValueError(f"{name} changed the device, budget or workload")
             weights = tuple(backend.weights)
             previous, shards = pinned.setdefault(name, (plan, weights))
@@ -85,6 +108,16 @@ def run(candidates: Mapping[str, Candidate], reference, output: Path, *,
                 raise ValueError(f"{name} backend differs from its planned engine or version")
             sessions.append((number, name, position, backend, plan, weights, requests))
 
+    budgets = None
+    if budget_sweep:
+        if len({paths for _, paths in pinned.values()}) != 1:
+            raise ValueError("Keep the local weight files fixed in a budget sweep")
+        plans = {name: asdict(plan) for name, (plan, _) in pinned.items()}
+        budgets = {name: plan["allowance"] for name, plan in plans.items()}
+        axis = budget_axis(plans, budgets)
+        largest_name = max(budgets, key=lambda name: budgets[name][axis])
+        largest = pinned[largest_name][0].allowance
+
     output.mkdir(mode=0o700, parents=True, exist_ok=False)
     with (
         (output / "sessions.jsonl").open("x") as log,
@@ -92,14 +125,16 @@ def run(candidates: Mapping[str, Candidate], reference, output: Path, *,
         (output / "measurements.jsonl").open("x") as measurements,
         (output / "responses.jsonl").open("x") as replies,
     ):
-        _write(log, event="isolation", policy=asdict(policy))
+        _write(log, event="isolation", policy=asdict(policy), budgets=budgets)
         baseline = None
         for number, name, position, backend, plan, weights, requests in sessions:
             identity = dict(session=number, candidate=name, position=position)
             trial = requests[0].trial
             _write(log, **identity, event="start", case=trial.case, round=trial.round)
             try:
-                prepared = isolation.prepare(plan, weights, policy, baseline)
+                # Require the same available headroom even when the smaller cap goes first.
+                probe = replace(plan, allowance=largest) if budget_sweep else plan
+                prepared = isolation.prepare(probe, weights, policy, baseline)
                 baseline = baseline or prepared.recovered
                 _write(log, **identity, event="prepared", **asdict(prepared))
                 with _server(backend, plan) as seconds:
@@ -124,7 +159,7 @@ def run(candidates: Mapping[str, Candidate], reference, output: Path, *,
                             raise RuntimeError(f"{name} {request.phase} failed ({row['status']})")
                 # The next preflight checks recovery between sessions. Also check the final stop.
                 if number == len(sessions):
-                    recovered = isolation.wait_for_recovery(plan, policy, baseline)
+                    recovered = isolation.wait_for_recovery(probe, policy, baseline)
                     _write(log, **identity, event="released", **asdict(recovered))
             except BaseException as exc:
                 detail = str(exc) if isinstance(exc, isolation.IsolationError) else None
