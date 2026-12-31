@@ -47,9 +47,12 @@ def check(plan: Plan) -> None:
 
 class VLLM:
     def __init__(self, repo: str, revision: str, port: int, log_path: Path,
-                 served_name: str = "model", executable: str | None = None):
+                 served_name: str = "model", executable: str | None = None, *,
+                 weights: Sequence[Path] = ()):
         self.repo = repo
         self.revision = revision
+        # A maintainer can supply the pinned shards. Never scan the shared model cache.
+        self.weights = tuple(weights)
         self.port = port
         self.log_path = log_path
         self.served_name = served_name

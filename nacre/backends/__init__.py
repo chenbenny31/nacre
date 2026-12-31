@@ -2,6 +2,7 @@
 
 from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Literal, Protocol
 
 from nacre.gen import Sampling
@@ -106,6 +107,11 @@ class Meters:
 
 
 class Backend(Protocol):
+    @property
+    def weights(self) -> Sequence[Path]:
+        """Exact local shards for this deployment. Empty if the adapter cannot identify them."""
+        ...
+
     def capabilities(self) -> Capabilities: ...
 
     def candidates(
