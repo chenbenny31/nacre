@@ -57,7 +57,7 @@ def desktop(monkeypatch, tmp_path):
     shard = tmp_path / "fixture"
     shard.write_bytes(b"weight")
     monkeypatch.setattr(Server, "weights", (shard,))
-    state = SimpleNamespace(seconds=0, share=1.0, evictions=[], memory=isolation.Memory(60, 16))
+    state = SimpleNamespace(seconds=0, share=1.0, evictions=[], memory=isolation.Memory(60 << 30, 16))
     clock = SimpleNamespace(monotonic=lambda: state.seconds,
                             sleep=lambda n: setattr(state, "seconds", state.seconds + n))
     monkeypatch.setattr(isolation, "time", clock)
@@ -160,12 +160,12 @@ def test_different_budgets_fail_before_either_server_starts(tmp_path):
 def test_budget_sweep_checks_largest_cap_but_runs_each_requested_plan(tmp_path, desktop):
     calls = []
     options = {"a": candidate("vllm", calls), "b": candidate("vllm", calls, budget=14)}
-    desktop.memory = isolation.Memory(60, 13)
+    desktop.memory = isolation.Memory(60 << 30, 13)
     with pytest.raises(isolation.IsolationError, match="Timed out"):
         sessions.run(options, Reference(), tmp_path / "busy", case="latency.quick", budget_sweep=True)
     assert not calls and not desktop.evictions
 
-    desktop.memory = isolation.Memory(60, 16)
+    desktop.memory = isolation.Memory(60 << 30, 16)
     output = tmp_path / "sweep"
     sessions.run(options, Reference(), output, case="latency.quick", budget_sweep=True)
     with pytest.raises(ValueError, match="budget sweep"):
@@ -257,7 +257,7 @@ def test_stuck_memory_blocks_next_launch_or_final_completion(tmp_path, desktop, 
     def leak(server):
         stop(server)
         if len(desktop.evictions) == leak_after:
-            desktop.memory = isolation.Memory(60, 9)
+            desktop.memory = isolation.Memory(60 << 30, 9)
 
     monkeypatch.setattr(Server, "stop", leak)
     with pytest.raises(isolation.IsolationError, match="Timed out"):

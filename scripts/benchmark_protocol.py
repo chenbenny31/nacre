@@ -55,8 +55,14 @@ def load(path=None) -> tuple[Policy, list[Trial]]:
                 "reasoning_effort", "measurement", "latency", "quality", "isolation"}
     if set(config) != required or not _positive(config["schema"]) or config["schema"] != 1:
         raise ValueError("Expected benchmark schema 1 and its declared fields")
+    # Older schema-1 protocols predate the reserve. Keep their workload schedule,
+    # but use the current catalog's headroom on a new launch.
+    isolation = config["isolation"]
+    if path is not None and isinstance(isolation, dict) and "ram_reserve_mib" not in isolation:
+        with data_file("benchmark.toml").open("rb") as defaults:
+            isolation["ram_reserve_mib"] = tomllib.load(defaults)["isolation"]["ram_reserve_mib"]
     try:
-        policy = Policy(**config["isolation"])
+        policy = Policy(**isolation)
     except TypeError as error:
         raise ValueError("Invalid isolation policy fields") from error
     seeds, context = config["seeds"], config["context_tokens"]

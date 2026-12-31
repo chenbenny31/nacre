@@ -19,6 +19,7 @@ class Policy:
     warm_residency_min: float
     vram_recovery_tolerance_mib: int
     ram_recovery_tolerance_mib: int
+    ram_reserve_mib: int
     recovery_timeout_seconds: float
     stable_samples: int
     sample_interval_seconds: float
@@ -32,10 +33,14 @@ class Policy:
                 or not self.cold_residency_max < 0.5 < self.warm_residency_min < 1):
             raise ValueError("Invalid isolation residency thresholds or polling times")
         if (any(type(n) is not int or n < 0
-                for n in (self.vram_recovery_tolerance_mib, self.ram_recovery_tolerance_mib))
+                for n in (self.vram_recovery_tolerance_mib, self.ram_recovery_tolerance_mib,
+                          self.ram_reserve_mib))
                 or type(self.stable_samples) is not int or self.stable_samples < 1
                 or (self.stable_samples - 1) * self.sample_interval_seconds >= self.recovery_timeout_seconds):
-            raise ValueError("Invalid recovery tolerances or stable sample count")
+            raise ValueError("Invalid recovery tolerances, RAM reserve or stable sample count")
+
+    def required_ram(self, cap: int) -> int:
+        return cap + (self.ram_reserve_mib << 20)
 
 
 class IsolationError(RuntimeError):
@@ -70,7 +75,7 @@ def _ready(samples, baseline, cap, policy):
         return (low >= minimum and max(values) - low <= tolerance
                 and (previous is None or low >= previous - tolerance))
 
-    if not enough([s.available_ram_bytes for s in samples], cap.host_bytes,
+    if not enough([s.available_ram_bytes for s in samples], policy.required_ram(cap.host_bytes),
                   baseline.available_ram_bytes if baseline else None, policy.ram_recovery_tolerance_mib):
         return False
     return cap.unified or enough([s.free_vram_bytes for s in samples], cap.gpu_bytes,
@@ -90,6 +95,13 @@ def wait_for_recovery(plan: Plan, policy: Policy, baseline: Memory | None) -> Me
             return samples[-1]
         time.sleep(min(remaining, policy.sample_interval_seconds))
     last = samples[-1] if samples else None
+    required = policy.required_ram(plan.allowance.host_bytes)
+    if last and last.available_ram_bytes is not None and last.available_ram_bytes < required:
+        raise IsolationError(
+            f"Timed out waiting for {required / 2**30:g} GiB available RAM "
+            f"({plan.allowance.host_bytes / 2**30:g} GiB cap + "
+            f"{policy.ram_reserve_mib / 1024:g} GiB reserve). "
+            f"Last reading {last.available_ram_bytes / 2**30:.2f} GiB")
     raise IsolationError(f"Timed out waiting for stable RAM and VRAM headroom. Last reading {last}")
 
 

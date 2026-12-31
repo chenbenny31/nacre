@@ -25,6 +25,8 @@ def policy():
     ("stable_samples = 3", "stable_samples = true"), ("stable_samples = 3", "stable_samples = 80"),
     ("sample_interval_seconds = 1", "sample_interval_seconds = 0"),
     ("vram_recovery_tolerance_mib = 256", "vram_recovery_tolerance_mib = -1"),
+    ("ram_reserve_mib = 4096", "ram_reserve_mib = -1"),
+    ("ram_reserve_mib = 4096", "ram_reserve_mib = true"),
     ("recovery_timeout_seconds", "typo"),
 ])
 def test_invalid_policy_rejected_by_offline_preview(tmp_path, old, new):
@@ -50,6 +52,34 @@ def test_wait_requires_consecutive_recovered_samples(monkeypatch, policy):
     clock = samples(monkeypatch, readings)
     assert isolation.wait_for_recovery(PLAN, policy, IDLE) == IDLE
     assert clock.now == 6
+
+
+def test_reserve_blocks_tight_desktop_before_cache_or_launch(monkeypatch, policy):
+    # Replay the available RAM at the start of a session that suffered a global OOM.
+    tight = isolation.Memory(43_035_377_664, 15 * GIB)
+    samples(monkeypatch, iter([tight] * 4))
+    monkeypatch.setattr(isolation, "prepare_cache", lambda *_: pytest.fail("touched cache"))
+    with pytest.raises(isolation.IsolationError, match=r"44 GiB.*4 GiB reserve.*40.08 GiB"):
+        isolation.prepare(PLAN, [], replace(policy, recovery_timeout_seconds=3.5), None)
+
+
+def test_old_protocol_keeps_its_trials_and_inherits_catalog_reserve(tmp_path):
+    config = tmp_path / "old.toml"
+    config.write_text(data_file("benchmark.toml").read_text().replace("ram_reserve_mib = 4096", ""))
+    assert protocol.load(config) == protocol.load()
+
+
+def test_alternate_reserve_is_checked_again_after_cache_work(tmp_path, monkeypatch):
+    config = tmp_path / "study.toml"
+    config.write_text(data_file("benchmark.toml").read_text().replace(
+        "ram_reserve_mib = 4096", "ram_reserve_mib = 1536"))
+    policy, _ = protocol.load(config)
+    edge = replace(IDLE, available_ram_bytes=40 * GIB + (1536 << 20))
+    below = replace(edge, available_ram_bytes=edge.available_ram_bytes - 1)
+    samples(monkeypatch, iter([edge] * 3 + [below]))
+    monkeypatch.setattr(meters, "gpu_temperature", lambda *_: None)
+    with pytest.raises(isolation.IsolationError, match="Headroom lost"):
+        isolation.prepare(PLAN, [], replace(policy, cache_mode="natural"), None)
 
 
 @pytest.mark.parametrize("reading", [

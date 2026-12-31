@@ -15,6 +15,8 @@ cold_residency_max = 0.05
 warm_residency_min = 0.95
 vram_recovery_tolerance_mib = 256
 ram_recovery_tolerance_mib = 1024
+# Leave RAM outside the server's cgroup for the desktop and the benchmark driver.
+ram_reserve_mib = 4096
 recovery_timeout_seconds = 60
 stable_samples = 3
 sample_interval_seconds = 1
