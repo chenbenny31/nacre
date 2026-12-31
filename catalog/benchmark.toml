@@ -1,0 +1,33 @@
+# Maintainer trials for a single interactive user. Each seed is one paired round.
+# Use the same rendered prompt lengths, tokenizer and context across deployments.
+schema = 1
+seeds = [17, 43, 71]
+context_tokens = 32768
+temperature = 0.0
+top_p = 1.0
+reasoning_effort = "off"
+
+# Time the chunk delivering this many visible answer tokens. A short reply misses
+# the target even if it reaches the server's output limit through reasoning.
+[measurement]
+visible_tokens = 128
+# A failed stream keeps these columns with null values. Token counts from the
+# server include reasoning. Only visible_tokens uses the reference tokenizer.
+request_fields = [
+    "first_token_seconds", "first_answer_seconds", "target_seconds", "seconds",
+    "prompt_tokens", "completion_tokens", "visible_tokens", "decode_tps", "finish_reason",
+]
+
+# Input counts include the chat template. A missing count allows varying lengths
+# for replayed histories or held-out tasks. The message digest still has to match.
+[latency]
+quick = { input_tokens = 128, max_tokens = 128 }
+chat = { input_tokens = 512, max_tokens = 512 }
+code = { input_tokens = 2048, max_tokens = 1024 }
+document = { input_tokens = 8192, max_tokens = 512 }
+repository = { input_tokens = 12288, max_tokens = 2048 }
+conversation = { max_tokens = 512 }
+
+# Let the model finish naturally. Return the answer separately for scoring.
+[quality]
+task = { max_tokens = 2048 }
