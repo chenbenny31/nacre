@@ -1,16 +1,11 @@
 """vLLM backend: one local server on one GPU, with weights and KV cache on the card."""
 
 import json
-import os
-import sys
 import urllib.request
-from collections.abc import Iterator, Mapping, Sequence
-from importlib import metadata
-from pathlib import Path
+from collections.abc import Mapping
 
-from nacre import machine
-from nacre.backends import (Allowance, Capabilities, Event, Meters, Plan, Workload,
-                            openai_compatible, process)
+from nacre.backends import Plan
+from nacre.backends.hf_server import HFServer
 
 
 def command(executable: str, repo: str, revision: str, served_name: str, port: int,
@@ -45,55 +40,12 @@ def check(plan: Plan) -> None:
             raise ValueError(f"the vLLM backend keeps everything on the GPU: {placement}")
 
 
-class VLLM:
-    def __init__(self, repo: str, revision: str, port: int, log_path: Path,
-                 served_name: str = "model", executable: str | None = None, *,
-                 weights: Sequence[Path] = ()):
-        self.repo = repo
-        self.revision = revision
-        # A maintainer can supply the pinned shards. Never scan the shared model cache.
-        self.weights = tuple(weights)
-        self.port = port
-        self.log_path = log_path
-        self.served_name = served_name
-        self.executable = executable or str(Path(sys.executable).parent / "vllm")
-        self.base_url = f"http://127.0.0.1:{port}"
-        self._server = process.ManagedServer("vLLM", self.base_url, log_path)
-        self._workload = None
-
-    def capabilities(self) -> Capabilities:
-        return Capabilities("vllm", metadata.version("vllm"), ("linux",), ("safetensors",),
-                            offload_modes=(), lora=True)
-
-    def candidates(self, manifest_digest: str, machine_state: machine.Machine,
-                   allowance: Allowance, workload: Workload) -> Sequence[Plan]:
-        raise NotImplementedError("planning needs the artifact manifest")
-
-    def start(self, plan: Plan) -> None:
-        check(plan)
-        matches = [gpu for gpu in machine.gpus() if gpu.uuid == plan.gpu_uuid]
-        if len(matches) != 1:
-            raise RuntimeError(f"the plan's GPU {plan.gpu_uuid} is not on this machine")
-        [gpu] = matches
-        environment = dict(
-            os.environ,
-            CUDA_VISIBLE_DEVICES=plan.gpu_uuid,
-            # Weights must already be local; downloads are a separate, confirmed step.
-            HF_HUB_OFFLINE="1",
-            VLLM_NO_USAGE_STATS="1",
-            DO_NOT_TRACK="1",
-        )
-        arguments = command(self.executable, self.repo, self.revision, self.served_name,
-                            self.port, plan, gpu.total_bytes)
-        self._workload = plan.workload
-        try:
-            self._server.start(arguments, environment)
-        except BaseException:
-            self._workload = None
-            raise
-
-    def is_healthy(self) -> bool:
-        return self._server.healthy()
+class VLLM(HFServer):
+    engine = "vllm"
+    lora = True
+    environment = {"VLLM_NO_USAGE_STATS": "1"}
+    check = staticmethod(check)
+    command = staticmethod(command)
 
     def effective_settings(self) -> Mapping[str, object]:
         with urllib.request.urlopen(f"{self.base_url}/v1/models", timeout=10) as response:
@@ -102,16 +54,3 @@ class VLLM:
             version = json.load(response)["version"]
         return {"served_name": served["id"], "model": served["root"],
                 "max_model_len": served["max_model_len"], "engine_version": version}
-
-    def generate(self, messages: Sequence[Mapping[str, str]], seed: int) -> Iterator[Event]:
-        if self._workload is None:
-            raise RuntimeError("the server has not been started")
-        body = openai_compatible.request_body(self.served_name, messages, seed, self._workload)
-        return openai_compatible.stream(self.base_url, body)
-
-    def meters(self) -> Meters:
-        return self._server.meters()
-
-    def stop(self) -> None:
-        self._server.stop()
-        self._workload = None
