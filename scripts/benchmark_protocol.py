@@ -17,6 +17,7 @@ from pathlib import Path
 from nacre.backends import Backend, Plan, Workload
 from nacre.gen import Sampling
 from nacre.resources import data_file
+from scripts.benchmark_isolation import Policy
 
 
 @dataclass(frozen=True)
@@ -46,14 +47,18 @@ def _positive(n):
     return type(n) is int and n > 0
 
 
-def trials(path=None) -> list[Trial]:
+def load(path=None) -> tuple[Policy, list[Trial]]:
     """Validate the entire protocol before a maintainer starts any backend."""
     with (path or data_file("benchmark.toml")).open("rb") as source:
         config = tomllib.load(source)
     required = {"schema", "seeds", "context_tokens", "temperature", "top_p",
-                "reasoning_effort", "measurement", "latency", "quality"}
+                "reasoning_effort", "measurement", "latency", "quality", "isolation"}
     if set(config) != required or not _positive(config["schema"]) or config["schema"] != 1:
         raise ValueError("Expected benchmark schema 1 and its declared fields")
+    try:
+        policy = Policy(**config["isolation"])
+    except TypeError as error:
+        raise ValueError("Invalid isolation policy fields") from error
     seeds, context = config["seeds"], config["context_tokens"]
     temp, top_p, effort = config["temperature"], config["top_p"], config["reasoning_effort"]
     if (not isinstance(seeds, list) or not seeds
@@ -86,8 +91,13 @@ def trials(path=None) -> list[Trial]:
                 raise ValueError(f"{name} cannot fit the target or context")
             workload = Workload(context, 1, effort, Sampling(1, temp, top_p, limit))
             cases.append((f"{mode}.{name}", spec.get("input_tokens"), target, workload))
-    return [Trial(name, i, seed, size, target, workload)
-            for i, seed in enumerate(seeds, 1) for name, size, target, workload in cases]
+    schedule = [Trial(name, i, seed, size, target, workload)
+                for i, seed in enumerate(seeds, 1) for name, size, target, workload in cases]
+    return policy, schedule
+
+
+def trials(path=None) -> list[Trial]:
+    return load(path)[1]
 
 
 def _timing(events, started, trial, tokenizer):

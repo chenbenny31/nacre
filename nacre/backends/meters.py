@@ -17,21 +17,28 @@ COLD_SHARE = 0.05
 
 def resident_share(paths: Sequence[Path]) -> float | None:
     """Share of the files' bytes in page cache, from util-linux fincore."""
+    if not paths:
+        return None
     try:
         result = subprocess.run(
             ["fincore", "--bytes", "--noheadings", "--raw", "--output", "RES,SIZE",
-             *map(str, paths)],
+             "--", *map(str, paths)],
             capture_output=True, text=True, check=True, timeout=60,
         )
-    except (OSError, subprocess.SubprocessError):
+        lines = result.stdout.splitlines()
+        if len(lines) != len(paths):
+            return None
+        resident = total = 0
+        for line in lines:
+            cached, size = map(int, line.split())
+            if cached < 0 or size <= 0:
+                return None
+            # Residency counts whole pages and can exceed the last file byte.
+            resident += min(cached, size)
+            total += size
+        return resident / total
+    except (OSError, ValueError, subprocess.SubprocessError):
         return None
-    resident = total = 0
-    for line in result.stdout.splitlines():
-        cached, size = map(int, line.split())
-        # Residency is counted in whole pages, so it can pass the file size.
-        resident += min(cached, size)
-        total += size
-    return resident / total if total else None
 
 
 def cache_state(paths: Sequence[Path]) -> str:
@@ -51,6 +58,28 @@ def evict(paths: Sequence[Path]) -> None:
             os.posix_fadvise(descriptor, 0, 0, os.POSIX_FADV_DONTNEED)
         finally:
             os.close(descriptor)
+
+
+def warm(paths: Sequence[Path]) -> None:
+    """Read only the supplied weights with a bounded buffer. Verify residency separately."""
+    buffer = bytearray(1 << 20)
+    for path in paths:
+        with path.open("rb", buffering=0) as source:
+            while source.readinto(buffer):
+                pass
+
+
+def gpu_temperature(uuid: str) -> int | None:
+    """Best-effort reading in Celsius for the selected card."""
+    try:
+        result = subprocess.run(
+            ["nvidia-smi", f"--id={uuid}", "--query-gpu=temperature.gpu",
+             "--format=csv,noheader,nounits"],
+            capture_output=True, text=True, check=True, timeout=5,
+        )
+        return int(result.stdout.strip())
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
 
 
 def group_members(leader: int, proc: Path) -> dict[int, int]:

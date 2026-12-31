@@ -7,6 +7,18 @@ temperature = 0.0
 top_p = 1.0
 reasoning_effort = "off"
 
+# Applies only to maintainer sessions. Cold and warm require Linux and a
+# verified file cache. Natural observes the existing state, including on Macs.
+[isolation]
+cache_mode = "cold"
+cold_residency_max = 0.05
+warm_residency_min = 0.95
+vram_recovery_tolerance_mib = 256
+ram_recovery_tolerance_mib = 1024
+recovery_timeout_seconds = 60
+stable_samples = 3
+sample_interval_seconds = 1
+
 # Time the chunk delivering this many visible answer tokens. A short reply misses
 # the target even if it reaches the server's output limit through reasoning.
 [measurement]
