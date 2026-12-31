@@ -1,11 +1,35 @@
-"""vLLM backend: one local server on one GPU, with weights and KV cache on the card."""
+"""vLLM on one GPU with optional host-backed expert weights and n-gram embeddings."""
 
 import json
 import urllib.request
 from collections.abc import Mapping
 
-from nacre.backends import Plan
+from nacre.backends import Placement, Plan
 from nacre.backends.hf_server import HFServer
+
+
+def placement_flags(plan: Plan) -> list[str]:
+    parts = {p.component: p for p in plan.placement}
+    if len(parts) != len(plan.placement) or set(parts) not in (
+            {"model"}, {"dense"}, {"dense", "experts"}, {"dense", "experts", "ngram-embedding"}):
+        raise ValueError("Invalid vLLM placement components")
+    flags = []
+    for p in plan.placement:
+        if p.component == "experts" and p.storage == "split":
+            mib = p.cpu_offload_mib
+            if (type(mib) is not int or mib <= 0 or mib << 20 > plan.allowance.host_bytes
+                    or p != Placement("experts", "split", "gpu", cpu_offload_mib=mib)):
+                raise ValueError("vLLM expert offload needs a positive MiB budget within host RAM")
+            # Only expert parameters are eligible. The budget is not a measured saving.
+            flags.extend(["--offload-backend", "uva", "--cpu-offload-gb", str(mib / 1024),
+                          "--cpu-offload-params", "experts"])
+        elif p in (Placement("ngram-embedding", "host", "gpu"),
+                   Placement("ngram-embedding", "gpu", "gpu")):
+            # vLLM otherwise defaults to host storage, even for an all-GPU comparison.
+            flags.extend(["--engram-config", json.dumps({"cpu_offload": p.storage == "host"})])
+        elif p != Placement(p.component, "gpu", "gpu"):
+            raise ValueError(f"Unsupported vLLM placement: {p}")
+    return flags
 
 
 def command(executable: str, repo: str, revision: str, served_name: str, port: int,
@@ -24,6 +48,7 @@ def command(executable: str, repo: str, revision: str, served_name: str, port: i
         "--max-model-len", str(workload.context_tokens),
         "--max-num-seqs", str(workload.concurrency * workload.sampling.samples),
         "--gpu-memory-utilization", f"{share:.4f}",
+        *placement_flags(plan),
     ]
 
 
@@ -35,14 +60,13 @@ def check(plan: Plan) -> None:
         raise ValueError("a vLLM plan needs a GPU")
     if plan.mtp:
         raise ValueError("the vLLM backend does not run multi-token prediction yet")
-    for placement in plan.placement:
-        if (placement.storage, placement.compute) != ("gpu", "gpu"):
-            raise ValueError(f"the vLLM backend keeps everything on the GPU: {placement}")
+    placement_flags(plan)
 
 
 class VLLM(HFServer):
     engine = "vllm"
     lora = True
+    offload_modes = ("uva-experts", "host-embedding")
     environment = {"VLLM_NO_USAGE_STATS": "1"}
     check = staticmethod(check)
     command = staticmethod(command)

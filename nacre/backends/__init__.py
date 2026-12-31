@@ -40,14 +40,15 @@ class Workload:
 
 @dataclass(frozen=True)
 class Placement:
-    """A split is by expert slots per layer (SGLang) or by the first N layers on the host
-    (llama.cpp). Storage "file" is a memory-mapped weight that the OS pages in from disk."""
+    """A split requests GPU expert slots, host layers, or an offload budget in MiB.
+    Storage "file" is a memory-mapped weight that the OS pages in from disk."""
 
     component: str
     storage: Literal["gpu", "host", "split", "file"]
     compute: Literal["gpu", "cpu"]
     gpu_experts_per_layer: int | None = None
     host_layers: int | None = None
+    cpu_offload_mib: int | None = None
 
 
 @dataclass(frozen=True)

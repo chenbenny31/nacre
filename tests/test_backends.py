@@ -97,6 +97,40 @@ def test_the_command_turns_the_workload_and_allowance_into_flags():
     assert built[built.index("--gpu-memory-utilization") + 1] == "0.5000"
     assert built[built.index("--host") + 1] == "127.0.0.1"
     assert built[built.index("--generation-config") + 1] == "vllm"
+    assert "--cpu-offload-gb" not in built and "--engram-config" not in built
+
+
+def test_vllm_requests_expert_only_uva_and_separate_host_embedding():
+    parts = (Placement("dense", "gpu", "gpu"),
+             Placement("experts", "split", "gpu", cpu_offload_mib=3584),
+             Placement("ngram-embedding", "host", "gpu"))
+    args = vllm.command("vllm", "repo/model", "rev", "model", 8100,
+                        plan(placement=parts), 16 << 30)
+    assert args[args.index("--offload-backend") + 1] == "uva"
+    assert args[args.index("--cpu-offload-gb") + 1] == "3.5"
+    assert args[args.index("--cpu-offload-params") + 1] == "experts"
+    assert json.loads(args[args.index("--engram-config") + 1]) == {"cpu_offload": True}
+
+
+def test_vllm_resident_embedding_overrides_host_default():
+    parts = tuple(Placement(c, "gpu", "gpu") for c in ("dense", "experts", "ngram-embedding"))
+    args = vllm.placement_flags(plan(placement=parts))
+    assert "--cpu-offload-gb" not in args
+    assert json.loads(args[args.index("--engram-config") + 1]) == {"cpu_offload": False}
+
+
+@pytest.mark.parametrize("bad", [
+    Placement("experts", "split", "gpu", cpu_offload_mib=mib)
+    for mib in (None, 0, -1, True, 1.5, 16 * 1024 + 1)
+] + [
+    Placement("experts", "split", "cpu", cpu_offload_mib=256),
+    Placement("experts", "split", "gpu", host_layers=2, cpu_offload_mib=256),
+    Placement("experts", "gpu", "gpu", cpu_offload_mib=256),
+    Placement("dense", "gpu", "gpu"),
+])
+def test_vllm_rejects_ambiguous_or_unaffordable_offload(bad):
+    with pytest.raises(ValueError, match="vLLM"):
+        vllm.check(plan(placement=(Placement("dense", "gpu", "gpu"), bad)))
 
 
 @pytest.mark.parametrize("changes", [
