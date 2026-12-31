@@ -145,6 +145,17 @@ def _summary(rows, control):
                 device_read_bytes=_metric(rows, "device_read_bytes", sum))
 
 
+def check_comparison(spec, deployments):
+    """Use the same definition before launch and when reopening a saved result."""
+    if spec["candidates"] != list(deployments) or spec["kind"] not in ("engine", "deployment"):
+        raise ValueError("Comparison label disagrees with the recorded sessions")
+    if spec["kind"] == "engine":
+        runs = list(deployments.values())
+        if (len({d["engine"] for d in runs}) != len(runs)
+                or any(d[k] != runs[0][k] for d in runs for k in ("manifest_digest", "placement", "mtp"))):
+            raise ValueError("Engine comparisons require distinct engines with identical pins and placement")
+
+
 def report(directory, *, config=None, dataset=None, baseline=None):
     deployments, budgets, mode, groups = paired(directory, config, dataset)
     if baseline is None:
@@ -153,14 +164,25 @@ def report(directory, *, config=None, dataset=None, baseline=None):
         raise ValueError(f"Unknown baseline {baseline}")
     results = [dict(case=case, phase=phase, candidate=name, **_summary(group[name], group[baseline]))
                for (case, phase), group in groups.items() for name in deployments]
-    return dict(cache_mode=mode, allowance=budgets[baseline], deployments=deployments,
+    data = dict(cache_mode=mode, allowance=budgets[baseline], deployments=deployments,
                 baseline=baseline, results=results)
+    comparison = directory / "comparison.json"
+    if comparison.exists():
+        spec = json.loads(comparison.read_text())
+        check_comparison(spec, deployments)
+        if ((spec["vram_gib"] << 30) != data["allowance"]["gpu_bytes"]
+                or (spec["ram_gib"] << 30) != data["allowance"]["host_bytes"]):
+            raise ValueError("Comparison budgets disagree with the recorded sessions")
+        data["comparison"] = spec
+    return data
 
 
 def _show(data):
     def fmt(n, spec=".3f"):
         return "-" if n is None else format(n, spec)
 
+    if comparison := data.get("comparison"):
+        print(f"{comparison['name']} | {comparison['kind']} comparison")
     print(f"Baseline {data['baseline']} | {data['cache_mode']} cache | Negative paired change is faster")
     print("First answer and time to the visible token target in seconds. Quality counts indicate completion only.")
     print("No paired change for incomplete answers or unverified memory samples (Mem?). Peaks in GiB.")

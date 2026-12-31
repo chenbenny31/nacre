@@ -1,16 +1,18 @@
 """Run all three adapters through the paired harness with simulated servers and hardware."""
 
+import hashlib
 import io
 import json
 from collections import defaultdict
-from dataclasses import replace
+from dataclasses import asdict, replace
 
 import pytest
 
 from nacre import engines, machine, manifest
-from nacre.backends import (Allowance, Placement, Plan, hf_server, llama_cpp,
+from nacre.backends import (Allowance, Placement, Plan, hf_server,
                             openai_compatible, process, sglang, vllm)
-from scripts import benchmark_report, benchmark_sessions
+from nacre.resources import data_file
+from scripts import benchmark_adapters, benchmark_engines, benchmark_report, benchmark_sessions
 from tests.test_benchmark_sessions import Reference, Server, desktop, rows
 
 DENSE = Placement("dense", "gpu", "gpu")
@@ -18,23 +20,67 @@ PAGED = Placement("experts", "split", "gpu", gpu_experts_per_layer=7)
 TABLE = Placement("ngram-embedding", "host", "gpu")
 
 
-def test_three_adapters_send_matching_requests_one_server_at_a_time(tmp_path, monkeypatch, desktop):
-    pin = manifest.Manifest("model", "build", "rev", (), (),
-                            manifest.EnginePin("llama.cpp", "test", "rev", ()))
-    card = machine.GPU("GPU-a", "card", 16, 16)
-    monkeypatch.setattr(machine, "gpus", lambda: (card,))
-    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "0")
+@pytest.fixture
+def matrix(tmp_path, monkeypatch):
+    # Change names, default and order independently of the production model or hardware.
+    path = tmp_path / "study.toml"
+    source = (data_file("benchmark_engines.toml").read_text()
+              .replace("qwen4-35b-a3b", "lab").replace("desktop", "study")
+              .replace('"gguf", "resident", "paged"', '"paged", "local", "resident"')
+              .replace('"gguf", "uva", "paged"', '"paged", "local", "uva"')
+              .replace('min_version = "0.36.0"', 'min_version = "1.2.0"')
+              .replace("cpu_offload_mib = 15360", "cpu_offload_mib = 4608")
+              .replace("deployments.gguf", "deployments.local").replace('"gguf"', '"local"')
+              .replace("vram_gib = 12", "vram_gib = 20"))
+    path.write_text(source)
+    revision = "a" * 40
+    weight = manifest.File("lab/weights", revision, "test.gguf", 6, "b" * 40,
+                           hashlib.sha256(b"weight").hexdigest())
+    token = replace(weight, path="tokenizer-compat/tokenizer.json")
+    pin = manifest.Manifest("lab", "build", revision, (weight,), (token,),
+                            manifest.EnginePin("llama.cpp", "test", revision, ()))
+    manifest.dump(pin, tmp_path / "lab-q4_k_m.json")
+    (tmp_path / ".complete").write_text(f"test {revision}")
+    attrs = {k: asdict(weight)[k] for k in ("size_bytes", "git_blob", "sha256")}
+    (tmp_path / "lab-nvfp4.json").write_text(json.dumps(dict(
+        model="lab", build="tensors", repo="lab/tensors", revision=revision,
+        files={"model.safetensors": attrs})))
+    for name in ("test.gguf", "model.safetensors"):
+        (tmp_path / name).write_bytes(b"weight")
+    monkeypatch.setattr(benchmark_adapters, "try_to_load_from_cache",
+                        lambda repo, name, revision: str(tmp_path / name))
+    monkeypatch.setattr(engines, "folder", lambda *_: tmp_path)
     monkeypatch.setattr(engines, "llama_server", lambda *_: tmp_path / "server")
-    monkeypatch.setattr(hf_server, "runtime_version", lambda *_: "test")
+    monkeypatch.setattr(hf_server, "runtime_version", lambda *_: "1.2.0+lab")
+    monkeypatch.setattr(benchmark_engines, "_tokenizer", lambda *_: Reference())
+    return path
+
+
+@pytest.mark.parametrize("offload", [False, True])
+def test_three_adapters_send_matching_requests_one_server_at_a_time(
+        tmp_path, monkeypatch, desktop, matrix, offload):
+    card = machine.GPU("GPU-a", "card", 24 << 30, 24 << 30)
+    host = machine.Machine("Linux", "x86_64", (card,), 64 << 30, 64 << 30, 0, {}, ())
+    desktop.memory = replace(desktop.memory, available_ram_bytes=64 << 30, free_vram_bytes=24 << 30)
+    monkeypatch.setattr(machine, "gpus", lambda: (card,))
+    monkeypatch.setattr(machine, "detect", lambda *_: host)
+    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "0")
+    monkeypatch.setattr(benchmark_engines.shutil, "which", lambda name: name)
     active, launches, requests = [], [], defaultdict(list)
 
     def start(server, args, env, cache):
         assert not active and cache == "cold"
-        assert "MemoryMax=40" in args and "MemorySwapMax=0" in args
+        assert f"MemoryMax={40 << 30}" in args and "MemorySwapMax=0" in args
         assert env["CUDA_VISIBLE_DEVICES"] == card.uuid
         if server.engine != "llama.cpp":
             assert env["HF_HUB_OFFLINE"] == "1"
-            assert args[args.index("--revision") + 1] == "rev"
+            assert args[args.index("--revision") + 1] == "a" * 40
+            assert str(tmp_path) in args
+        if server.engine == "vllm":
+            assert json.loads(args[args.index("--engram-config") + 1]) == {"cpu_offload": offload}
+            assert ("--cpu-offload-gb" in args) == offload
+            if offload:
+                assert args[args.index("--cpu-offload-gb") + 1] == "4.5"
         server.meters = Server(server.engine, []).meters
         active.append(server.engine)
         launches.append(server.engine)
@@ -56,35 +102,102 @@ def test_three_adapters_send_matching_requests_one_server_at_a_time(tmp_path, mo
     monkeypatch.setattr(process.ManagedServer, "stop", lambda server: active.remove(server.engine))
     monkeypatch.setattr(openai_compatible.urllib.request, "urlopen", response)
 
-    def factory(adapter, placement):
-        def build(workload, log):
-            if adapter is llama_cpp.LlamaCpp:
-                backend = adapter(pin, Server.weights, 8000, log)
-                digest = manifest.digest(pin)
-            else:
-                backend = adapter("lab/example", "rev", 8000, log, weights=Server.weights)
-                digest = "safetensors"
-            caps = backend.capabilities()
-            return backend, Plan(digest, caps.engine, caps.version, card.uuid,
-                                 Allowance(12, 40), workload, placement, False)
-        return build
-
-    candidates = {
-        "local": factory(llama_cpp.LlamaCpp, (DENSE, Placement("experts", "gpu", "gpu"),
-                                              Placement("ngram-embedding", "file", "cpu"))),
-        "resident": factory(vllm.VLLM, (Placement("model", "gpu", "gpu"),)),
-        "paged": factory(sglang.SGLang, (DENSE, PAGED, TABLE)),
-    }
     output = tmp_path / "paired"
-    benchmark_sessions.run(candidates, Reference(), output, case="latency.quick")
-    names = ["llama.cpp", "vllm", "sglang"]
+    selection = ["--comparison", "uva"] if offload else []
+    assert benchmark_engines.main([*selection, "--matrix", str(matrix), "--case", "latency.quick",
+                                   "--gpu", card.uuid, "--tokenizer", str(tmp_path),
+                                   "--run", str(output)]) == 0
+    names = ["sglang", "llama.cpp", "vllm"]
     assert not active and launches == names + names[1:] + names[:1] + names[2:] + names[:2]
     assert requests["llama.cpp"] == requests["vllm"] == requests["sglang"]
     assert len(requests["sglang"]) == 30
     assert requests["sglang"][0]["chat_template_kwargs"]["enable_thinking"] is False
-    assert len(rows(output, "measurements")) == 81
+    recorded = rows(output, "measurements")
+    assert len(recorded) == 81
+    assert {row["placement"][1]["cpu_offload_mib"] for row in recorded
+            if row["engine"] == "vllm"} == {4608 if offload else None}
     report = benchmark_report.report(output, baseline="local")
     assert all(row["completed"] == row["requests"] for row in report["results"])
+    assert report["comparison"]["name"] == ("uva" if offload else "study")
+    assert report["comparison"]["kind"] == "deployment"
+    (output / "comparison.json").write_text(json.dumps(dict(report["comparison"], kind="engine")))
+    with pytest.raises(ValueError, match="Engine comparison"):
+        benchmark_report.report(output)
+
+
+def test_preview_reports_every_blocker_and_run_never_drops_a_candidate(matrix, monkeypatch, capsys):
+    monkeypatch.setattr(machine, "detect", lambda *_: pytest.fail("unexpected hardware probe"))
+    monkeypatch.setattr(benchmark_sessions, "run", lambda *_a, **_kw: pytest.fail("unexpected run"))
+    matrix.write_text(matrix.read_text().replace("vram_gib = 20", "vram_gib = 12"))
+    (matrix.parent / "model.safetensors").write_bytes(b"partial")
+
+    def version(engine, _):
+        if engine == "sglang":
+            raise FileNotFoundError("test runtime")
+        return "1.1.9"
+
+    monkeypatch.setattr(hf_server, "runtime_version", version)
+    args = ["--matrix", str(matrix), "--case", "latency.chat"]
+    assert benchmark_engines.main(args) == 0
+    preview = capsys.readouterr().out
+    assert "9 sequential sessions" in preview and "minimum 15 GiB" in preview
+    assert "pinned files missing" in preview and "runtime unavailable" in preview
+    assert "requires vllm >= 1.2.0" in preview
+    output = matrix.parent / "blocked"
+    with pytest.raises(SystemExit):
+        benchmark_engines.main(args + ["--gpu", "GPU-a", "--tokenizer", ".", "--run", str(output)])
+    assert "Comparison blocked" in capsys.readouterr().err and not output.exists()
+
+
+@pytest.mark.parametrize("installed,reason", [("1.2.0rc1", "requires"), ("unknown", "cannot verify")])
+def test_offload_version_alone_can_block_the_whole_comparison(
+        matrix, monkeypatch, capsys, installed, reason):
+    monkeypatch.setattr(hf_server, "runtime_version", lambda *_: installed)
+    monkeypatch.setattr(machine, "detect", lambda *_: pytest.fail("unexpected hardware probe"))
+    args = ["--matrix", str(matrix), "--case", "latency.quick", "--comparison", "uva"]
+    output = matrix.parent / "blocked"
+    with pytest.raises(SystemExit):
+        benchmark_engines.main(args + ["--gpu", "GPU-a", "--tokenizer", ".", "--run", str(output)])
+    preview = capsys.readouterr()
+    assert f"{reason} vllm >= 1.2.0" in preview.out
+    assert "Comparison blocked" in preview.err and not output.exists()
+
+
+def test_engine_comparison_requires_the_same_files_and_placement(matrix):
+    _, group, candidates, _, _ = benchmark_engines.load(matrix, "resident", "preview", None, None)
+    assert group["kind"] == "engine" and len(candidates) == 2
+    source = matrix.read_text()
+    for change in ('"resident", "paged"', '"local", "resident"', '"resident", "resident"'):
+        matrix.write_text(source.replace('"resident", "resident-sglang"', change))
+        with pytest.raises(ValueError, match="identical|unique"):
+            benchmark_engines.load(matrix, "resident", "preview", None, None)
+
+
+def test_checksum_rejects_same_size_corruption_before_any_run(matrix, monkeypatch):
+    host = machine.Machine("Linux", "x86_64", (machine.GPU("GPU-a", "test", 64 << 30, 64 << 30),),
+                           64 << 30, 64 << 30, 0, {}, ())
+    monkeypatch.setattr(machine, "detect", lambda *_: host)
+    monkeypatch.delenv("CUDA_VISIBLE_DEVICES", raising=False)
+    monkeypatch.setattr(benchmark_engines.shutil, "which", lambda name: name)
+    _, _, candidates, _, _ = benchmark_engines.load(matrix, "resident", "GPU-a", None, None)
+    (matrix.parent / "model.safetensors").write_bytes(b"broken")
+    with pytest.raises(ValueError, match="hash differs"):
+        benchmark_engines._verify(candidates, "GPU-a")
+
+
+@pytest.mark.parametrize("old,new", [
+    ("vram_gib = 20", "vram_gib = true"), ('engine = "sglang"', 'engine = "other"'),
+    ('min_version = "1.2.0"', 'min_version = "unknown"'),
+    ('min_version = "1.2.0"', 'min_version = 1'),
+    ("gpu_experts_per_layer = 32", "gpu_experts_per_layer = 0"),
+    ("gpu_experts_per_layer = 32", "gpu_experts_per_layer = 32, cpu_offload_mib = 1"),
+    ('pin = "lab-nvfp4.json"', 'pin = "../lab-nvfp4.json"'),
+    ('compute = "cpu"', 'compute = "unknown"'), ('kind = "deployment"', 'kind = "typo"'),
+])
+def test_invalid_matrix_is_rejected(matrix, old, new):
+    matrix.write_text(matrix.read_text().replace(old, new))
+    with pytest.raises(ValueError):
+        benchmark_engines.load(matrix, None, "preview", None, None)
 
 
 def test_sglang_command_uses_only_the_requested_placement_and_budget():

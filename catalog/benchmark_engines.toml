@@ -1,0 +1,102 @@
+# Maintainer hypotheses only. These settings never select a chat deployment.
+schema = 1
+default = "desktop"
+port = 8230
+reference = "qwen4-35b-a3b-q4_k_m.json"
+tokenizer_dir = "tokenizer-compat"
+
+# Candidate order sets the first round and the report baseline. No silent skips.
+[comparisons.desktop]
+kind = "deployment"
+vram_gib = 12
+ram_gib = 40
+candidates = ["gguf", "resident", "paged"]
+
+[comparisons.offload]
+kind = "deployment"
+vram_gib = 12
+ram_gib = 40
+candidates = ["gguf", "paged"]
+
+# Same desktop limits, testing each engine's own way of moving experts off the GPU.
+[comparisons.uva]
+kind = "deployment"
+vram_gib = 12
+ram_gib = 40
+candidates = ["gguf", "uva", "paged"]
+
+# All three engines with GPU-resident experts, still using different weight formats.
+[comparisons.expanded]
+kind = "deployment"
+vram_gib = 48
+ram_gib = 40
+candidates = ["gguf-gpu", "resident", "resident-sglang"]
+
+# Same shards, same placement. This requires a larger machine.
+[comparisons.resident]
+kind = "engine"
+vram_gib = 48
+ram_gib = 40
+candidates = ["resident", "resident-sglang"]
+
+[deployments.gguf]
+engine = "llama.cpp"
+pin = "qwen4-35b-a3b-q4_k_m.json"
+placement = [
+    { component = "dense", storage = "gpu", compute = "gpu" },
+    { component = "experts", storage = "split", compute = "cpu", host_layers = 22 },
+    { component = "ngram-embedding", storage = "file", compute = "cpu" },
+]
+
+[deployments.gguf-gpu]
+engine = "llama.cpp"
+pin = "qwen4-35b-a3b-q4_k_m.json"
+placement = [
+    { component = "dense", storage = "gpu", compute = "gpu" },
+    { component = "experts", storage = "gpu", compute = "gpu" },
+    { component = "ngram-embedding", storage = "file", compute = "cpu" },
+]
+
+# Routed experts alone require 40 layers x 256 experts x 3 projections
+# x 2048 x 512 weights x 4 bits. This excludes scales, other tensors and KV.
+[deployments.resident]
+engine = "vllm"
+min_version = "0.36.0"
+pin = "qwen4-35b-a3b-nvfp4.json"
+min_gpu_mib = 15360
+placement = [
+    { component = "dense", storage = "gpu", compute = "gpu" },
+    { component = "experts", storage = "gpu", compute = "gpu" },
+    { component = "ngram-embedding", storage = "gpu", compute = "gpu" },
+]
+
+[deployments.resident-sglang]
+engine = "sglang"
+pin = "qwen4-35b-a3b-nvfp4.json"
+min_gpu_mib = 15360
+placement = [
+    { component = "dense", storage = "gpu", compute = "gpu" },
+    { component = "experts", storage = "gpu", compute = "gpu" },
+    { component = "ngram-embedding", storage = "gpu", compute = "gpu" },
+]
+
+# Request the raw expert payload size as a starting point. Actual residency and
+# memory peaks (including the separate host embedding) still need measurement.
+[deployments.uva]
+engine = "vllm"
+min_version = "0.36.0"
+pin = "qwen4-35b-a3b-nvfp4.json"
+placement = [
+    { component = "dense", storage = "gpu", compute = "gpu" },
+    { component = "experts", storage = "split", compute = "gpu", cpu_offload_mib = 15360 },
+    { component = "ngram-embedding", storage = "host", compute = "gpu" },
+]
+
+[deployments.paged]
+engine = "sglang"
+pin = "qwen4-35b-a3b-nvfp4.json"
+placement = [
+    { component = "dense", storage = "gpu", compute = "gpu" },
+    { component = "experts", storage = "split", compute = "gpu", gpu_experts_per_layer = 32 },
+    { component = "ngram-embedding", storage = "host", compute = "gpu" },
+]
