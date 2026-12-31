@@ -65,6 +65,7 @@ def check(plan: Plan) -> None:
 
 class VLLM(HFServer):
     engine = "vllm"
+    text_tokenizer_flags = ("--language-model-only", "--tokenizer")
     lora = True
     offload_modes = ("uva-experts", "host-embedding")
     environment = {"VLLM_NO_USAGE_STATS": "1"}

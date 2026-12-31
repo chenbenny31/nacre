@@ -30,19 +30,43 @@ def runtime_version(engine: Engine, executable: str) -> str:
         text=True, timeout=10).strip()
 
 
+def runtime_environment(executable: str) -> dict[str, str]:
+    """Let workers and JIT compilers find the selected engine's virtual environment."""
+    path = shutil.which(executable)
+    if path is None:
+        return {}
+    directory = Path(path).absolute().parent
+    root = directory.parent
+    if not (root / "pyvenv.cfg").is_file():
+        return {}
+    env = {"VIRTUAL_ENV": str(root)}
+    search = [str(directory)]
+    # CUDA wheels can ship nvcc outside the venv's bin directory.
+    if not (os.environ.get("CUDA_HOME") or os.environ.get("CUDA_PATH")):
+        compilers = [p for p in root.glob("lib/python*/site-packages/nvidia/*/bin/nvcc")
+                     if p.is_file() and os.access(p, os.X_OK)]
+        if len(compilers) == 1:
+            env["CUDA_HOME"] = str(compilers[0].parent.parent)
+            search.append(str(compilers[0].parent))
+    env["PATH"] = os.pathsep.join([*search, os.environ.get("PATH", os.defpath)])
+    return env
+
+
 class HFServer:
     engine: Engine
+    text_tokenizer_flags: tuple[str, ...]
     lora = False
     offload_modes = ()
     environment = {}
 
     def __init__(self, repo: str, revision: str, port: int, log_path: Path,
                  served_name: str = "model", executable: str | None = None, *,
-                 weights: Sequence[Path] = ()):
+                 weights: Sequence[Path] = (), text_tokenizer: Path | None = None):
         self.repo = repo
         self.revision = revision
         # A maintainer can supply the pinned shards. Never scan the shared model cache.
         self.weights = tuple(weights)
+        self.text_tokenizer = text_tokenizer
         self.port = port
         self.log_path = log_path
         self.served_name = served_name
@@ -73,6 +97,7 @@ class HFServer:
             raise RuntimeError("The GPU memory allowance no longer fits.")
         environment = dict(
             os.environ,
+            **runtime_environment(self.executable),
             CUDA_VISIBLE_DEVICES=plan.gpu_uuid,
             # Weights must already be local; downloads are a separate, confirmed step.
             HF_HUB_OFFLINE="1",
@@ -85,6 +110,9 @@ class HFServer:
                  f"MemoryMax={plan.allowance.host_bytes}", "-p", "MemorySwapMax=0", "--"]
         arguments = self.command(self.executable, self.repo, self.revision, self.served_name,
                                  self.port, plan, gpu.total_bytes)
+        # The benchmark's verified tokenizer directory has no vision processor.
+        if self.text_tokenizer is not None:
+            arguments.extend([*self.text_tokenizer_flags, str(self.text_tokenizer)])
         self._server.start(scope + arguments, environment, meters.cache_state(self.weights))
         self._workload = plan.workload
 

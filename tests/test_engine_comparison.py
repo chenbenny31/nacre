@@ -52,7 +52,6 @@ def matrix(tmp_path, monkeypatch):
     monkeypatch.setattr(engines, "folder", lambda *_: tmp_path)
     monkeypatch.setattr(engines, "llama_server", lambda *_: tmp_path / "server")
     monkeypatch.setattr(hf_server, "runtime_version", lambda *_: "1.2.0+lab")
-    monkeypatch.setattr(benchmark_engines, "_tokenizer", lambda *_: Reference())
     return path
 
 
@@ -66,6 +65,10 @@ def test_three_adapters_send_matching_requests_one_server_at_a_time(
     monkeypatch.setattr(machine, "detect", lambda *_: host)
     monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "0")
     monkeypatch.setattr(benchmark_engines.shutil, "which", lambda name: name)
+    tokenizer = tmp_path / "reference tokenizer"
+    tokenizer.mkdir()
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(benchmark_engines, "_tokenizer", lambda *_: Reference())
     active, launches, requests = [], [], defaultdict(list)
 
     def start(server, args, env, cache):
@@ -76,6 +79,12 @@ def test_three_adapters_send_matching_requests_one_server_at_a_time(
             assert env["HF_HUB_OFFLINE"] == "1"
             assert args[args.index("--revision") + 1] == "a" * 40
             assert str(tmp_path) in args
+            mode, flag = {"vllm": ("--language-model-only", "--tokenizer"),
+                          "sglang": ("--disable-multimodal", "--tokenizer-path")}[server.engine]
+            assert mode in args and args[args.index(flag) + 1] == str(tokenizer)
+            assert "--trust-remote-code" not in args
+        else:
+            assert str(tokenizer) not in args
         if server.engine == "vllm":
             assert json.loads(args[args.index("--engram-config") + 1]) == {"cpu_offload": offload}
             assert ("--cpu-offload-gb" in args) == offload
@@ -105,7 +114,7 @@ def test_three_adapters_send_matching_requests_one_server_at_a_time(
     output = tmp_path / "paired"
     selection = ["--comparison", "uva"] if offload else []
     assert benchmark_engines.main([*selection, "--matrix", str(matrix), "--case", "latency.quick",
-                                   "--gpu", card.uuid, "--tokenizer", str(tmp_path),
+                                   "--gpu", card.uuid, "--tokenizer", tokenizer.name,
                                    "--run", str(output)]) == 0
     names = ["sglang", "llama.cpp", "vllm"]
     assert not active and launches == names + names[1:] + names[:1] + names[2:] + names[:2]
@@ -123,6 +132,16 @@ def test_three_adapters_send_matching_requests_one_server_at_a_time(
     (output / "comparison.json").write_text(json.dumps(dict(report["comparison"], kind="engine")))
     with pytest.raises(ValueError, match="Engine comparison"):
         benchmark_report.report(output)
+
+
+def test_bad_tokenizer_pin_stops_all_servers_before_launch(matrix, monkeypatch, capsys):
+    monkeypatch.setattr(machine, "detect", lambda *_: pytest.fail("unexpected hardware probe"))
+    (matrix.parent / "tokenizer.json").write_bytes(b"broken")
+    output = matrix.parent / "blocked"
+    with pytest.raises(SystemExit):
+        benchmark_engines.main(["--matrix", str(matrix), "--gpu", "GPU-a",
+                                "--tokenizer", str(matrix.parent), "--run", str(output)])
+    assert "hash differs" in capsys.readouterr().err and not output.exists()
 
 
 def test_preview_reports_every_blocker_and_run_never_drops_a_candidate(matrix, monkeypatch, capsys):
@@ -258,3 +277,28 @@ def test_check_version_in_engine_environment_without_importing_it(tmp_path, monk
 
     monkeypatch.setattr(hf_server.subprocess, "check_output", version)
     assert hf_server.runtime_version("sglang", str(executable)) == "1.0"
+
+
+def test_isolated_runtime_finds_its_own_compiler_without_changing_parent(tmp_path, monkeypatch):
+    monkeypatch.setenv("PATH", "/usr/bin")
+    monkeypatch.delenv("CUDA_HOME", raising=False)
+    monkeypatch.delenv("CUDA_PATH", raising=False)
+    executable = tmp_path / "bin" / "other-engine"
+    executable.parent.mkdir()
+    executable.touch(mode=0o700)
+    assert hf_server.runtime_environment(str(executable)) == {}
+    (tmp_path / "pyvenv.cfg").touch()
+    cuda = tmp_path / "lib/python3.14/site-packages/nvidia/cu14"
+    (cuda / "bin").mkdir(parents=True)
+    (cuda / "bin/nvcc").touch(mode=0o700)
+    env = hf_server.runtime_environment(str(executable))
+    assert env["VIRTUAL_ENV"] == str(tmp_path) and env["CUDA_HOME"] == str(cuda)
+    assert env["PATH"] == f"{executable.parent}:{cuda}/bin:/usr/bin"
+    assert hf_server.os.environ["PATH"] == "/usr/bin" and "CUDA_HOME" not in hf_server.os.environ
+    monkeypatch.setenv("CUDA_PATH", "/explicit")
+    assert "CUDA_HOME" not in hf_server.runtime_environment(str(executable))
+    monkeypatch.delenv("CUDA_PATH")
+    other = cuda.parent / "another/bin"
+    other.mkdir(parents=True)
+    (other / "nvcc").touch(mode=0o700)
+    assert "CUDA_HOME" not in hf_server.runtime_environment(str(executable))

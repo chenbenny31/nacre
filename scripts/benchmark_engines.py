@@ -24,7 +24,7 @@ def _pin(folder, name):
     return json.loads((folder / name).read_bytes())
 
 
-def load(path, comparison, gpu, config, case):
+def load(path, comparison, gpu, config, case, *, tokenizer=None):
     with path.open("rb") as stream:
         data = tomllib.load(stream)
     if set(data) != {"schema", "port", "default", "comparisons", "deployments", "reference",
@@ -58,7 +58,8 @@ def load(path, comparison, gpu, config, case):
             spec = data["deployments"][name]
             if _pin(path.parent, spec["pin"])["model"] != source["model"]:
                 raise ValueError("deployment and reference must use the same model")
-            candidates[name] = benchmark_adapters.bind(path.parent, port, gpu, cap, trials, **spec)
+            candidates[name] = benchmark_adapters.bind(
+                path.parent, port, gpu, cap, trials, text_tokenizer=tokenizer, **spec)
         except (KeyError, OSError, TypeError, ValueError) as exc:
             raise ValueError(f"Invalid deployment {name!r}: {exc}") from exc
     benchmark_report.check_comparison(group, {k: asdict(c.plan) for k, c in candidates.items()})
@@ -66,10 +67,10 @@ def load(path, comparison, gpu, config, case):
 
 
 def _tokenizer(path, files):
-    from transformers import AutoTokenizer
-
     for file in files:
         manifest.verify(file, path / Path(file.path).name)
+    from transformers import AutoTokenizer
+
     return AutoTokenizer.from_pretrained(str(path.resolve(strict=True)), local_files_only=True,
                                          trust_remote_code=False)
 
@@ -96,7 +97,7 @@ def main(argv=None):
     parser.add_argument("--case")
     parser.add_argument("--config", type=Path, help="alternate workload protocol")
     parser.add_argument("--dataset", type=Path, help="alternate prompt set")
-    parser.add_argument("--tokenizer", type=Path, help="local reference tokenizer directory")
+    parser.add_argument("--tokenizer", type=Path, help="pinned tokenizer for prompts and HF servers")
     parser.add_argument("--gpu", help="GPU UUID for a live run")
     parser.add_argument("--run", type=Path, metavar="NEW_DIR")
     args = parser.parse_args(argv)
@@ -105,8 +106,10 @@ def main(argv=None):
     if args.dataset and not args.tokenizer:
         parser.error("--dataset requires --tokenizer")
     try:
+        tokenizer = args.tokenizer.resolve() if args.tokenizer else None
         selected, group, candidates, files, trials = load(
-            args.matrix, args.comparison, args.gpu or "preview", args.config, args.case)
+            args.matrix, args.comparison, args.gpu or "preview", args.config, args.case,
+            tokenizer=tokenizer)
         print(f"{selected} | {group['kind']} comparison | {group['vram_gib']} GiB VRAM | "
               f"{group['ram_gib']} GiB RAM | {len(trials) * len(candidates)} sequential sessions")
         for name, candidate in candidates.items():
@@ -117,8 +120,8 @@ def main(argv=None):
             raise ValueError("Comparison blocked. No deployments were dropped or started.")
         if args.run and args.run.exists():
             raise FileExistsError(args.run)
-        if args.tokenizer:
-            reference = _tokenizer(args.tokenizer, files)
+        if tokenizer:
+            reference = _tokenizer(tokenizer, files)
             batches = benchmark_prompts.prepare(trials, reference, args.dataset)
             print(f"Checked {sum(map(len, batches))} inputs per deployment")
         if not args.run:

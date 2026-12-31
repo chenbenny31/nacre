@@ -32,7 +32,8 @@ def _local(files, issues):
     return tuple(paths)
 
 
-def _gguf(path, port, executable, issues):
+def _gguf(path, port, executable, issues, _text_tokenizer):
+    # llama.cpp uses the tokenizer embedded in the pinned GGUF.
     if executable is not None:
         raise ValueError("GGUF runs use the runtime in the manifest")
     pin = manifest.load(path)
@@ -51,7 +52,7 @@ def _gguf(path, port, executable, issues):
     return pin.build, files, paths, manifest.digest(pin), factory, llama_cpp.check
 
 
-def _safetensors(adapter, path, port, executable, issues):
+def _safetensors(adapter, path, port, executable, issues, text_tokenizer):
     raw = path.read_bytes()
     data = json.loads(raw)
     if not isinstance(data.get("files"), dict):
@@ -70,7 +71,8 @@ def _safetensors(adapter, path, port, executable, issues):
             issues.append("local snapshot contains a different set of weight shards")
         # The engine and file-cache controls must operate on the exact same snapshot.
         repo = str(root.absolute())
-    factory = partial(adapter, repo, data["revision"], port, executable=executable, weights=shards)
+    factory = partial(adapter, repo, data["revision"], port, executable=executable,
+                      weights=shards, text_tokenizer=text_tokenizer)
     return data["build"], files, paths, hashlib.sha256(raw).hexdigest(), factory, adapter.check
 
 
@@ -93,7 +95,7 @@ class Candidate:
 
 
 def bind(folder, port, gpu, allowance, trials, *, engine, pin, placement, min_gpu_mib=0,
-         executable=None, min_version=None):
+         executable=None, min_version=None, text_tokenizer=None):
     if engine not in _BINDINGS:
         raise ValueError(f"Unsupported benchmark engine {engine!r}")
     if (type(min_gpu_mib) is not int or min_gpu_mib < 0
@@ -116,7 +118,7 @@ def bind(folder, port, gpu, allowance, trials, *, engine, pin, placement, min_gp
     if min_gpu_mib << 20 > allowance.gpu_bytes:
         issues.append(f"minimum {min_gpu_mib / 1024:g} GiB exceeds the VRAM budget")
     build, files, paths, digest, factory, check = _BINDINGS[engine](
-        folder / pin, port, executable, issues)
+        folder / pin, port, executable, issues, text_tokenizer)
     weights = [f for f in files if f.path.endswith((".gguf", ".safetensors"))]
     if not weights or not all(re.fullmatch("[a-f0-9]{64}", w.sha256 or "") for w in weights):
         raise ValueError("All weight shards need SHA-256 pins")

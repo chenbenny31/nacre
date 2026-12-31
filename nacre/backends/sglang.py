@@ -62,6 +62,7 @@ def command(executable: str, repo: str, revision: str, served_name: str, port: i
 
 class SGLang(HFServer):
     engine = "sglang"
+    text_tokenizer_flags = ("--disable-multimodal", "--tokenizer-path")
     offload_modes = ("paged-experts", "host-embedding")
     check = staticmethod(check)
     command = staticmethod(command)
