@@ -1,0 +1,58 @@
+# Synthetic, single-user workloads. The runner renders each request once per round
+# and replays the same history and data on every candidate.
+warmup = "Reply with just the word ready."
+sustained_requests = 8
+
+[latency.quick]
+task = "Explain these delivery delays to a customer. Give three possible causes and a practical next step for each. Write at least 150 words."
+record = "Parcel {id} arrived {a} minutes late after spending {b} minutes at the depot."
+
+[latency.chat]
+task = "Use the trip notes to plan a weekend by train. Compare travel time and cost, pick two stops, and give a detailed itinerary including a rainy-day alternative."
+record = "Stop {id} is {a} minutes away, costs {b} credits and has a public garden and a museum."
+
+[latency.code]
+task = "Implement a Python parser for this log. Return the five slowest routes by median request duration. Include error handling, tests for ties and missing data, and a complexity analysis."
+record = "request={id} route=/items/{a} elapsed_ms={b}"
+
+[latency.document]
+task = "Summarize this warehouse inspection log for the operations team. Give examples of stock discrepancies and a detailed plan for correcting the inventory."
+record = "Bin {id} had {a} units on the ledger. The physical count found {b} units."
+
+[latency.repository]
+task = "Review this generated Python module for duplicated logic. Design a refactor that preserves each public function. Include a migration plan, implementation and regression tests."
+record = """
+def quote_{id}(items):
+    return sum(item.price for item in items) * {a} + {b}
+"""
+
+[latency.conversation]
+# Each pair is a recorded user turn and a short reference response. The next
+# request replays this history instead of feeding an engine its own answers.
+turns = [
+    "Plan a four-day cycling holiday along a river. Give a detailed itinerary with a daily limit of {a} kilometres.",
+    "Follow the river upstream for two days, then return on the opposite bank.",
+    "We plan to camp. Update the itinerary with stops and a packing checklist.",
+    "Use public campsites near water. Pack tents, sleeping bags and a stove.",
+    "Give us a daily budget with a limit of 60 credits per person. Explain the tradeoffs.",
+    "Allow 20 for camping, 25 for food and 15 for repairs and other expenses.",
+    "We have two vegetarians in the group. Suggest a detailed meal plan for each day.",
+    "Pack oats, dried fruit, lentils and tortillas. Buy fresh produce at each stop.",
+    "Draft a shopping list for six people and describe how to split the load.",
+    "Each pair can share a stove and carry two portions of the dry ingredients.",
+    "Rain is forecast for the second day. Give a revised itinerary and fallback options.",
+    "Spend the morning indoors and move the longer riding segment to day three.",
+    "Our third campsite is full. Compare three ways of handling this change.",
+    "Reserve a hostel, shorten the route, or stay two nights at the second campsite.",
+    "We chose the last option. Recalculate costs, riding distances and meals in detail.",
+    "Use the second campsite as a base for a loop ride and cook dinner there.",
+    "Write a complete briefing for the group incorporating all our decisions."
+]
+
+# Small grading fixtures. Never reuse them for warm-up or timing.
+[quality.task]
+questions = [
+    "A library has 52 books, lends out 17, then receives 6 returns. How many books are on the shelf? Reply with just the integer.",
+    "Sort these cities alphabetically and return only a JSON array of their names. The cities are Oslo, Accra, Lima and Seoul.",
+    "Reply with just the printed integer for this Python snippet.\nvalues = [8, 2, 9, 3, 5]\nprint(sum(values[1::2]))"
+]
