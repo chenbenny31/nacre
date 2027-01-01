@@ -8,6 +8,7 @@ import argparse
 import hashlib
 import http.client
 import json
+import re
 import time
 import tomllib
 from bisect import bisect_left
@@ -177,6 +178,31 @@ def _memory_status(before, meters, allowance):
     return "within_samples"
 
 
+def prompt_sha256(messages):
+    """Use the same message representation for offline replay and live measurements."""
+    prompt = json.dumps(messages, sort_keys=True, separators=(",", ":")).encode()
+    return hashlib.sha256(prompt).hexdigest()
+
+
+def _separation(events, answer):
+    """Report stream structure without retaining the reasoning text."""
+    if re.search(r"</?think>", answer, re.IGNORECASE):
+        return "markup"
+    saw_reasoning = saw_answer = False
+    for event in events:
+        if not event.text.strip():
+            continue
+        if event.kind == "reasoning":
+            if saw_answer:
+                return "interleaved"
+            saw_reasoning = True
+        elif event.kind == "answer":
+            saw_answer = True
+    if not saw_reasoning:
+        return "missing"
+    return "separated" if saw_answer else "reasoning_only"
+
+
 def measure(backend: Backend, plan: Plan, trial: Trial, messages, *, tokenizer,
             tokenizer_id: str, phase: str):
     """Run one request. Supply a pinned tokenizers.Tokenizer and its revision or digest."""
@@ -189,9 +215,8 @@ def measure(backend: Backend, plan: Plan, trial: Trial, messages, *, tokenizer,
     capabilities = backend.capabilities()
     if (capabilities.engine, capabilities.version) != (plan.engine, plan.version):
         raise ValueError("The backend does not match the planned engine and version")
-    prompt = json.dumps(messages, sort_keys=True, separators=(",", ":")).encode()
     row = dict(schema=1, trial=asdict(trial), phase=phase, tokenizer=tokenizer_id,
-               prompt_sha256=hashlib.sha256(prompt).hexdigest(), engine=plan.engine,
+               prompt_sha256=prompt_sha256(messages), engine=plan.engine,
                version=plan.version, manifest_digest=plan.manifest_digest, mtp=plan.mtp,
                placement=[asdict(p) for p in plan.placement], allowance=asdict(plan.allowance))
     before = backend.meters()
@@ -204,6 +229,8 @@ def measure(backend: Backend, plan: Plan, trial: Trial, messages, *, tokenizer,
         events = []
     after = backend.meters()
     row["status"], metrics, answer = _timing(events, started, trial, tokenizer)
+    if trial.visible_target is None and trial.workload.reasoning_effort not in (None, "off"):
+        row["reasoning_status"] = _separation(events, answer)
     row.update(asdict(metrics), memory_status=_memory_status(before, after, plan.allowance),
                gpu_sampled_peak_bytes=after.gpu_sampled_peak_bytes,
                host_combined_peak_bytes=after.host_combined_peak_bytes,
